@@ -16,8 +16,8 @@
      no catalog has no checklist. */
   const COURSES = {
     linear: { label: "IGCSE Linear 4MA1", script: "topic-normalizer.js", topics: () => (window.LINEAR_TOPIC_CATALOG || []).map((entry) => ({ name: entry.topic, chapter: entry.unit })) },
-    "modular-1": { label: "IGCSE Modular Unit 1", script: "topic-normalizer.js", topics: () => (window.MODULAR_TOPIC_CATALOG || []).filter((entry) => entry.unit === "Unit 1").map((entry) => ({ name: entry.topic, chapter: "Unit 1" })) },
-    "modular-2": { label: "IGCSE Modular Unit 2", script: "topic-normalizer.js", topics: () => (window.MODULAR_TOPIC_CATALOG || []).filter((entry) => entry.unit === "Unit 2").map((entry) => ({ name: entry.topic, chapter: "Unit 2" })) },
+    "modular-1": { label: "IGCSE Modular Unit 1", script: "topic-normalizer.js", topics: () => modularTopics("Unit 1") },
+    "modular-2": { label: "IGCSE Modular Unit 2", script: "topic-normalizer.js", topics: () => modularTopics("Unit 2") },
     wma11: { label: "IAL Pure 1 WMA11", script: "ial/wma11/wma11-data.js?v=20261020fig", topics: () => (window.WMA11_TOPICS || []).map((topic) => ({ name: topic.name, chapter: "Pure 1" })) },
     wma12: { label: "IAL Pure 2 WMA12", script: "ial/wma12/wma12-data.js?v=20261020fig", topics: () => (window.WMA12_TOPICS || []).map((topic) => ({ name: topic.name, chapter: "Pure 2" })) },
     wma13: { label: "IAL Pure 3 WMA13", script: "ial/wma13/wma13-data.js?v=wma13-20261020", topics: () => (window.WMA13_TOPICS || []).map((topic) => ({ name: topic.name, chapter: "Pure 3" })) },
@@ -26,6 +26,32 @@
   const COURSE_IDS = Object.keys(COURSES);
   const DEFAULT_COURSE = "modular-2"; // PLAN §1.2: always the first-run default
   const COURSE_PREF_KEY = "eliteLessonTrackerCourseV1";
+  /* 2026-11-28: Modular lessons carry a suggested teaching order (rank 1..n, block A/B/C, reason)
+     from ELITE_MODULAR_LESSONS (topic-normalizer.js). The teacher can switch between the suggested
+     order and chapter order; "Next lesson" follows the order on screen. */
+  const ORDER_PREF_KEY = "eliteLessonTrackerModularOrderV1";
+  const BLOCK_LABELS = {
+    A: "Start here · lessons 1–10 · most marks and the base for the rest",
+    B: "Next · lessons 11–20",
+    C: "Later · smaller lessons (often folded into others or set as homework)"
+  };
+  function modularOrder() {
+    try { return localStorage.getItem(ORDER_PREF_KEY) === "chapter" ? "chapter" : "suggested"; } catch (error) { return "suggested"; }
+  }
+  function modularTopics(unit) {
+    const lessons = (window.ELITE_MODULAR_LESSONS && window.ELITE_MODULAR_LESSONS.lessons) || [];
+    const mine = lessons.filter((lesson) => lesson.unit === unit);
+    if (!mine.length) {
+      return (window.MODULAR_TOPIC_CATALOG || []).filter((entry) => entry.unit === unit).map((entry) => ({ name: entry.topic, chapter: unit }));
+    }
+    const rows = mine.map((lesson) => ({
+      name: lesson.title,
+      chapter: `Chapter ${lesson.chapter} · ${lesson.chapterName}`,
+      rank: lesson.rank, block: lesson.block, why: lesson.why
+    }));
+    if (modularOrder() !== "suggested") return rows;
+    return rows.slice().sort((a, b) => a.rank - b.rank).map((row) => ({ ...row, chapter: BLOCK_LABELS[row.block] || row.chapter }));
+  }
 
   const view = {
     snapshot: null,
@@ -313,10 +339,15 @@
       ${next ? `<div class="lt-nextbar"><span>Next lesson: <b>${escapeHtml(next)}</b></span><button type="button" class="lt-btn is-small" data-jump-next>Jump to it</button></div>` : `<div class="lt-nextbar is-done"><span><b>Course complete.</b> Every lesson in ${escapeHtml(COURSES[view.course].label)} is ticked for ${escapeHtml(student.name)}.</span></div>`}
       ${justTickedBarHtml(student, ticks)}
       <div id="ltAssignSection"></div>
+      ${/^modular-/.test(view.course) ? `<div class="lt-order-switch" role="group" aria-label="Lesson order">
+        <span>Lesson order</span>
+        <button type="button" class="lt-chip${modularOrder() === "suggested" ? " is-on" : ""}" data-lt-order="suggested">Suggested (#1 first)</button>
+        <button type="button" class="lt-chip${modularOrder() === "chapter" ? " is-on" : ""}" data-lt-order="chapter">By chapter</button>
+      </div>` : ""}
       ${chapters.map((chapter) => {
         const doneCount = chapter.topics.filter((topic) => ticks[topic.name]).length;
         return `
-        <fieldset class="lt-chapter">
+        <fieldset class="lt-chapter${/^Start here/.test(chapter.name) ? " is-start" : ""}">
           <legend>${escapeHtml(chapter.name)} <span class="lt-chapter-count">${doneCount}/${chapter.topics.length}</span></legend>
           ${chapter.topics.map((topic) => rowHtml(topic, ticks[topic.name])).join("")}
         </fieldset>`;
@@ -586,13 +617,14 @@
     const ticked = Boolean(tick);
     const noteOpen = view.noteOpen.has(topic.name);
     return `
-    <div class="lt-row${ticked ? " is-ticked" : ""}" data-row="${escapeHtml(topic.name)}">
+    <div class="lt-row${ticked ? " is-ticked" : ""}${topic.block === "A" ? " is-start" : ""}" data-row="${escapeHtml(topic.name)}">
       <label class="lt-tick" title="${ticked ? "Untick" : "Tick as taken"}">
         <input type="checkbox" data-tick="${escapeHtml(topic.name)}" ${ticked ? "checked" : ""}>
         <span class="lt-box" aria-hidden="true">&#10003;</span>
       </label>
       <div class="lt-row-main">
-        <span class="lt-topic">${escapeHtml(topic.name)}</span>
+        <span class="lt-topic">${topic.rank ? `<span class="lt-rank${topic.rank <= 3 ? " is-top" : ""}${topic.block === "A" ? " is-a" : ""}" title="${escapeHtml(`Suggested #${topic.rank}: ${topic.why || ""}`)}">#${topic.rank}</span>` : ""}${escapeHtml(topic.name)}</span>
+        ${topic.rank && topic.why ? `<span class="lt-why">${escapeHtml(topic.why)}</span>` : ""}
         ${ticked ? `<span class="lt-date-wrap">Taken <input type="date" class="lt-date" data-date="${escapeHtml(topic.name)}" value="${escapeHtml(tick.date || "")}"></span>` : `<span class="lt-notyet">Not taken yet</span>`}
         ${noteOpen && ticked ? `
         <div class="lt-note-editor">
@@ -937,6 +969,14 @@
 
   function bindEvents() {
     document.addEventListener("click", async (event) => {
+      const orderBtn = event.target.closest("[data-lt-order]");
+      if (orderBtn) {
+        try { localStorage.setItem(ORDER_PREF_KEY, orderBtn.dataset.ltOrder); } catch (error) { /* ignore */ }
+        if (view.topicsByCourse) { delete view.topicsByCourse["modular-1"]; delete view.topicsByCourse["modular-2"]; }
+        view.topics = await courseTopics(view.course);
+        renderDetail();
+        return;
+      }
       const signIn = event.target.closest("[data-sign-in]");
       if (signIn) { await guard(() => T.signIn()); return; }
       const signOut = event.target.closest("[data-sign-out]");

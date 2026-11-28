@@ -943,3 +943,15 @@
 .wa-mode label b { color: #16305c; }
 .wa-mode label.is-off { opacity: .55; cursor: default; }
 .wa-mode input { margin-top: 2px; accent-color: #16305c; }
+
+/* 2026-11-28 suggested teaching order (Modular) */
+.lt-order-switch { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin: 10px 0 4px; font-size: 13px; color: #5b6478; }
+.lt-order-switch span { font-weight: 700; color: #0b1f3a; margin-right: 2px; }
+.lt-rank { display: inline-flex; align-items: center; justify-content: center; min-width: 30px; height: 22px; padding: 0 6px; margin-right: 8px;
+  border-radius: 11px; background: #eef1f6; color: #0b1f3a; font-size: 12px; font-weight: 800; vertical-align: 1px; }
+.lt-rank.is-a { background: #fbf1d6; color: #7a5a00; box-shadow: inset 0 0 0 1px #d4a017; }
+.lt-rank.is-top { background: #d4a017; color: #0b1f3a; box-shadow: none; }
+.lt-why { display: block; font-size: 12px; color: #6b7385; margin-top: 2px; line-height: 1.35; }
+.lt-row.is-start { background: #fffaf0; }
+.lt-chapter.is-start { border-color: #d4a017; }
+.lt-chapter.is-start legend { color: #7a5a00; }
