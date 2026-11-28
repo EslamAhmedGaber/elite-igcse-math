@@ -244,8 +244,9 @@
     const modular = { "Unit 1": [], "Unit 2": [] };
     (modularRows || []).forEach((row) => {
       if (row.bank !== "all") return;
-      const bucket = modular[modularUnitFor(row)];
-      if (bucket) bucket.push(toRecord(row));
+      // 2026-11-28: a question with a lesson (ELITE_MODULAR_LESSONS) goes to that lesson and unit.
+      const bucket = modular[row.lessonUnit || modularUnitFor(row)];
+      if (bucket) bucket.push(toRecord(row.lessonTopic ? { ...row, canonical: row.lessonTopic } : row));
     });
     return {
       linear: buildCourseIndex(linear),
@@ -707,6 +708,8 @@
       canonical: q.canonical_topic || q.topic,
       modularUnit: q.modular_unit || "",
       forcedUnit: q.modular_force_unit || "",
+      lessonTopic: q.modular_lesson ? q.modular_topic : "",
+      lessonUnit: q.modular_lesson ? q.modular_unit : "",
       text: q.question_text || "",
       marks: q.marks,
       paper: q.paper,
@@ -735,11 +738,11 @@
     try {
       delete root.ELITE_PATHWAY;
       await loadScript("questions-data.js?v=asg-q1", "asg-qdata-1");
-      await loadScript("topic-normalizer.js?v=asg-n1", "asg-norm-1");
+      await loadScript("topic-normalizer.js?v=asg-n1u12", "asg-norm-1");
       const linearRows = snapshotRows();
       root.ELITE_PATHWAY = { mode: "modular", label: () => "Unit" };
       await loadScript("questions-data.js?v=asg-q2", "asg-qdata-2");
-      await loadScript("topic-normalizer.js?v=asg-n2", "asg-norm-2");
+      await loadScript("topic-normalizer.js?v=asg-n2u12", "asg-norm-2");
       const modularRows = snapshotRows();
       const linearTopics = new Set((root.LINEAR_TOPIC_CATALOG || []).map((entry) => entry.topic));
       const indexes = Core.indexFromPasses(linearRows, modularRows, linearTopics);

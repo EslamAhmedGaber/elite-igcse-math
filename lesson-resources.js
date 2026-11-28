@@ -167,9 +167,9 @@
   /* ============================================================ browser */
 
   const CATALOG_SCRIPTS = [
-    ["v7", "modular-v7-data.js?v=20261128", () => root.ELITE_MODULAR_V7],
+    ["v7", "modular-v7-data.js?v=20261128u12", () => root.ELITE_MODULAR_V7],
     ["classified", "classified-books-data.js?v=20261010a", () => root.ELITE_CLASSIFIED_2026],
-    ["library", "library-data.js?v=20261127v7", () => root.ELITE_LIBRARY]
+    ["library", "library-data.js?v=20261128u12", () => root.ELITE_LIBRARY]
   ];
   let catalogPromise = null;
 

@@ -8,13 +8,18 @@ for (const f of ["data/modular-v7-lessons.js","modular-v7-bank.js"]) {
   vm.runInContext(fs.readFileSync(f,"utf8"),env,{filename:f});
 }
 const {courses,worked} = env.window.EliteModularV7;
+// 2026-11-28 rebuild: practice questions sit under the one Modular lesson list (topic-normalizer.js
+// ELITE_MODULAR_LESSONS); there is no second "V7 ..." lesson list any more.
+const block = fs.readFileSync("topic-normalizer.js","utf8").match(/window\.ELITE_MODULAR_LESSONS = (\{.*?\});\r?\n/s);
+const LESSONS = JSON.parse(block[1]).lessons;
 const ids = new Set();
-for (const [u,topics,total] of [[1,37,492],[2,32,444]]) {
+for (const [u,topics,total] of [[1,32,492],[2,28,444]]) {
   const bank = courses["modular-"+u];
-  assert.equal(bank.lessons.length,topics);
+  assert.equal(bank.lessons.length,0);
   assert.equal(bank.questions.length,total);
-  const names = new Set(bank.lessons.map(l=>l.name));
+  const names = new Set(LESSONS.filter(l=>l.unit==="Unit "+u).map(l=>l.title));
   assert.equal(names.size,topics);
+  assert.equal(new Set(bank.questions.map(q=>q.topic)).size,topics);
   for (const q of bank.questions) {
     assert(q.id.startsWith("V7-U"+u+"T") && !ids.has(q.id));
     ids.add(q.id);
@@ -28,4 +33,4 @@ for (const [u,topics,total] of [[1,37,492],[2,32,444]]) {
   }
 }
 assert.equal(ids.size,Object.keys(worked).length);
-console.log("Verified 69 lessons, 936 question IDs and 1,872 matched images.");
+console.log("Verified 60 lessons (32 + 28), 936 question IDs and 1,872 matched images.");
