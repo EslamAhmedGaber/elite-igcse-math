@@ -320,6 +320,10 @@
   const facts = FACTS[course.id] || {};
   const stages = STAGES.map((stage) => ({ ...stage, tiles: stage.tiles.map((t) => t.slice()) }));
   if (course.id === "wme01") stages[0].tiles[1] = ["interactive-lab", "Mechanics Lab", "Interactive simulations, topic by topic"];
+  if (course.id === "unit1" || course.id === "unit2") {   // the 2027 edition (built Nov 2026): 3 versions, answers apart
+    stages[0].tiles[0] = ["notes", "Lesson notes", "A lesson deck for every lesson"];
+    stages[1].tiles[2] = ["books", "Classified books · 2027 edition", "Practice + past papers, past papers only, expertise"];
+  }
   if (["linear", "unit1", "unit2", "wma11"].includes(course.id)) {
     links["interactive-lab"] = `https://eliteiglab.com/lab/index.html?course=${course.id}`;
   }
@@ -403,7 +407,7 @@
   }
   if (root.querySelector("[data-topic-num]")) {
     const script = document.createElement("script");
-    script.src = `data/topic-index/${course.id}.js?v=20261024a`;
+    script.src = `data/topic-index/${course.id}.js?v=20261129p`;
     script.async = true;
     script.onload = showTopicProgress;
     document.head.appendChild(script);

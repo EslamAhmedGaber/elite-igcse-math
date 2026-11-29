@@ -33,3 +33,7 @@ body.classified-edition {
   .classified-edition .lib-courses a { padding: 8px; }
   .classified-edition .lib-courses a strong { font-size: 13px; }
 }
+/* Modular 2027 edition: the three versions, each with a tag and a description */
+.classified-versions a { display: flex; flex-direction: column; gap: 4px; align-items: flex-start; }
+.classified-versions small { line-height: 1.45; }
+.classified-versions .classified-version-tag { display: inline-block; padding: 2px 8px; border-radius: 4px; background: #f5d76e; color: #0b2545; font-weight: 700; font-size: 12px; letter-spacing: .2px; }

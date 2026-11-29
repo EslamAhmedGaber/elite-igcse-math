@@ -14,9 +14,9 @@
   const params = (id) => id === "linear" ? "pathway=linear" : `pathway=modular&unit=Unit+${id === "unit1" ? "1" : "2"}`;
   /* Modular V7: three versions of every book, each a student book with NO answers + a separate answers book. */
   const VERSIONS = {
-    classified: { label: "Practice + past papers", pick: (b) => b, blurb: "Practice by skill and case, then every past-paper question." },
-    pastpapers: { label: "Past papers only", pick: (b) => b.pastPapers, blurb: "Every past-paper question of each lesson, case by case, easy to hard." },
-    expertise: { label: "Expertise", pick: (b) => b.expertise, blurb: "The hardest past-paper questions: late questions of a Higher paper (Q20+) and 5+ mark questions." }
+    classified: { label: "Practice + past papers", tag: "Start here", pick: (b) => b, blurb: "For learning a lesson. Warm-ups and practice questions skill by skill, easy to hard, then every past-paper question of the lesson. No answers inside; the worked answers are a separate book." },
+    pastpapers: { label: "Past papers only", tag: "For revision", pick: (b) => b.pastPapers, blurb: "Only the real past-paper questions of each lesson (Unit papers and the Linear questions that fit the unit), grouped by question type, easy to hard. Worked answers in a separate book." },
+    expertise: { label: "Expertise", tag: "For top grades", pick: (b) => b.expertise, blurb: "The hardest past-paper questions of each lesson: the late questions of a Higher paper (Q20 onwards) and every question worth 5 marks or more. Do them after the past papers." }
   };
   const hasVersions = Boolean(current && current.complete && current.complete.pastPapers);
   const version = hasVersions && VERSIONS[query.get("version")] ? query.get("version") : "classified";
@@ -33,12 +33,12 @@
   const versionNav = hasVersions ? `<nav class="lib-courses classified-versions" aria-label="Choose book version">${Object.entries(VERSIONS).map(([key, v]) => {
     const q = new URLSearchParams(location.search);
     q.set("version", key);
-    return `<a href="classified-books.html?${esc(q.toString())}" ${key === version ? 'class="is-active" aria-current="page"' : ""}><strong>${esc(v.label)}</strong><small>${esc(v.blurb)}</small></a>`;
+    return `<a href="classified-books.html?${esc(q.toString())}" ${key === version ? 'class="is-active" aria-current="page"' : ""}><small class="classified-version-tag">${esc(v.tag)}</small><strong>${esc(v.label)}</strong><small>${esc(v.blurb)}</small></a>`;
   }).join("")}</nav>` : "";
-  document.title = `${course.name} | 2026 Classified + Practice | Elite Mathematics`;
+  document.title = hasVersions ? `${course.name} | Classified 2027 edition | Elite Mathematics` : `${course.name} | 2026 Classified + Practice | Elite Mathematics`;
   root.innerHTML = `
-    <section class="lib-hero"><div><span class="lib-eyebrow">${esc(course.code)} &middot; Student edition &middot; 2026</span>
-    <h1>${esc(course.name)} Classified + Practice</h1><p>${current ? (hasVersions ? "Every lesson: a lesson deck for class, then the classified book in three versions. Student books have no answers inside; the worked answers are a separate book." : "Every lesson: notes, practice by skill and case, then every past-paper question (Unit papers and Linear questions that fit the unit), with worked answers.") : "Practice questions, past-paper questions and topic answer keys."}</p></div></section>
+    <section class="lib-hero"><div><span class="lib-eyebrow">${esc(course.code)} &middot; ${hasVersions ? "2027 edition &middot; updated November 2026" : "Student edition &middot; 2026"}</span>
+    <h1>${esc(course.name)} ${hasVersions ? "Classified &middot; 2027 edition" : "Classified + Practice"}</h1><p>${current ? (hasVersions ? "Every lesson: a lesson deck for class, then the classified book in three versions. Student books have no answers inside; the worked answers are a separate book." : "Every lesson: notes, practice by skill and case, then every past-paper question (Unit papers and Linear questions that fit the unit), with worked answers.") : "Practice questions, past-paper questions and topic answer keys."}</p></div></section>
     <nav class="lib-courses" aria-label="Choose course">${Object.values(catalog.courses).map((c) => `<a href="classified-books.html?${params(c.id)}" ${c.id === selected ? 'class="is-active" aria-current="page"' : ""}><strong>${esc(c.name)}</strong><small>${esc(c.code)}</small></a>`).join("")}</nav>
     <p class="lib-foot"><a href="downloads.html?${params(selected)}">All book editions</a> &middot; <a href="library.html?${params(selected)}#notes">Notes</a></p>
     ${current ? `<p class="lib-foot"><a href="${esc(course.notes.href)}">${hasVersions ? "All lesson decks of the unit" : "Complete unit notes"}</a></p>` : selected !== "linear" ? '<p class="lib-note">Linear topic books matched to this Modular unit.</p>' : ""}

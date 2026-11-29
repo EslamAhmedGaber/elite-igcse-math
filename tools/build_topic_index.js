@@ -115,8 +115,11 @@ function buildIgcse(id) {
   const topics = {};
   const missed = {};
   const bankCount = {};
+  const byNum = new Map(notes.map((t) => [String(t.num), t]));
   igcseQuestions(cfg).forEach((q) => {
-    const note = byKey.get(key(BANK_TO_NOTE[q.topic] || q.topic));
+    // Modular: every question carries its lesson (U1T32 -> note "32"), the one lesson list since 28 Nov 2026.
+    const lesson = cfg.mode === "modular" && /^U[12]T(\d+)/.exec(q.modular_lesson || "");
+    const note = lesson ? byNum.get(lesson[1]) : byKey.get(key(BANK_TO_NOTE[q.topic] || q.topic));
     if (!note) { missed[q.topic] = (missed[q.topic] || 0) + 1; return; }
     const entry = topics[note.num] || (topics[note.num] = { ids: [] });
     entry.ids.push(q.id.replace(/^all::/, ""));
