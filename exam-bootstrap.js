@@ -36,11 +36,11 @@
     setLoading(true);
     await root.EliteRuntime.loadScript(selectedData, { id: "eliteExamCourseData" });
     if (!ialCourse && !baccalaureate) {
-      await root.EliteRuntime.loadScript("topic-normalizer.js?v=20261128u12", { id: "eliteExamTopicNormalizer" });
+      await root.EliteRuntime.loadScript("topic-normalizer.js?v=20261129n", { id: "eliteExamTopicNormalizer" });
     }
     if (!ialCourse && !baccalaureate && (pathway === "modular" || root.ELITE_PATHWAY?.mode === "modular")) {
-      await root.EliteRuntime.loadScript("data/modular-v7-lessons.js?v=20261128u12", { id: "examV7Lessons" });
-      await root.EliteRuntime.loadScript("modular-v7-bank.js?v=20261128u12", { id: "examV7Bank" });
+      await root.EliteRuntime.loadScript("data/modular-v7-lessons.js?v=20261129n", { id: "examV7Lessons" });
+      await root.EliteRuntime.loadScript("modular-v7-bank.js?v=20261129n", { id: "examV7Bank" });
     }
     await root.EliteRuntime.loadScript("exam.js?v=20261127v7", { id: "eliteExamApp" });
     setLoading(false);

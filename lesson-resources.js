@@ -116,10 +116,13 @@
 
   function v7Files(entry) {
     if (!entry) return [];
-    const notes = { ...entry, href: entry.href.replace(/_Student\.pdf$/, "_Notes.pdf"), mb: 0, bytes: 0, pages: 0 };
+    const notes = entry.notes ? { ...entry.notes, title: entry.title } : { ...entry, href: entry.href.replace(/_Student\.pdf$/, "_Notes.pdf"), mb: 0, bytes: 0, pages: 0 };
+    const own = (book) => (book ? { ...book, title: entry.title } : null);
     return [
-      fileFrom(notes, "notes", "Notes"),
-      fileFrom(entry, "classified", "Classified practice"),
+      fileFrom(notes, "notes", entry.pastPapers ? "Lesson notes" : "Notes"),
+      fileFrom(entry, "classified", entry.pastPapers ? "Classified: practice + past papers" : "Classified practice"),
+      fileFrom(own(entry.pastPapers), "pastpapers", "Past papers only"),
+      fileFrom(own(entry.expertise), "expertise", "Expertise: hardest past papers"),
       entry.solutions ? fileFrom({ ...entry.solutions, title: entry.title }, "answers", "Worked answers") : null
     ].filter(Boolean);
   }
@@ -167,9 +170,9 @@
   /* ============================================================ browser */
 
   const CATALOG_SCRIPTS = [
-    ["v7", "modular-v7-data.js?v=20261128u12", () => root.ELITE_MODULAR_V7],
+    ["v7", "modular-v7-data.js?v=20261129n", () => root.ELITE_MODULAR_V7],
     ["classified", "classified-books-data.js?v=20261010a", () => root.ELITE_CLASSIFIED_2026],
-    ["library", "library-data.js?v=20261128u12", () => root.ELITE_LIBRARY]
+    ["library", "library-data.js?v=20261129n", () => root.ELITE_LIBRARY]
   ];
   let catalogPromise = null;
 
@@ -337,7 +340,7 @@
     state.matched = found.matched;
     state.files = found.files;
     modal.querySelector("#lrTitle").textContent = `Send notes + classified · ${found.matched || String(ctx.topic).replace(/^V7\s+\S+\s*·\s*/, "")}`;
-    found.files.forEach((f) => { if (f.kind !== "answers") state.chosen.add(f.kind); });
+    found.files.forEach((f) => { if (f.kind === "notes" || f.kind === "classified") state.chosen.add(f.kind); });
     prepare();
   }
 
