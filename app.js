@@ -477,9 +477,14 @@ function configureBank() {
   els.bankSubtitle.textContent = info.subtitle || "Search, filter, zoom, select, solve, and print questions from the active bank.";
   els.bankButtons.forEach((button) => button.classList.toggle("active", button.dataset.bank === activeBank));
   const topicSource = window.ELITE_PATHWAY?.isModular ? scopedQuestions : questions;
-  fillSelect(els.topicFilter, info.topics || uniqueSorted(topicSource.map((q) => q.topic)), "All topics");
+  // Modular: the bank's lesson list covers both units; keep only the chosen unit's lessons (in order).
+  const present = new Set(topicSource.map((q) => q.topic));
+  const topicList = info.topics
+    ? (window.ELITE_PATHWAY?.isModular ? info.topics.filter((t) => present.has(t)) : info.topics)
+    : uniqueSorted(topicSource.map((q) => q.topic));
+  fillSelect(els.topicFilter, topicList, "All topics");
   fillSelect(els.paperFilter, uniqueSorted(questions.map((q) => q.paper)), "All papers");
-  fillSelect(els.worksheetTopic, info.topics || uniqueSorted(topicSource.map((q) => q.topic)), "Use current filters");
+  fillSelect(els.worksheetTopic, topicList, "Use current filters");
   renderHeroPreview(window.ELITE_PATHWAY?.mode === "modular" ? getScopedQuestions(questions) : questions);
   renderTopicStrip(window.ELITE_PATHWAY?.mode === "modular" ? getScopedQuestions(questions) : questions);
   syncFocusFilterOptions();
