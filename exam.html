@@ -32,7 +32,7 @@
   <script defer src="print-utils.js?v=baccalaureate-20260902a"></script>
   <script defer src="paper-print.js?v=20261128x"></script>
   <script defer src="revision-engine.js?v=20260530b"></script>
-  <script defer src="exam-bootstrap.js?v=20261127v7"></script>
+  <script defer src="exam-bootstrap.js?v=20261129q"></script>
   <script defer src="course-modules.js?v=20261129p"></script>
   <script defer src="lead.js?v=20261020t1"></script>
   <script defer src="compact-questions.js?v=20261022a"></script>
@@ -244,6 +244,7 @@
         <div class="exam-check-row">
           <label><input id="examUnsolvedOnly" type="checkbox"> Use unsolved only</label>
           <label><input id="examAvoidRepeats" type="checkbox"> Avoid recent repeats (last 6 papers)</label>
+          <label><input id="examPastOnly" type="checkbox" data-past-only> Past-paper questions only (no practice questions)</label>
         </div>
         <section id="examPlanSummary" class="exam-plan" aria-live="polite" aria-label="Paper summary before building"></section>
       </section>
@@ -314,6 +315,7 @@
                 <label>Max marks
                   <input id="builderMaxMarks" type="number" min="0" step="1">
                 </label>
+                <label class="builder-check"><input id="builderPastOnly" type="checkbox" data-past-only> Past-paper questions only</label>
               </div>
             </section>
 
@@ -415,6 +417,7 @@
           <label><input id="smartMistakes" type="checkbox" checked> Due Mistake Box questions</label>
           <label><input id="smartWeakTopics" type="checkbox" checked> Weakest topics</label>
           <label><input id="smartUnsolved" type="checkbox" checked> Unsolved questions</label>
+          <label><input id="smartPastOnly" type="checkbox" data-past-only> Past-paper questions only</label>
         </div>
         <div class="planner-actions compact">
           <button id="generateSmartBtn" class="primary" type="button">Build revision book</button>

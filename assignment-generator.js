@@ -408,7 +408,7 @@
         return;
       }
       if (!eligible.length) {
-        warnings.push({ type: "ep-only-topic", topic, message: `"${topic}" only has Elite Practice questions, which are switched off.` });
+        warnings.push({ type: "ep-only-topic", topic, message: `"${topic}" only has practice questions, which are switched off.` });
         return;
       }
       pool[topic] = eligible;
@@ -1211,7 +1211,7 @@
             ${Core.layoutOptions().map((option) => `<option value="${option.key}"${option.key === Core.DEFAULT_LAYOUT ? " selected" : ""}>${escapeHtml(option.label)}</option>`).join("")}
           </select>
         </label>
-        <label class="lt-checkline asg-ep"><input type="checkbox" id="asgEP" checked> Include Elite Practice questions</label>
+        <label class="lt-checkline asg-ep"><input type="checkbox" id="asgEP" checked> Include practice questions (untick = past-paper questions only)</label>
       </div>
       <p class="lt-muted">Printed in the mock-exam paper design (cover, formulae sheet, test code). Time is estimated at ${Core.MINUTES_PER_MARK} minutes per mark. A question never repeats inside one assignment.</p>
       <div class="lt-warn" id="asgError" hidden></div>
@@ -1607,7 +1607,7 @@
               ${Core.layoutOptions().map((option) => `<option value="${option.key}"${option.key === Core.DEFAULT_LAYOUT ? " selected" : ""}>${escapeHtml(option.label)}</option>`).join("")}
             </select>
           </label>
-          <label class="lt-checkline asg-ep"><input type="checkbox" id="asgEP" checked> Include Elite Practice questions</label>
+          <label class="lt-checkline asg-ep"><input type="checkbox" id="asgEP" checked> Include practice questions (untick = past-paper questions only)</label>
         </div>` : `
         <div class="lt-warn"><strong>${modalState.mode === "union" ? "No topics at all yet." : "No topics in common."}</strong> ${modalState.mode === "union"
           ? "Nobody counted above has completed any topic in this course yet, so there is nothing to build a group assignment from."

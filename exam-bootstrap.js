@@ -42,7 +42,7 @@
       await root.EliteRuntime.loadScript("data/modular-v7-lessons.js?v=20261129n", { id: "examV7Lessons" });
       await root.EliteRuntime.loadScript("modular-v7-bank.js?v=20261129n", { id: "examV7Bank" });
     }
-    await root.EliteRuntime.loadScript("exam.js?v=20261127v7", { id: "eliteExamApp" });
+    await root.EliteRuntime.loadScript("exam.js?v=20261129q", { id: "eliteExamApp" });
     setLoading(false);
   }
 

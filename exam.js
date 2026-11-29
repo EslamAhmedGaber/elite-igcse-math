@@ -312,6 +312,13 @@
   const SOLVED_KEY = course.solvedKey;
   const SELECTED_KEY = course.selectedKey;
   const SAVED_TESTS_KEY = `eliteSavedTestsV1${keySuffix}`;
+  /* "Past-paper questions only": leaves out the practice questions (Elite Practice "EP" and the
+     lesson practice "V7"). Off = practice included (the default). One setting for random mocks,
+     topic tests and revision books, remembered per course. */
+  const PAST_ONLY_KEY = `elitePastPapersOnlyV1${keySuffix}`;
+  let pastPapersOnly = false;
+  try { pastPapersOnly = window.localStorage.getItem(PAST_ONLY_KEY) === "1"; } catch (err) { /* private mode */ }
+  const isPracticeQuestion = (question) => question.ep === true || question.paper_code === "EP" || question.paper_code === "V7" || question.code === "EP";
   const MIN_REVISION_COUNT = 10;
   const DRAFT_KEY = `eliteTestBuilderDraftV1${keySuffix}`;
   const MAX_FILTER_RESULTS = 80;
@@ -638,6 +645,7 @@
   function topicPoolCount(topic, bank, unit, part = "") {
     return questions
       .filter((question) => questionMatchesBank(question, bank))
+      .filter((question) => !pastPapersOnly || !isPracticeQuestion(question))
       .filter((question) => questionMatchesPart(question, part))
       .filter((question) => questionMatchesUnit(question, unit))
       .filter((question) => questionMatchesTopic(question, topic)).length;
@@ -805,6 +813,7 @@
     const topic = els.customTopic?.value || "";
     const papers = questions
       .filter((question) => questionMatchesBank(question, bank))
+      .filter((question) => !pastPapersOnly || !isPracticeQuestion(question))
       .filter((question) => questionMatchesPart(question, part))
       .filter((question) => questionMatchesUnit(question, unit))
       .filter((question) => questionMatchesTopic(question, topic))
@@ -988,6 +997,7 @@
     const needle = search.trim().toLowerCase();
     return questions
       .filter((question) => questionMatchesBank(question, bank))
+      .filter((question) => !pastPapersOnly || !isPracticeQuestion(question))
       .filter((question) => questionMatchesPart(question, part))
       .filter((question) => questionMatchesUnit(question, unit))
       .filter((question) => questionMatchesTopic(question, topic))
@@ -3380,6 +3390,22 @@
       input.addEventListener("input", updateSmartAnalysis);
       input.addEventListener("change", updateSmartAnalysis);
     });
+  // One "past-paper questions only" setting, shown in the random, topic-test and revision-book panels.
+  const pastOnlyBoxes = [...document.querySelectorAll("[data-past-only]")];
+  pastOnlyBoxes.forEach((box) => {
+    box.checked = pastPapersOnly;
+    box.addEventListener("change", () => {
+      pastPapersOnly = box.checked;
+      pastOnlyBoxes.forEach((other) => { other.checked = pastPapersOnly; });
+      try { window.localStorage.setItem(PAST_ONLY_KEY, pastPapersOnly ? "1" : "0"); } catch (err) { /* private mode */ }
+      refreshTopicOptions();
+      refreshBuilderPaperOptions();
+      renderBuilderResults();
+      refreshSmartTopicOptions();
+      lastRevisionBook = null;
+      renderSmartAnalysis();
+    });
+  });
   els.smartTopicMix?.addEventListener("change", () => {
     lastRevisionBook = null;
     updateTopicMixSummary(els.smartTopicMix, els.smartTopicMixSummary);
