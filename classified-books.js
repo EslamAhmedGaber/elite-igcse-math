@@ -9,13 +9,13 @@
   const unit = (query.get("unit") || "").toLowerCase().replace(/[^a-z0-9]/g, "");
   const selected = catalog.courses[query.get("course")] ? query.get("course")
     : ["unit1", "4wm1"].includes(unit) ? "unit1" : ["unit2", "4wm2"].includes(unit) ? "unit2" : "linear";
-  const current = query.get("edition") !== "2026" && window.ELITE_MODULAR_V7?.[selected];
+  const current = window.ELITE_MODULAR_V7?.[selected];   // one edition (2027) for Linear and Modular since 29 Nov 2026
   const course = current || catalog.courses[selected];
   const params = (id) => id === "linear" ? "pathway=linear" : `pathway=modular&unit=Unit+${id === "unit1" ? "1" : "2"}`;
   /* Modular V7: three versions of every book, each a student book with NO answers + a separate answers book. */
   const VERSIONS = {
     classified: { label: "Practice + past papers", tag: "Start here", pick: (b) => b, blurb: "For learning a lesson. Warm-ups and practice questions skill by skill, easy to hard, then every past-paper question of the lesson. No answers inside; the worked answers are a separate book." },
-    pastpapers: { label: "Past papers only", tag: "For revision", pick: (b) => b.pastPapers, blurb: "Only the real past-paper questions of each lesson (Unit papers and the Linear questions that fit the unit), grouped by question type, easy to hard. Worked answers in a separate book." },
+    pastpapers: { label: "Past papers only", tag: "For revision", pick: (b) => b.pastPapers, blurb: "Only the real past-paper questions of each lesson (Linear 4MA1 and Modular unit papers), grouped by question type, easy to hard. Worked answers in a separate book." },
     expertise: { label: "Expertise", tag: "For top grades", pick: (b) => b.expertise, blurb: "The hardest past-paper questions of each lesson: the late questions of a Higher paper (Q20 onwards) and every question worth 5 marks or more. Do them after the past papers." }
   };
   const hasVersions = Boolean(current && current.complete && current.complete.pastPapers);
@@ -40,7 +40,7 @@
     <section class="lib-hero"><div><span class="lib-eyebrow">${esc(course.code)} &middot; ${hasVersions ? "2027 edition &middot; updated November 2026" : "Student edition &middot; 2026"}</span>
     <h1>${esc(course.name)} ${hasVersions ? "Classified &middot; 2027 edition" : "Classified + Practice"}</h1><p>${current ? (hasVersions ? "Every lesson: a lesson deck for class, then the classified book in three versions. Student books have no answers inside; the worked answers are a separate book." : "Every lesson: notes, practice by skill and case, then every past-paper question (Unit papers and Linear questions that fit the unit), with worked answers.") : "Practice questions, past-paper questions and topic answer keys."}</p></div></section>
     <nav class="lib-courses" aria-label="Choose course">${Object.values(catalog.courses).map((c) => `<a href="classified-books.html?${params(c.id)}" ${c.id === selected ? 'class="is-active" aria-current="page"' : ""}><strong>${esc(c.name)}</strong><small>${esc(c.code)}</small></a>`).join("")}</nav>
-    <p class="lib-foot"><a href="downloads.html?${params(selected)}">All book editions</a> &middot; <a href="library.html?${params(selected)}#notes">Notes</a></p>
+    <p class="lib-foot"><a href="downloads.html?${params(selected)}">All books</a> &middot; <a href="library.html?${params(selected)}#notes">Notes</a></p>
     ${current ? `<p class="lib-foot"><a href="${esc(course.notes.href)}">${hasVersions ? "All lesson decks of the unit" : "Complete unit notes"}</a></p>` : selected !== "linear" ? '<p class="lib-note">Linear topic books matched to this Modular unit.</p>' : ""}
     ${versionNav}
     <section class="lib-section" id="complete"><div class="lib-section-head"><h2>Complete book</h2></div>

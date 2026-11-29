@@ -24,7 +24,7 @@
   }
 
   // Modular 2027 edition: the notes are lesson decks; each lesson also has a copy with the teacher key.
-  const isDeck = (c) => /^unit[12]$/.test(c.id);
+  const isDeck = (c) => /^unit[12]$/.test(c.id) || (c.id === "linear" && Array.isArray(c.notes && c.notes.chapters) && c.notes.chapters.some((ch) => (ch.topics || []).some((t) => t.practiceNotesHref)));
 
   function actions(file, label) {
     if (!file) return `<span class="lib-missing">Not available</span>`;
@@ -56,7 +56,7 @@
     const complete = n.complete && n.complete.length ? `
       <article class="lib-block">
         <h3>Complete Book</h3>
-        <p class="lib-note">${isDeck(c) ? `All ${esc((n.topics || []).length)} lesson decks of the unit, in unit order.` : `All ${c.id === "linear" ? "58" : esc((n.topics || []).length)} topics: notes, worked examples and practice, with the answers at the end of each topic.`}${n.complete.length > 1 ? " Split into parts so each file opens quickly." : ""}</p>
+        <p class="lib-note">${isDeck(c) ? `All ${esc((n.topics || (n.chapters || []).flatMap((ch) => ch.topics || [])).length)} lesson decks, ${c.id === "linear" ? "in the Linear order" : "in unit order"}.` : `All ${c.id === "linear" ? "58" : esc((n.topics || []).length)} topics: notes, worked examples and practice, with the answers at the end of each topic.`}${n.complete.length > 1 ? " Split into parts so each file opens quickly." : ""}</p>
         <ul class="lib-list">${partRows(n.complete, isDeck(c) ? "2027 edition" : "With Answers")}</ul>
       </article>`
       : n.releaseStatus ? `
@@ -74,8 +74,8 @@
         <ul class="lib-list">${chaptersWithBooks.map((ch) => `
           <li class="lib-row">
             <span class="lib-row-title"><b class="lib-num">${esc(ch.number)}</b><strong>${esc(ch.title)}</strong>
-            <small>${esc(ch.topics.length)} topics · ${size(ch.booklet)}</small></span>
-            ${actions(ch.booklet, "With Answers")}
+            <small>${esc(ch.topics.length)} ${isDeck(c) ? "lessons" : "topics"} · ${size(ch.booklet)}</small></span>
+            ${actions(ch.booklet, isDeck(c) ? "Lesson decks" : "With Answers")}
           </li>`).join("")}</ul>
       </article>` : "";
       topics = n.chapters.map((ch) => topicList(`Chapter ${ch.number} · ${ch.title}`, ch.topics)).join("");
@@ -118,7 +118,7 @@
         <div>
           <span class="lib-eyebrow">${esc(c.family)} · ${esc(c.code)}</span>
           <h1>${esc(c.name)} ${isDeck(c) ? "Lesson Notes · 2027 edition" : "Notes"}</h1>
-          <p>${isDeck(c) ? `A lesson deck for every lesson. For practice and past papers, open the <a href="classified-books.html?pathway=modular&amp;unit=Unit+${c.id.slice(-1)}">classified books</a>.` : "Topic-by-topic visual notes, worked examples and answers."}</p>
+          <p>${isDeck(c) ? `A lesson deck for every lesson. For practice and past papers, open the <a href="classified-books.html?${c.id === "linear" ? "pathway=linear" : `pathway=modular&amp;unit=Unit+${c.id.slice(-1)}`}">classified books</a>.` : "Topic-by-topic visual notes, worked examples and answers."}</p>
         </div>
       </section>
       ${notesSection(c)}

@@ -143,6 +143,16 @@
         return out;
       }
     }
+    // 2026-11-29: Linear uses the same 60 lessons (ELITE_MODULAR_V7.linear, same files).
+    const linearLessons = courseId === "linear" && catalogs.v7 && catalogs.v7.linear ? catalogs.v7.linear.topics || [] : [];
+    if (linearLessons.length) {
+      const entry = v7Id ? linearLessons.find((t) => t.id === v7Id[1]) : (linearLessons.find((t) => norm(t.title) === norm(name)) || bestMatch(name, linearLessons));
+      if (entry) {
+        out.matched = entry.title;
+        out.files = v7Files(entry);
+        return out;
+      }
+    }
     if (courseId === "linear" || modular) {
       const notes = bestMatch(name, linearNotes(catalogs));
       const classified = bestMatch(name, linearClassified(catalogs));
@@ -170,9 +180,9 @@
   /* ============================================================ browser */
 
   const CATALOG_SCRIPTS = [
-    ["v7", "modular-v7-data.js?v=20261129n", () => root.ELITE_MODULAR_V7],
+    ["v7", "modular-v7-data.js?v=20261129L", () => root.ELITE_MODULAR_V7],
     ["classified", "classified-books-data.js?v=20261010a", () => root.ELITE_CLASSIFIED_2026],
-    ["library", "library-data.js?v=20261129n", () => root.ELITE_LIBRARY]
+    ["library", "library-data.js?v=20261129L", () => root.ELITE_LIBRARY]
   ];
   let catalogPromise = null;
 

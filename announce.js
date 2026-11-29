@@ -5,13 +5,13 @@
 (function () {
   "use strict";
   const ANNOUNCEMENT = {
-    id: "edition-2027-modular-launch",
+    id: "edition-2027-launch-linear-modular",
     until: "2026-12-06T23:59:59+02:00",          // one launch week, then it disappears by itself
     launch: true,                                  // gold launch look for the week
     tag: "2027 edition is out",
-    text: "Modular Unit 1 & Unit 2: a lesson deck for every lesson, and classified books in three versions (practice + past papers, past papers only, expertise), answers in a separate book.",
+    text: "Linear (4MA1) and Modular Unit 1 & Unit 2: a lesson deck for every lesson, and classified books in three versions (practice + past papers, past papers only, expertise), answers in a separate book.",
     next: "Coming next: Pure 1 · Pure 2 · Pure 3 · Mechanics 1",
-    link: "classified-books.html?pathway=modular&unit=Unit+1",
+    link: "classified-books.html?pathway=linear",
     linkText: "See the new books"
   };
   if (typeof document === "undefined") return;

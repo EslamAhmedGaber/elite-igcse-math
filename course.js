@@ -30,7 +30,7 @@
   // book topics in library-data.js / classified-books-data.js) — a separate, known taxonomy.
   // papers = classified past papers.
   const FACTS = {
-    linear: { topics: 59, questions: 1354, papers: 60, glyph: "π" },
+    linear: { topics: 60, questions: 1354, papers: 60, glyph: "π" },
     unit1: { topics: 32, questions: 659, glyph: "√" },
     unit2: { topics: 33, questions: 697, glyph: "x²" },
     wma11: { topics: 13, questions: 189, papers: 19, glyph: "∫" },
@@ -320,7 +320,7 @@
   const facts = FACTS[course.id] || {};
   const stages = STAGES.map((stage) => ({ ...stage, tiles: stage.tiles.map((t) => t.slice()) }));
   if (course.id === "wme01") stages[0].tiles[1] = ["interactive-lab", "Mechanics Lab", "Interactive simulations, topic by topic"];
-  if (course.id === "unit1" || course.id === "unit2") {   // the 2027 edition (built Nov 2026): 3 versions, answers apart
+  if (course.id === "unit1" || course.id === "unit2" || course.id === "linear") {   // the 2027 edition (built Nov 2026): 3 versions, answers apart
     stages[0].tiles[0] = ["notes", "Lesson notes", "A lesson deck for every lesson"];
     stages[1].tiles[2] = ["books", "Classified books · 2027 edition", "Practice + past papers, past papers only, expertise"];
   }
@@ -407,7 +407,7 @@
   }
   if (root.querySelector("[data-topic-num]")) {
     const script = document.createElement("script");
-    script.src = `data/topic-index/${course.id}.js?v=20261129p`;
+    script.src = `data/topic-index/${course.id}.js?v=20261129L`;
     script.async = true;
     script.onload = showTopicProgress;
     document.head.appendChild(script);

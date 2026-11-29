@@ -238,8 +238,11 @@
       text: row.image ? "" : String(row.text || ""),
       ep: row.paperCode === "EP"
     });
+    // 2026-11-29: Linear uses the 60 lessons too - a question goes to its lesson's topic.
     const linear = (linearRows || [])
-      .filter((row) => row.bank === "all" && linearTopics.has(row.canonical))
+      .filter((row) => row.bank === "all")
+      .map((row) => (row.lessonTopic ? { ...row, canonical: row.lessonTopic } : row))
+      .filter((row) => linearTopics.has(row.canonical))
       .map(toRecord);
     const modular = { "Unit 1": [], "Unit 2": [] };
     (modularRows || []).forEach((row) => {
@@ -738,11 +741,11 @@
     try {
       delete root.ELITE_PATHWAY;
       await loadScript("questions-data.js?v=asg-q1", "asg-qdata-1");
-      await loadScript("topic-normalizer.js?v=asg-n1u12", "asg-norm-1");
+      await loadScript("topic-normalizer.js?v=asg-n1lin", "asg-norm-1");
       const linearRows = snapshotRows();
       root.ELITE_PATHWAY = { mode: "modular", label: () => "Unit" };
       await loadScript("questions-data.js?v=asg-q2", "asg-qdata-2");
-      await loadScript("topic-normalizer.js?v=asg-n2u12", "asg-norm-2");
+      await loadScript("topic-normalizer.js?v=asg-n2lin", "asg-norm-2");
       const modularRows = snapshotRows();
       const linearTopics = new Set((root.LINEAR_TOPIC_CATALOG || []).map((entry) => entry.topic));
       const indexes = Core.indexFromPasses(linearRows, modularRows, linearTopics);

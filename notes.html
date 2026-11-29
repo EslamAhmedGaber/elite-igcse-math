@@ -1,153 +1,22 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Notes | Elite IGCSE</title>
-  <meta name="description" content="Elite IGCSE Mathematics notes with answers for Linear 4MA1, Modular Unit 1 and Unit 2, IAL Pure 1, Pure 2 and Mechanics 1.">
-  <link rel="canonical" href="https://eliteigcse.com/notes.html">
-  <meta property="og:type" content="website">
-  <meta property="og:title" content="Notes | Elite IGCSE">
-  <meta property="og:description" content="Elite IGCSE Mathematics notes with answers for Linear 4MA1, Modular Unit 1 and Unit 2, IAL Pure 1, Pure 2 and Mechanics 1.">
-  <meta property="og:url" content="https://eliteigcse.com/notes.html">
-  <meta property="og:image" content="https://eliteigcse.com/assets/og-image.png?v=20261125">
-  <meta name="theme-color" content="#161B2E">
-  <link rel="manifest" href="manifest.webmanifest">
-  <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
-  <link rel="icon" href="assets/icon-192.png" type="image/png" sizes="192x192">
-  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <script src="pathway-bootstrap.js?v=20261129t"></script>
-  <link rel="stylesheet" href="styles.css?v=20261024u">
-  <link rel="stylesheet" href="elite-system.css?v=20260906b">
-  <link rel="stylesheet" href="elite-ux.css?v=20261129s">
-  <script defer src="firebase-config.js"></script>
-  <script defer src="cloud-progress.js?v=20261129t"></script>
-  <script defer src="course-modules.js?v=20261129t"></script>
-  <script defer src="linear-notes-data.js?v=20261009c"></script>
-  <script defer src="notes.js?v=20261009b"></script>
-  <script defer src="lead.js?v=20261129t"></script>
-  <script defer src="announce.js?v=20261129s"></script>
+  <title>Notes | Elite IGCSE Mathematics</title>
+  <meta name="robots" content="noindex">
+  <link rel="canonical" href="https://eliteigcse.com/library.html?pathway=linear#notes">
+  <meta http-equiv="refresh" content="0; url=/library.html?pathway=linear#notes">
+  <script>
+    /* The Linear notes are the 2027-edition lesson decks on the library page (29 Nov 2026). */
+    (function () {
+      var q = new URLSearchParams(location.search);
+      var p = q.get("pathway");
+      var target = p === "modular" ? "/library.html?pathway=modular&unit=" + encodeURIComponent(q.get("unit") || "Unit 1") + "#notes"
+        : p === "pure" ? "/library.html?pathway=pure&course=" + encodeURIComponent(q.get("course") || "wma11") + "#notes"
+        : "/library.html?pathway=linear#notes";
+      location.replace(target);
+    })();
+  </script>
 </head>
-<body data-page="notes" data-course-palette="linear" data-pathway="linear">
-
-  <header class="site-header">
-    <a class="site-brand" href="index.html" aria-label="Elite IGCSE Mathematics home">
-      <span class="brand-mark">NOTES</span>
-      <span class="brand-title">Elite IGCSE Mathematics</span>
-    </a>
-    <button id="navToggle" class="nav-toggle" type="button" aria-label="Toggle menu" aria-expanded="false">
-      <span></span><span></span><span></span>
-    </button>
-    <nav class="site-nav pathway-tabs" aria-label="Main"></nav>
-    <div class="site-cta">
-      <button class="button cloud-auth-button" type="button" data-cloud-login>Sign in free</button>
-      <a class="button cloud-account-button" href="progress.html" data-cloud-account hidden>My Progress</a>
-      <a class="button primary" data-lead-trigger="whatsapp" href="https://wa.me/201120009622">WhatsApp Help</a>
-    </div>
-  </header>
-
-  <main class="page">
-    <section class="notes-hero" aria-labelledby="notesTitle">
-      <div>
-        <span class="eyebrow">Notes with answers</span>
-        <h1 id="notesTitle">Learn the method first, then practise the exact topic.</h1>
-        <p>Choose a course, then open the notes for the topic you are studying. Each new visual note includes answers.</p>
-        <div class="notes-hero-actions">
-          <a class="button primary" href="notes.html?pathway=linear#linearNotes">Linear notes</a>
-          <a class="button primary" href="library.html?pathway=modular&amp;unit=Unit+1#notes">Unit 1 notes</a>
-          <a class="button primary" href="library.html?pathway=modular&amp;unit=Unit+2#notes">Unit 2 notes</a>
-          <a class="button primary" href="library.html?pathway=pure&amp;course=wma11#notes">Pure 1 notes</a>
-          <a class="button solution" href="library.html?pathway=pure&amp;course=wma12#notes">Pure 2 notes</a>
-          <a class="button light" href="library.html?pathway=pure&amp;course=wme01#notes">Mechanics 1 notes</a>
-        </div>
-      </div>
-      <div class="notes-loop-card" aria-label="Notes workflow">
-        <strong>Student loop</strong>
-        <ol>
-          <li>Choose your course and topic.</li>
-          <li>Read the visual note and check the answers.</li>
-          <li>Jump into the filtered classified bank.</li>
-          <li>Use mistakes and tests for revision.</li>
-        </ol>
-      </div>
-    </section>
-
-    <section class="notes-library notes-course-library" id="linearNotes" aria-labelledby="linearNotesTitle" data-linear-notes-root>
-      <span class="eyebrow">Linear 4MA1</span>
-      <h2 id="linearNotesTitle">Linear notes</h2>
-      <p>Loading Linear topic notes and booklets...</p>
-    </section>
-
-    <section class="notes-library" aria-labelledby="notesLibraryTitle">
-      <span class="eyebrow">All courses</span>
-      <h2 id="notesLibraryTitle">Visual notes by course</h2>
-      <div class="notes-grid">
-        <article class="note-card">
-          <strong>IGCSE Linear (4MA1)</strong>
-          <p>New visual notes are live for 55 of 59 topics across Chapters 1-6.</p>
-          <p><a class="button primary" href="library.html?pathway=linear#notes">Notes</a></p>
-        </article>
-        <article class="note-card">
-          <strong>Modular Unit 1 (4WM1)</strong>
-          <p>New visual notes with answers are live for 26 of 32 Unit 1 topics. The remaining topics are being prepared.</p>
-          <p><a class="button primary" href="library.html?pathway=modular&amp;unit=Unit+1#notes">Notes</a></p>
-        </article>
-        <article class="note-card">
-          <strong>Modular Unit 2 (4WM2)</strong>
-          <p>New visual notes with answers are live for 29 of 33 Unit 2 topics. The remaining topics are being prepared.</p>
-          <p><a class="button primary" href="library.html?pathway=modular&amp;unit=Unit+2#notes">Notes</a></p>
-        </article>
-        <article class="note-card">
-          <strong>IAL Pure 1 (WMA11)</strong>
-          <p>13 topic notes with answers and the complete Pure 1 book.</p>
-          <p><a class="button primary" href="library.html?pathway=pure&amp;course=wma11#notes">Notes</a></p>
-        </article>
-        <article class="note-card">
-          <strong>IAL Pure 2 (WMA12)</strong>
-          <p>12 topic notes with answers and the complete Pure 2 book.</p>
-          <p><a class="button primary" href="library.html?pathway=pure&amp;course=wma12#notes">Notes</a></p>
-        </article>
-        <article class="note-card">
-          <strong>IAL Mechanics 1 (WME01)</strong>
-          <p>10 topic notes with answers and the complete Mechanics 1 book.</p>
-          <p><a class="button primary" href="library.html?pathway=pure&amp;course=wme01#notes">Notes</a></p>
-        </article>
-      </div>
-    </section>
-  </main>
-
-  <footer class="site-footer">
-    <div class="footer-grid">
-      <div>
-        <span class="footer-brand-line">Elite IGCSE Academy</span>
-        <p class="footer-brand-tagline">Past-paper mastery, classified by topic.</p>
-        <p class="footer-brand-blurb">Strategy notes, classified banks, test builders, and worked solutions prepared by Dr Eslam Ahmed.</p>
-      </div>
-      <div>
-        <strong>Notes</strong>
-        <p><a href="notes.html?pathway=linear#linearNotes">Linear notes</a></p>
-        <p><a href="ial/wma11/index.html#ialNotes">Pure 1 notes</a></p>
-        <p><a href="ial/wma12/index.html#ialNotes">Pure 2 notes</a></p>
-        <p><a href="ial/wma13/index.html#ialNotes">Pure 3 notes</a></p>
-        <p><a href="ial/wme01/index.html#ialNotes">Mechanics 1 notes</a></p>
-      </div>
-      <div>
-        <strong>Practice</strong>
-        <p><a href="practice.html?pathway=linear&amp;bank=all">Linear classified</a></p>
-        <p><a href="practice.html?pathway=modular&amp;choose=unit">Modular classified</a></p>
-        <p><a href="exam.html">Build tests</a></p>
-      </div>
-      <div>
-        <strong>Connect</strong>
-        <p><a href="https://wa.me/201120009622" data-lead-trigger="whatsapp">WhatsApp &middot; +20&nbsp;112&nbsp;000&nbsp;9622</a></p>
-        <p><a href="about.html">About Dr Eslam</a></p>
-      </div>
-    </div>
-  </footer>
-
-  <script defer src="/wa-float.js?v=20261112a"></script>
-</body>
+<body><p><a href="/library.html?pathway=linear#notes">Open the notes</a></p></body>
 </html>

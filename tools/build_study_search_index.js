@@ -169,7 +169,7 @@ const courses = [
     code: "4WM1",
     unit: "Unit 1",
     links: modularUnit1.links,
-    notesHref: "/notes.html?pathway=modular&unit=Unit+1#linearNotes",
+    notesHref: "/library.html?pathway=modular&unit=Unit+1#notes",
     storage: { solved: "solvedExpertiseQuestions", mistakes: "eliteMistakeBoxV1" },
   }),
   courseFromGroup("modular", {
@@ -179,7 +179,7 @@ const courses = [
     code: "4WM2",
     unit: "Unit 2",
     links: modularUnit2.links,
-    notesHref: "/notes.html?pathway=modular&unit=Unit+2#linearNotes",
+    notesHref: "/library.html?pathway=modular&unit=Unit+2#notes",
     storage: { solved: "solvedExpertiseQuestions", mistakes: "eliteMistakeBoxV1" },
   }),
   courseFromGroup("pure", {

@@ -45,9 +45,9 @@ if (!data.items.some((item) => item.courseId === "modular2" && item.type === "No
 }
 
 const linearNotes = data.items.filter((item) => item.type === "Note" && item.courseId === "linear");
-if (linearNotes.length !== 58) throw new Error(`Expected 58 current Linear notes, got ${linearNotes.length}`);
+if (linearNotes.length !== 60) throw new Error(`Expected 60 Linear lesson decks (2027 edition), got ${linearNotes.length}`);
 linearNotes.forEach((note) => {
-  if (!note.href.includes("/downloads/Linear/VisualNotes/") || !note.href.includes("v=20261009c")) {
+  if (!/\/downloads\/Modular\/V7\/Unit[12]\/U[12]T\d+_Notes\.pdf$/.test(note.href)) {   // 2027 edition: the lesson decks
     throw new Error(`Stale or unexpected Linear note search link: ${note.href}`);
   }
 });

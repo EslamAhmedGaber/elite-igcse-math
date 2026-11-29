@@ -10,462 +10,724 @@
    "unit": "Topic",
    "coverage": "",
    "notes": {
-    "complete": [],
+    "complete": [
+     {
+      "asset": "Linear_Complete_Notes.pdf",
+      "href": "https://github.com/EslamAhmedGaber/elite-igcse-math/releases/download/modular-books-20261129/Linear_Complete_Notes.pdf",
+      "pages": 1303,
+      "mb": 22.11,
+      "bytes": 22112971,
+      "sha256": "fa8383f8d43248435259ccff32f1a3824cf403a9afc773480e65cfb3aa925250",
+      "release": true
+     }
+    ],
     "chapters": [
      {
       "number": 1,
-      "title": "Numbers & the Number System",
-      "booklet": null,
+      "title": "Foundations",
+      "booklet": {
+       "asset": "Linear_Chapter1_Notes.pdf",
+       "href": "https://github.com/EslamAhmedGaber/elite-igcse-math/releases/download/modular-books-20261129/Linear_Chapter1_Notes.pdf",
+       "pages": 284,
+       "mb": 4.59,
+       "bytes": 4590068,
+       "sha256": "34d883666092d374899ccf34266a6c29429bd9258f0473eebf77f7fe2d394dc4",
+       "release": true
+      },
       "topics": [
        {
-        "num": "1.1",
+        "num": "01",
         "title": "Number Toolkit",
-        "href": "downloads/Linear/VisualNotes/C1_T01_Number_Toolkit/Number_Toolkit_Visual_Notes.pdf?v=20261009c",
-        "pages": 16,
-        "mb": 0.38
+        "olt": "U1T01",
+        "anchor": "U1T01",
+        "href": "downloads/Modular/V7/Unit1/U1T01_Notes.pdf",
+        "practiceNotesHref": "https://github.com/EslamAhmedGaber/elite-igcse-math/releases/download/modular-books-20261129/U1T01_NotesAnswers.pdf",
+        "pages": 22,
+        "mb": 2.31
        },
        {
-        "num": "1.2",
-        "title": "Set Notation & Venn Diagrams",
-        "href": "downloads/Linear/VisualNotes/C1_T02_Sets_and_Venn_Diagrams/Sets_and_Venn_Diagrams_Visual_Notes.pdf?v=20261009c",
-        "pages": 18,
-        "mb": 0.42
+        "num": "02",
+        "title": "Prime Factorisation, HCF and LCM",
+        "olt": "U2T03",
+        "anchor": "U2T03",
+        "href": "downloads/Modular/V7/Unit2/U2T03_Notes.pdf",
+        "practiceNotesHref": "https://github.com/EslamAhmedGaber/elite-igcse-math/releases/download/modular-books-20261129/U2T03_NotesAnswers.pdf",
+        "pages": 22,
+        "mb": 2.33
        },
        {
-        "num": "1.3",
-        "title": "Prime Factors, HCF & LCM",
-        "href": "downloads/Linear/VisualNotes/C1_T03_Prime_Factors_HCF_LCM/Prime_Factors_HCF_LCM_Visual_Notes.pdf?v=20261009c",
-        "pages": 16,
-        "mb": 0.39
-       },
-       {
-        "num": "1.4",
-        "title": "Powers, Roots & Standard Form",
-        "href": "downloads/Linear/VisualNotes/C1_T04_Powers_Roots_Standard_Form/Powers_Roots_Standard_Form_Visual_Notes.pdf?v=20261009c",
-        "pages": 18,
-        "mb": 0.42
-       },
-       {
-        "num": "1.5",
+        "num": "03",
         "title": "Fractions",
-        "href": "downloads/Linear/VisualNotes/C1_T05_Fractions/Fractions_Visual_Notes.pdf?v=20261009c",
-        "pages": 18,
-        "mb": 0.42
+        "olt": "U1T05",
+        "anchor": "U1T05",
+        "href": "downloads/Modular/V7/Unit1/U1T05_Notes.pdf",
+        "practiceNotesHref": "https://github.com/EslamAhmedGaber/elite-igcse-math/releases/download/modular-books-20261129/U1T05_NotesAnswers.pdf",
+        "pages": 25,
+        "mb": 2.28
        },
        {
-        "num": "1.6",
-        "title": "Percentages",
-        "href": "downloads/Linear/VisualNotes/C1_T06_Percentages/Percentages_Visual_Notes.pdf?v=20261009c",
-        "pages": 18,
-        "mb": 0.42
+        "num": "04",
+        "title": "Fractions, Decimals and Percentages",
+        "olt": "U1T08",
+        "anchor": "U1T08",
+        "href": "downloads/Modular/V7/Unit1/U1T08_Notes.pdf",
+        "practiceNotesHref": "https://github.com/EslamAhmedGaber/elite-igcse-math/releases/download/modular-books-20261129/U1T08_NotesAnswers.pdf",
+        "pages": 22,
+        "mb": 2.27
        },
        {
-        "num": "1.7",
-        "title": "Compound Interest & Depreciation",
-        "href": "downloads/Linear/VisualNotes/C1_T07_Compound_Interest/Compound_Interest_Visual_Notes.pdf?v=20261009c",
-        "pages": 16,
-        "mb": 0.39
+        "num": "05",
+        "title": "Percentage Change and Reverse Percentages",
+        "olt": "U2T06",
+        "anchor": "U2T06",
+        "href": "downloads/Modular/V7/Unit2/U2T06_Notes.pdf",
+        "practiceNotesHref": "https://github.com/EslamAhmedGaber/elite-igcse-math/releases/download/modular-books-20261129/U2T06_NotesAnswers.pdf",
+        "pages": 25,
+        "mb": 2.44
        },
        {
-        "num": "1.8",
-        "title": "Fractions, Decimals & Percentages",
-        "href": "downloads/Linear/VisualNotes/C1_T08_Fractions_Decimals_Percentages/Fractions_Decimals_Percentages_Visual_Notes.pdf?v=20261009c",
-        "pages": 16,
-        "mb": 0.39
-       },
-       {
-        "num": "1.9",
-        "title": "Rounding, Estimation & Bounds",
-        "href": "downloads/Linear/VisualNotes/C1_T09_Rounding_Estimation_Bounds/Rounding_Estimation_Bounds_Visual_Notes.pdf?v=20261009c",
-        "pages": 18,
-        "mb": 0.42
-       },
-       {
-        "num": "1.10",
-        "title": "Surds",
-        "href": "downloads/Linear/VisualNotes/C1_T10_Surds/Surds_Visual_Notes.pdf?v=20261009c",
-        "pages": 16,
-        "mb": 0.39
-       },
-       {
-        "num": "1.11",
+        "num": "06",
         "title": "Using a Calculator",
-        "href": "downloads/Linear/VisualNotes/C1_T11_Using_a_Calculator/Using_a_Calculator_Visual_Notes.pdf?v=20261009c",
-        "pages": 14,
-        "mb": 0.36
+        "olt": "U1T11",
+        "anchor": "U1T11",
+        "href": "downloads/Modular/V7/Unit1/U1T11_Notes.pdf",
+        "practiceNotesHref": "https://github.com/EslamAhmedGaber/elite-igcse-math/releases/download/modular-books-20261129/U1T11_NotesAnswers.pdf",
+        "pages": 19,
+        "mb": 2.26
        },
        {
-        "num": "1.12",
-        "title": "Ratio Toolkit",
-        "href": "downloads/Linear/VisualNotes/C1_T12_Ratio_Toolkit/Ratio_Toolkit_Visual_Notes.pdf?v=20261009c",
+        "num": "07",
+        "title": "Algebraic Notation and Simplifying",
+        "olt": "U1T16",
+        "anchor": "U1T16",
+        "href": "downloads/Modular/V7/Unit1/U1T16_Notes.pdf",
+        "practiceNotesHref": "https://github.com/EslamAhmedGaber/elite-igcse-math/releases/download/modular-books-20261129/U1T16_NotesAnswers.pdf",
+        "pages": 24,
+        "mb": 2.3
+       },
+       {
+        "num": "08",
+        "title": "Substitution, Expressions and Formulae",
+        "olt": "U2T16",
+        "anchor": "U2T16",
+        "href": "downloads/Modular/V7/Unit2/U2T16_Notes.pdf",
+        "practiceNotesHref": "https://github.com/EslamAhmedGaber/elite-igcse-math/releases/download/modular-books-20261129/U2T16_NotesAnswers.pdf",
         "pages": 16,
-        "mb": 0.39
+        "mb": 2.23
        },
        {
-        "num": "1.13",
-        "title": "Ratio Problem Solving",
-        "href": "downloads/Linear/VisualNotes/C1_T13_Ratio_Problem_Solving/Ratio_Problem_Solving_Visual_Notes.pdf?v=20261009c",
-        "pages": 16,
-        "mb": 0.39
+        "num": "09",
+        "title": "Indices and Roots",
+        "olt": "U1T17",
+        "anchor": "U1T17",
+        "href": "downloads/Modular/V7/Unit1/U1T17_Notes.pdf",
+        "practiceNotesHref": "https://github.com/EslamAhmedGaber/elite-igcse-math/releases/download/modular-books-20261129/U1T17_NotesAnswers.pdf",
+        "pages": 28,
+        "mb": 2.32
        },
        {
-        "num": "1.14",
-        "title": "Exchange Rates & Best Buys",
-        "href": "downloads/Linear/VisualNotes/C1_T14_Exchange_Rates_Best_Buys/Exchange_Rates_Best_Buys_Visual_Notes.pdf?v=20261009c",
-        "pages": 12,
-        "mb": 0.32
+        "num": "10",
+        "title": "Expanding Brackets",
+        "olt": "U1T18",
+        "anchor": "U1T18",
+        "href": "downloads/Modular/V7/Unit1/U1T18_Notes.pdf",
+        "practiceNotesHref": "https://github.com/EslamAhmedGaber/elite-igcse-math/releases/download/modular-books-20261129/U1T18_NotesAnswers.pdf",
+        "pages": 28,
+        "mb": 2.28
        },
        {
-        "num": "1.15",
-        "title": "Direct & Inverse Proportion",
-        "href": "downloads/Linear/VisualNotes/C1_T15_Direct_Inverse_Proportion/Direct_Inverse_Proportion_Visual_Notes.pdf?v=20261009c",
-        "pages": 18,
-        "mb": 0.43
+        "num": "11",
+        "title": "Factorising",
+        "olt": "U1T19",
+        "anchor": "U1T19",
+        "href": "downloads/Modular/V7/Unit1/U1T19_Notes.pdf",
+        "practiceNotesHref": "https://github.com/EslamAhmedGaber/elite-igcse-math/releases/download/modular-books-20261129/U1T19_NotesAnswers.pdf",
+        "pages": 25,
+        "mb": 2.26
+       },
+       {
+        "num": "12",
+        "title": "Solving Linear Equations",
+        "olt": "U1T24",
+        "anchor": "U1T24",
+        "href": "downloads/Modular/V7/Unit1/U1T24_Notes.pdf",
+        "practiceNotesHref": "https://github.com/EslamAhmedGaber/elite-igcse-math/releases/download/modular-books-20261129/U1T24_NotesAnswers.pdf",
+        "pages": 28,
+        "mb": 2.27
        }
       ]
      },
      {
       "number": 2,
-      "title": "Equations, Formulae & Identities",
-      "booklet": null,
+      "title": "Number",
+      "booklet": {
+       "asset": "Linear_Chapter2_Notes.pdf",
+       "href": "https://github.com/EslamAhmedGaber/elite-igcse-math/releases/download/modular-books-20261129/Linear_Chapter2_Notes.pdf",
+       "pages": 190,
+       "mb": 4.25,
+       "bytes": 4247935,
+       "sha256": "d342f03ebd952151d2c57481d0a21d9e6be84b2a5a04389633f436e65f95dfa8",
+       "release": true
+      },
       "topics": [
        {
-        "num": "2.1",
-        "title": "Algebra Toolkit",
-        "href": "downloads/Linear/VisualNotes/C2_T01_Algebra_Toolkit/Algebra_Toolkit_Visual_Notes.pdf?v=20261009c",
-        "pages": 18,
-        "mb": 0.43
-       },
-       {
-        "num": "2.2",
-        "title": "Algebraic Roots & Indices",
-        "href": "downloads/Linear/VisualNotes/C2_T02_Roots_and_Indices/Roots_and_Indices_Visual_Notes.pdf?v=20261009c",
-        "pages": 20,
-        "mb": 0.47
-       },
-       {
-        "num": "2.3",
-        "title": "Expanding Brackets",
-        "href": "downloads/Linear/VisualNotes/C2_T03_Expanding_Brackets/Expanding_Brackets_Visual_Notes.pdf?v=20261009c",
-        "pages": 20,
-        "mb": 0.45
-       },
-       {
-        "num": "2.4",
-        "title": "Factorising",
-        "href": "downloads/Linear/VisualNotes/C2_T04_Factorisation/Factorisation_Visual_Notes.pdf?v=20261009c",
-        "pages": 18,
-        "mb": 0.43
-       },
-       {
-        "num": "2.5",
-        "title": "Completing the Square",
-        "href": "downloads/Linear/VisualNotes/C2_T05_Completing_the_Square/Completing_the_Square_Visual_Notes.pdf?v=20261009c",
-        "pages": 18,
-        "mb": 0.43
-       },
-       {
-        "num": "2.6",
-        "title": "Algebraic Fractions",
-        "href": "downloads/Linear/VisualNotes/C2_T06_Algebraic_Fractions/Algebraic_Fractions_Visual_Notes.pdf?v=20261009c",
-        "pages": 20,
-        "mb": 0.46
-       },
-       {
-        "num": "2.7",
-        "title": "Rearranging Formulae",
-        "href": "downloads/Linear/VisualNotes/C2_T07_Rearranging_Formulas/Rearranging_Formulas_Visual_Notes.pdf?v=20261009c",
-        "pages": 18,
-        "mb": 0.43
-       },
-       {
-        "num": "2.8",
-        "title": "Algebraic Proof",
-        "href": "downloads/Linear/VisualNotes/C2_T08_Algebraic_Proof/Algebraic_Proof_Visual_Notes.pdf?v=20261009c",
-        "pages": 18,
-        "mb": 0.43
-       },
-       {
-        "num": "2.9",
-        "title": "Solving Linear Equations",
-        "href": "downloads/Linear/VisualNotes/C2_T09_Linear_Equations/Linear_Equations_Visual_Notes.pdf?v=20261009c",
+        "num": "13",
+        "title": "Standard Form",
+        "olt": "U2T04",
+        "anchor": "U2T04",
+        "href": "downloads/Modular/V7/Unit2/U2T04_Notes.pdf",
+        "practiceNotesHref": "https://github.com/EslamAhmedGaber/elite-igcse-math/releases/download/modular-books-20261129/U2T04_NotesAnswers.pdf",
         "pages": 22,
-        "mb": 0.52
+        "mb": 2.36
        },
        {
-        "num": "2.10",
-        "title": "Solving Quadratics",
-        "href": "downloads/Linear/VisualNotes/C2_T10_Solving_Quadratics/Solving_Quadratics_Visual_Notes.pdf?v=20261009c",
-        "pages": 20,
-        "mb": 0.46
+        "num": "14",
+        "title": "Surds",
+        "olt": "U1T10",
+        "anchor": "U1T10",
+        "href": "downloads/Modular/V7/Unit1/U1T10_Notes.pdf",
+        "practiceNotesHref": "https://github.com/EslamAhmedGaber/elite-igcse-math/releases/download/modular-books-20261129/U1T10_NotesAnswers.pdf",
+        "pages": 21,
+        "mb": 2.25
        },
        {
-        "num": "2.11",
-        "title": "Solving Inequalities",
-        "href": "downloads/Linear/VisualNotes/C2_T11_Inequalities/Inequalities_Visual_Notes.pdf?v=20261009c",
+        "num": "15",
+        "title": "Rounding, Estimation and Bounds",
+        "olt": "U1T09",
+        "anchor": "U1T09",
+        "href": "downloads/Modular/V7/Unit1/U1T09_Notes.pdf",
+        "practiceNotesHref": "https://github.com/EslamAhmedGaber/elite-igcse-math/releases/download/modular-books-20261129/U1T09_NotesAnswers.pdf",
+        "pages": 24,
+        "mb": 2.35
+       },
+       {
+        "num": "16",
+        "title": "Compound Interest and Depreciation",
+        "olt": "U2T07",
+        "anchor": "U2T07",
+        "href": "downloads/Modular/V7/Unit2/U2T07_Notes.pdf",
+        "practiceNotesHref": "https://github.com/EslamAhmedGaber/elite-igcse-math/releases/download/modular-books-20261129/U2T07_NotesAnswers.pdf",
+        "pages": 22,
+        "mb": 2.46
+       },
+       {
+        "num": "17",
+        "title": "Ratio",
+        "olt": "U2T12",
+        "anchor": "U2T12",
+        "href": "downloads/Modular/V7/Unit2/U2T12_Notes.pdf",
+        "practiceNotesHref": "https://github.com/EslamAhmedGaber/elite-igcse-math/releases/download/modular-books-20261129/U2T12_NotesAnswers.pdf",
+        "pages": 42,
+        "mb": 2.53
+       },
+       {
+        "num": "18",
+        "title": "Direct and Inverse Proportion",
+        "olt": "U2T15",
+        "anchor": "U2T15",
+        "href": "downloads/Modular/V7/Unit2/U2T15_Notes.pdf",
+        "practiceNotesHref": "https://github.com/EslamAhmedGaber/elite-igcse-math/releases/download/modular-books-20261129/U2T15_NotesAnswers.pdf",
+        "pages": 25,
+        "mb": 2.33
+       },
+       {
+        "num": "19",
+        "title": "Exchange Rates and Best Buys",
+        "olt": "U1T14",
+        "anchor": "U1T14",
+        "href": "downloads/Modular/V7/Unit1/U1T14_Notes.pdf",
+        "practiceNotesHref": "https://github.com/EslamAhmedGaber/elite-igcse-math/releases/download/modular-books-20261129/U1T14_NotesAnswers.pdf",
+        "pages": 16,
+        "mb": 2.26
+       },
+       {
+        "num": "20",
+        "title": "Speed, Density and Pressure",
+        "olt": "U1T39",
+        "anchor": "U1T39",
+        "href": "downloads/Modular/V7/Unit1/U1T39_Notes.pdf",
+        "practiceNotesHref": "https://github.com/EslamAhmedGaber/elite-igcse-math/releases/download/modular-books-20261129/U1T39_NotesAnswers.pdf",
         "pages": 18,
-        "mb": 0.42
-       },
-       {
-        "num": "2.12",
-        "title": "Simultaneous Equations",
-        "href": "downloads/Linear/VisualNotes/C2_T12_Simultaneous_Equations/Simultaneous_Equations_Visual_Notes.pdf?v=20261009c",
-        "pages": 20,
-        "mb": 0.45
-       },
-       {
-        "num": "2.13",
-        "title": "Forming & Solving Equations",
-        "href": "downloads/Linear/VisualNotes/C2_T13_Forming_Equations/Forming_Equations_Visual_Notes.pdf?v=20261009c",
-        "pages": 18,
-        "mb": 0.42
+        "mb": 2.28
        }
       ]
      },
      {
       "number": 3,
-      "title": "Sequences, Functions & Graphs",
-      "booklet": null,
+      "title": "Algebra",
+      "booklet": {
+       "asset": "Linear_Chapter3_Notes.pdf",
+       "href": "https://github.com/EslamAhmedGaber/elite-igcse-math/releases/download/modular-books-20261129/Linear_Chapter3_Notes.pdf",
+       "pages": 250,
+       "mb": 4.66,
+       "bytes": 4663905,
+       "sha256": "8c92afcd832dd0c29060995e0efff799601ada70fffef58cac1af9c36fbd8a61",
+       "release": true
+      },
       "topics": [
        {
-        "num": "3.1",
+        "num": "21",
+        "title": "Forming and Solving Equations",
+        "olt": "U1T28",
+        "anchor": "U1T28",
+        "href": "downloads/Modular/V7/Unit1/U1T28_Notes.pdf",
+        "practiceNotesHref": "https://github.com/EslamAhmedGaber/elite-igcse-math/releases/download/modular-books-20261129/U1T28_NotesAnswers.pdf",
+        "pages": 25,
+        "mb": 2.43
+       },
+       {
+        "num": "22",
+        "title": "Rearranging Formulae",
+        "olt": "U2T22",
+        "anchor": "U2T22",
+        "href": "downloads/Modular/V7/Unit2/U2T22_Notes.pdf",
+        "practiceNotesHref": "https://github.com/EslamAhmedGaber/elite-igcse-math/releases/download/modular-books-20261129/U2T22_NotesAnswers.pdf",
+        "pages": 25,
+        "mb": 2.27
+       },
+       {
+        "num": "23",
+        "title": "Solving Quadratic Equations",
+        "olt": "U1T25",
+        "anchor": "U1T25",
+        "href": "downloads/Modular/V7/Unit1/U1T25_Notes.pdf",
+        "practiceNotesHref": "https://github.com/EslamAhmedGaber/elite-igcse-math/releases/download/modular-books-20261129/U1T25_NotesAnswers.pdf",
+        "pages": 28,
+        "mb": 2.35
+       },
+       {
+        "num": "24",
+        "title": "Completing the Square",
+        "olt": "U1T20",
+        "anchor": "U1T20",
+        "href": "downloads/Modular/V7/Unit1/U1T20_Notes.pdf",
+        "practiceNotesHref": "https://github.com/EslamAhmedGaber/elite-igcse-math/releases/download/modular-books-20261129/U1T20_NotesAnswers.pdf",
+        "pages": 24,
+        "mb": 2.29
+       },
+       {
+        "num": "25",
+        "title": "Algebraic Fractions",
+        "olt": "U1T21",
+        "anchor": "U1T21",
+        "href": "downloads/Modular/V7/Unit1/U1T21_Notes.pdf",
+        "practiceNotesHref": "https://github.com/EslamAhmedGaber/elite-igcse-math/releases/download/modular-books-20261129/U1T21_NotesAnswers.pdf",
+        "pages": 26,
+        "mb": 2.29
+       },
+       {
+        "num": "26",
+        "title": "Simultaneous Equations",
+        "olt": "U2T27",
+        "anchor": "U2T27",
+        "href": "downloads/Modular/V7/Unit2/U2T27_Notes.pdf",
+        "practiceNotesHref": "https://github.com/EslamAhmedGaber/elite-igcse-math/releases/download/modular-books-20261129/U2T27_NotesAnswers.pdf",
+        "pages": 27,
+        "mb": 2.44
+       },
+       {
+        "num": "27",
+        "title": "Solving Inequalities",
+        "olt": "U2T26",
+        "anchor": "U2T26",
+        "href": "downloads/Modular/V7/Unit2/U2T26_Notes.pdf",
+        "practiceNotesHref": "https://github.com/EslamAhmedGaber/elite-igcse-math/releases/download/modular-books-20261129/U2T26_NotesAnswers.pdf",
+        "pages": 24,
+        "mb": 2.47
+       },
+       {
+        "num": "28",
+        "title": "Algebraic Proof",
+        "olt": "U2T23",
+        "anchor": "U2T23",
+        "href": "downloads/Modular/V7/Unit2/U2T23_Notes.pdf",
+        "practiceNotesHref": "https://github.com/EslamAhmedGaber/elite-igcse-math/releases/download/modular-books-20261129/U2T23_NotesAnswers.pdf",
+        "pages": 24,
+        "mb": 2.28
+       },
+       {
+        "num": "29",
         "title": "Sequences",
-        "href": "downloads/Linear/VisualNotes/C3_T01_Sequences/Sequences_Visual_Notes.pdf?v=20261009c",
-        "pages": 18,
-        "mb": 0.42
+        "olt": "U2T29",
+        "anchor": "U2T29",
+        "href": "downloads/Modular/V7/Unit2/U2T29_Notes.pdf",
+        "practiceNotesHref": "https://github.com/EslamAhmedGaber/elite-igcse-math/releases/download/modular-books-20261129/U2T29_NotesAnswers.pdf",
+        "pages": 23,
+        "mb": 2.28
        },
        {
-        "num": "3.2",
-        "title": "Coordinate Geometry",
-        "href": "downloads/Linear/VisualNotes/C3_T02_Coordinate_Geometry/Coordinate_Geometry_Visual_Notes.pdf?v=20261009c",
-        "pages": 16,
-        "mb": 0.4
-       },
-       {
-        "num": "3.3",
+        "num": "30",
         "title": "Functions",
-        "href": "downloads/Linear/VisualNotes/C3_T03_Functions/Functions_Visual_Notes.pdf?v=20261009c",
-        "pages": 18,
-        "mb": 0.43
-       },
-       {
-        "num": "3.4",
-        "title": "Linear Graphs y = mx + c",
-        "href": "downloads/Linear/VisualNotes/C3_T04_Linear_Graphs/Linear_Graphs_Visual_Notes.pdf?v=20261009c",
-        "pages": 16,
-        "mb": 0.39
-       },
-       {
-        "num": "3.5",
-        "title": "Graphs of Functions",
-        "href": "downloads/Linear/VisualNotes/C3_T05_Graphs_of_Functions/Graphs_of_Functions_Visual_Notes.pdf?v=20261009c",
-        "pages": 16,
-        "mb": 0.4
-       },
-       {
-        "num": "3.6",
-        "title": "Estimating Gradients",
-        "href": "downloads/Linear/VisualNotes/C3_T06_Estimating_Gradients/Estimating_Gradients_Visual_Notes.pdf?v=20261009c",
-        "pages": 14,
-        "mb": 0.36
-       },
-       {
-        "num": "3.7",
-        "title": "Real-Life Graphs",
-        "href": "downloads/Linear/VisualNotes/C3_T07_Real_Life_Graphs/Real_Life_Graphs_Visual_Notes.pdf?v=20261009c",
-        "pages": 14,
-        "mb": 0.35
-       },
-       {
-        "num": "3.8",
-        "title": "Graphing Inequalities",
-        "href": "downloads/Linear/VisualNotes/C3_T08_Graphing_Inequalities/Graphing_Inequalities_Visual_Notes.pdf?v=20261009c",
-        "pages": 12,
-        "mb": 0.32
-       },
-       {
-        "num": "3.9",
-        "title": "Transformations of Graphs",
-        "href": "downloads/Linear/VisualNotes/C3_T09_Transformations_of_Graphs/Transformations_of_Graphs_Visual_Notes.pdf?v=20261009c",
-        "pages": 16,
-        "mb": 0.4
-       },
-       {
-        "num": "3.10",
-        "title": "Differentiation & Turning Points",
-        "href": "downloads/Linear/VisualNotes/C3_T10_Differentiation/Differentiation_Visual_Notes.pdf?v=20261009c",
-        "pages": 16,
-        "mb": 0.4
+        "olt": "U2T30",
+        "anchor": "U2T30",
+        "href": "downloads/Modular/V7/Unit2/U2T30_Notes.pdf",
+        "practiceNotesHref": "https://github.com/EslamAhmedGaber/elite-igcse-math/releases/download/modular-books-20261129/U2T30_NotesAnswers.pdf",
+        "pages": 24,
+        "mb": 2.33
        }
       ]
      },
      {
       "number": 4,
-      "title": "Geometry & Trigonometry",
-      "booklet": null,
+      "title": "Graphs",
+      "booklet": {
+       "asset": "Linear_Chapter4_Notes.pdf",
+       "href": "https://github.com/EslamAhmedGaber/elite-igcse-math/releases/download/modular-books-20261129/Linear_Chapter4_Notes.pdf",
+       "pages": 182,
+       "mb": 6.31,
+       "bytes": 6311470,
+       "sha256": "375ecac63875ce84702f3bd8ffb4ffb8b810070ceaa6f3b0b8aa6bbd8bbe3fe3",
+       "release": true
+      },
       "topics": [
        {
-        "num": "4.1",
-        "title": "Standard & Compound Units",
-        "href": "downloads/Linear/VisualNotes/C4_T01_Standard_Compound_Units/Standard_Compound_Units_Visual_Notes.pdf?v=20261009c",
+        "num": "31",
+        "title": "Linear Graphs",
+        "olt": "U1T32",
+        "anchor": "U1T32",
+        "href": "downloads/Modular/V7/Unit1/U1T32_Notes.pdf",
+        "practiceNotesHref": "https://github.com/EslamAhmedGaber/elite-igcse-math/releases/download/modular-books-20261129/U1T32_NotesAnswers.pdf",
+        "pages": 22,
+        "mb": 2.3
+       },
+       {
+        "num": "32",
+        "title": "Coordinate Geometry",
+        "olt": "U1T31",
+        "anchor": "U1T31",
+        "href": "downloads/Modular/V7/Unit1/U1T31_Notes.pdf",
+        "practiceNotesHref": "https://github.com/EslamAhmedGaber/elite-igcse-math/releases/download/modular-books-20261129/U1T31_NotesAnswers.pdf",
+        "pages": 22,
+        "mb": 2.37
+       },
+       {
+        "num": "33",
+        "title": "Drawing and Recognising Function Graphs",
+        "olt": "U1T33",
+        "anchor": "U1T33",
+        "href": "downloads/Modular/V7/Unit1/U1T33_Notes.pdf",
+        "practiceNotesHref": "https://github.com/EslamAhmedGaber/elite-igcse-math/releases/download/modular-books-20261129/U1T33_NotesAnswers.pdf",
+        "pages": 19,
+        "mb": 2.63
+       },
+       {
+        "num": "34",
+        "title": "Graphical Roots and Intersections",
+        "olt": "U2T33",
+        "anchor": "U2T33",
+        "href": "downloads/Modular/V7/Unit2/U2T33_Notes.pdf",
+        "practiceNotesHref": "https://github.com/EslamAhmedGaber/elite-igcse-math/releases/download/modular-books-20261129/U2T33_NotesAnswers.pdf",
+        "pages": 22,
+        "mb": 2.81
+       },
+       {
+        "num": "35",
+        "title": "Graphing Inequalities",
+        "olt": "U2T36",
+        "anchor": "U2T36",
+        "href": "downloads/Modular/V7/Unit2/U2T36_Notes.pdf",
+        "practiceNotesHref": "https://github.com/EslamAhmedGaber/elite-igcse-math/releases/download/modular-books-20261129/U2T36_NotesAnswers.pdf",
         "pages": 16,
-        "mb": 0.39
+        "mb": 2.51
        },
        {
-        "num": "4.2",
-        "title": "Angles in Polygons & Parallel Lines",
-        "href": "downloads/Linear/VisualNotes/C4_T02_Angles_Polygons_Parallel_Lines/Angles_Polygons_Parallel_Lines_Visual_Notes.pdf?v=20261009c",
-        "pages": 14,
-        "mb": 0.36
+        "num": "36",
+        "title": "Real-Life Graphs",
+        "olt": "U1T35",
+        "anchor": "U1T35",
+        "href": "downloads/Modular/V7/Unit1/U1T35_Notes.pdf",
+        "practiceNotesHref": "https://github.com/EslamAhmedGaber/elite-igcse-math/releases/download/modular-books-20261129/U1T35_NotesAnswers.pdf",
+        "pages": 19,
+        "mb": 2.96
        },
        {
-        "num": "4.3",
-        "title": "Bearings, Scale Drawing & Constructions",
-        "href": "downloads/Linear/VisualNotes/C4_T03_Bearings_Scale_Constructions/Bearings_Scale_Constructions_Visual_Notes.pdf?v=20261009c",
-        "pages": 16,
-        "mb": 0.39
+        "num": "37",
+        "title": "Estimating Gradients",
+        "olt": "U2T34",
+        "anchor": "U2T34",
+        "href": "downloads/Modular/V7/Unit2/U2T34_Notes.pdf",
+        "practiceNotesHref": "https://github.com/EslamAhmedGaber/elite-igcse-math/releases/download/modular-books-20261129/U2T34_NotesAnswers.pdf",
+        "pages": 18,
+        "mb": 2.91
        },
        {
-        "num": "4.4",
-        "title": "Circle Theorems",
-        "href": "downloads/Linear/VisualNotes/C4_T04_Circle_Theorems/Circle_Theorems_Visual_Notes.pdf?v=20261009c",
-        "pages": 16,
-        "mb": 0.39
+        "num": "38",
+        "title": "Transformations of Graphs",
+        "olt": "U2T37",
+        "anchor": "U2T37",
+        "href": "downloads/Modular/V7/Unit2/U2T37_Notes.pdf",
+        "practiceNotesHref": "https://github.com/EslamAhmedGaber/elite-igcse-math/releases/download/modular-books-20261129/U2T37_NotesAnswers.pdf",
+        "pages": 22,
+        "mb": 2.57
        },
        {
-        "num": "4.5",
-        "title": "Perimeter & Area",
-        "href": "downloads/Linear/VisualNotes/C4_T05_Area_Perimeter/Area_Perimeter_Visual_Notes.pdf?v=20261009c",
-        "pages": 14,
-        "mb": 0.35
-       },
-       {
-        "num": "4.6",
-        "title": "Circles, Arcs & Sectors",
-        "href": "downloads/Linear/VisualNotes/C4_T06_Circles_Arcs_Sectors/Circles_Arcs_Sectors_Visual_Notes.pdf?v=20261009c",
-        "pages": 14,
-        "mb": 0.35
-       },
-       {
-        "num": "4.7",
-        "title": "Volume & Surface Area",
-        "href": "downloads/Linear/VisualNotes/C4_T07_Volume_Surface_Area/Volume_Surface_Area_Visual_Notes.pdf?v=20261009c",
-        "pages": 14,
-        "mb": 0.35
-       },
-       {
-        "num": "4.8",
-        "title": "Congruence, Similarity & Geometrical Proof",
-        "href": "downloads/Linear/VisualNotes/C4_T08_Congruence_Similarity_Proof/Congruence_Similarity_Proof_Visual_Notes.pdf?v=20261009c",
-        "pages": 12,
-        "mb": 0.33
-       },
-       {
-        "num": "4.9",
-        "title": "Area & Volume of Similar Shapes",
-        "href": "downloads/Linear/VisualNotes/C4_T09_Area_Volume_Similar_Shapes/Area_Volume_Similar_Shapes_Visual_Notes.pdf?v=20261009c",
-        "pages": 14,
-        "mb": 0.35
-       },
-       {
-        "num": "4.10",
-        "title": "Right-Angled Triangles - Pythagoras & Trigonometry",
-        "href": "downloads/Linear/VisualNotes/C4_T10_Pythagoras_Trigonometry/Pythagoras_Trigonometry_Visual_Notes.pdf?v=20261009c",
-        "pages": 14,
-        "mb": 0.35
-       },
-       {
-        "num": "4.11",
-        "title": "Sine & Cosine Rules",
-        "href": "downloads/Linear/VisualNotes/C4_T11_Sine_Cosine_Rule/Sine_Cosine_Rule_Visual_Notes.pdf?v=20261009c",
-        "pages": 14,
-        "mb": 0.35
-       },
-       {
-        "num": "4.12",
-        "title": "3D Pythagoras & Trigonometry",
-        "href": "downloads/Linear/VisualNotes/C4_T12_3D_Pythagoras_Trigonometry/3D_Pythagoras_Trigonometry_Visual_Notes.pdf?v=20261009c",
-        "pages": 12,
-        "mb": 0.32
+        "num": "39",
+        "title": "Differentiation",
+        "olt": "U2T38",
+        "anchor": "U2T38",
+        "href": "downloads/Modular/V7/Unit2/U2T38_Notes.pdf",
+        "practiceNotesHref": "https://github.com/EslamAhmedGaber/elite-igcse-math/releases/download/modular-books-20261129/U2T38_NotesAnswers.pdf",
+        "pages": 22,
+        "mb": 2.37
        }
       ]
      },
      {
       "number": 5,
-      "title": "Vectors & Transformation Geometry",
-      "booklet": null,
+      "title": "Geometry and Measures",
+      "booklet": {
+       "asset": "Linear_Chapter5_Notes.pdf",
+       "href": "https://github.com/EslamAhmedGaber/elite-igcse-math/releases/download/modular-books-20261129/Linear_Chapter5_Notes.pdf",
+       "pages": 215,
+       "mb": 5.55,
+       "bytes": 5549532,
+       "sha256": "a5f4109a058be8b547dd03e5eb4485c9995a9b11afbc8df63396baa02515a42b",
+       "release": true
+      },
       "topics": [
        {
-        "num": "5.1",
-        "title": "Vectors",
-        "href": "downloads/Linear/VisualNotes/C5_T01_Vectors/Vectors_Visual_Notes.pdf?v=20261009c",
-        "pages": 16,
-        "mb": 0.39
+        "num": "40",
+        "title": "Angles, Lines, Triangles and Quadrilaterals",
+        "olt": "U1T40",
+        "anchor": "U1T40",
+        "href": "downloads/Modular/V7/Unit1/U1T40_Notes.pdf",
+        "practiceNotesHref": "https://github.com/EslamAhmedGaber/elite-igcse-math/releases/download/modular-books-20261129/U1T40_NotesAnswers.pdf",
+        "pages": 10,
+        "mb": 2.19
        },
        {
-        "num": "5.2",
-        "title": "Transformations",
-        "href": "downloads/Linear/VisualNotes/C5_T02_Transformations/Transformations_Visual_Notes.pdf?v=20261009c",
+        "num": "41",
+        "title": "Polygon Angle Sums and Regular Polygons",
+        "olt": "U2T40",
+        "anchor": "U2T40",
+        "href": "downloads/Modular/V7/Unit2/U2T40_Notes.pdf",
+        "practiceNotesHref": "https://github.com/EslamAhmedGaber/elite-igcse-math/releases/download/modular-books-20261129/U2T40_NotesAnswers.pdf",
         "pages": 16,
-        "mb": 0.39
+        "mb": 2.27
+       },
+       {
+        "num": "42",
+        "title": "Area, Perimeter and Solids",
+        "olt": "U1T43",
+        "anchor": "U1T43",
+        "href": "downloads/Modular/V7/Unit1/U1T43_Notes.pdf",
+        "practiceNotesHref": "https://github.com/EslamAhmedGaber/elite-igcse-math/releases/download/modular-books-20261129/U1T43_NotesAnswers.pdf",
+        "pages": 19,
+        "mb": 2.39
+       },
+       {
+        "num": "43",
+        "title": "Circumference, Area, Arcs and Sectors",
+        "olt": "U1T44",
+        "anchor": "U1T44",
+        "href": "downloads/Modular/V7/Unit1/U1T44_Notes.pdf",
+        "practiceNotesHref": "https://github.com/EslamAhmedGaber/elite-igcse-math/releases/download/modular-books-20261129/U1T44_NotesAnswers.pdf",
+        "pages": 19,
+        "mb": 2.42
+       },
+       {
+        "num": "44",
+        "title": "Volume and Surface Area",
+        "olt": "U2T45",
+        "anchor": "U2T45",
+        "href": "downloads/Modular/V7/Unit2/U2T45_Notes.pdf",
+        "practiceNotesHref": "https://github.com/EslamAhmedGaber/elite-igcse-math/releases/download/modular-books-20261129/U2T45_NotesAnswers.pdf",
+        "pages": 19,
+        "mb": 2.4
+       },
+       {
+        "num": "45",
+        "title": "Right-Angled Triangles",
+        "olt": "U1T48",
+        "anchor": "U1T48",
+        "href": "downloads/Modular/V7/Unit1/U1T48_Notes.pdf",
+        "practiceNotesHref": "https://github.com/EslamAhmedGaber/elite-igcse-math/releases/download/modular-books-20261129/U1T48_NotesAnswers.pdf",
+        "pages": 19,
+        "mb": 2.37
+       },
+       {
+        "num": "46",
+        "title": "Sine Rule, Cosine Rule and Triangle Area",
+        "olt": "U1T49",
+        "anchor": "U1T49",
+        "href": "downloads/Modular/V7/Unit1/U1T49_Notes.pdf",
+        "practiceNotesHref": "https://github.com/EslamAhmedGaber/elite-igcse-math/releases/download/modular-books-20261129/U1T49_NotesAnswers.pdf",
+        "pages": 19,
+        "mb": 2.37
+       },
+       {
+        "num": "47",
+        "title": "3D Pythagoras and Trigonometry",
+        "olt": "U1T50",
+        "anchor": "U1T50",
+        "href": "downloads/Modular/V7/Unit1/U1T50_Notes.pdf",
+        "practiceNotesHref": "https://github.com/EslamAhmedGaber/elite-igcse-math/releases/download/modular-books-20261129/U1T50_NotesAnswers.pdf",
+        "pages": 16,
+        "mb": 2.38
+       },
+       {
+        "num": "48",
+        "title": "Congruence, Similarity and Geometrical Proof",
+        "olt": "U2T46",
+        "anchor": "U2T46",
+        "href": "downloads/Modular/V7/Unit2/U2T46_Notes.pdf",
+        "practiceNotesHref": "https://github.com/EslamAhmedGaber/elite-igcse-math/releases/download/modular-books-20261129/U2T46_NotesAnswers.pdf",
+        "pages": 16,
+        "mb": 2.34
+       },
+       {
+        "num": "49",
+        "title": "Area and Volume of Similar Shapes",
+        "olt": "U2T47",
+        "anchor": "U2T47",
+        "href": "downloads/Modular/V7/Unit2/U2T47_Notes.pdf",
+        "practiceNotesHref": "https://github.com/EslamAhmedGaber/elite-igcse-math/releases/download/modular-books-20261129/U2T47_NotesAnswers.pdf",
+        "pages": 18,
+        "mb": 2.35
+       },
+       {
+        "num": "50",
+        "title": "Circle Theorems and Circle Facts",
+        "olt": "U2T42",
+        "anchor": "U2T42",
+        "href": "downloads/Modular/V7/Unit2/U2T42_Notes.pdf",
+        "practiceNotesHref": "https://github.com/EslamAhmedGaber/elite-igcse-math/releases/download/modular-books-20261129/U2T42_NotesAnswers.pdf",
+        "pages": 22,
+        "mb": 2.57
+       },
+       {
+        "num": "51",
+        "title": "Measures, Bearings, Scale Drawing and Constructions",
+        "olt": "U2T41",
+        "anchor": "U2T41",
+        "href": "downloads/Modular/V7/Unit2/U2T41_Notes.pdf",
+        "practiceNotesHref": "https://github.com/EslamAhmedGaber/elite-igcse-math/releases/download/modular-books-20261129/U2T41_NotesAnswers.pdf",
+        "pages": 22,
+        "mb": 2.4
        }
       ]
      },
      {
       "number": 6,
-      "title": "Statistics & Probability",
-      "booklet": null,
+      "title": "Vectors and Transformations",
+      "booklet": {
+       "asset": "Linear_Chapter6_Notes.pdf",
+       "href": "https://github.com/EslamAhmedGaber/elite-igcse-math/releases/download/modular-books-20261129/Linear_Chapter6_Notes.pdf",
+       "pages": 43,
+       "mb": 3.21,
+       "bytes": 3214152,
+       "sha256": "73f56324f591fe20c382e5160c8bdee00833aae299693a2b91eea6a1ce789523",
+       "release": true
+      },
       "topics": [
        {
-        "num": "6.1",
-        "title": "Statistics Toolkit",
-        "href": "downloads/Linear/VisualNotes/C6_T01_Statistics/Statistics_Visual_Notes.pdf?v=20261009c",
-        "pages": 16,
-        "mb": 0.39
+        "num": "52",
+        "title": "Transformations",
+        "olt": "U2T52",
+        "anchor": "U2T52",
+        "href": "downloads/Modular/V7/Unit2/U2T52_Notes.pdf",
+        "practiceNotesHref": "https://github.com/EslamAhmedGaber/elite-igcse-math/releases/download/modular-books-20261129/U2T52_NotesAnswers.pdf",
+        "pages": 22,
+        "mb": 2.91
        },
        {
-        "num": "6.2",
+        "num": "53",
+        "title": "Vectors",
+        "olt": "U2T51",
+        "anchor": "U2T51",
+        "href": "downloads/Modular/V7/Unit2/U2T51_Notes.pdf",
+        "practiceNotesHref": "https://github.com/EslamAhmedGaber/elite-igcse-math/releases/download/modular-books-20261129/U2T51_NotesAnswers.pdf",
+        "pages": 21,
+        "mb": 2.39
+       }
+      ]
+     },
+     {
+      "number": 7,
+      "title": "Statistics and Probability",
+      "booklet": {
+       "asset": "Linear_Chapter7_Notes.pdf",
+       "href": "https://github.com/EslamAhmedGaber/elite-igcse-math/releases/download/modular-books-20261129/Linear_Chapter7_Notes.pdf",
+       "pages": 139,
+       "mb": 6.01,
+       "bytes": 6011858,
+       "sha256": "3f1925d9945716608dc4910b86ab8ea971e1ecd47105745fb780476c6d52888e",
+       "release": true
+      },
+      "topics": [
+       {
+        "num": "54",
+        "title": "Statistical Diagrams, Averages and Spread",
+        "olt": "U2T53",
+        "anchor": "U2T53",
+        "href": "downloads/Modular/V7/Unit2/U2T53_Notes.pdf",
+        "practiceNotesHref": "https://github.com/EslamAhmedGaber/elite-igcse-math/releases/download/modular-books-20261129/U2T53_NotesAnswers.pdf",
+        "pages": 22,
+        "mb": 2.68
+       },
+       {
+        "num": "55",
         "title": "Histograms",
-        "href": "downloads/Linear/VisualNotes/C6_T02_Histograms/Histograms_Visual_Notes.pdf?v=20261009c",
-        "pages": 12,
-        "mb": 0.32
-       },
-       {
-        "num": "6.3",
-        "title": "Cumulative Frequency Diagrams",
-        "href": "downloads/Linear/VisualNotes/C6_T03_Cumulative_Frequency/Cumulative_Frequency_Visual_Notes.pdf?v=20261009c",
-        "pages": 12,
-        "mb": 0.33
-       },
-       {
-        "num": "6.4",
-        "title": "Probability Toolkit",
-        "href": "downloads/Linear/VisualNotes/C6_T04_Probability_Toolkit/Probability_Toolkit_Visual_Notes.pdf?v=20261009c",
-        "pages": 14,
-        "mb": 0.36
-       },
-       {
-        "num": "6.5",
-        "title": "Venn and Tree Diagrams",
-        "href": "downloads/Linear/VisualNotes/C6_T05_Venn_Tree_Diagrams/Venn_Tree_Diagrams_Visual_Notes.pdf?v=20261009c",
+        "olt": "U1T54",
+        "anchor": "U1T54",
+        "href": "downloads/Modular/V7/Unit1/U1T54_Notes.pdf",
+        "practiceNotesHref": "https://github.com/EslamAhmedGaber/elite-igcse-math/releases/download/modular-books-20261129/U1T54_NotesAnswers.pdf",
         "pages": 16,
-        "mb": 0.38
+        "mb": 2.92
        },
        {
-        "num": "6.6",
-        "title": "Combined & Conditional Probability",
-        "href": "downloads/Linear/VisualNotes/C6_T06_Combined_Conditional_Probability/Combined_Conditional_Probability_Visual_Notes.pdf?v=20261009c",
-        "pages": 14,
-        "mb": 0.36
+        "num": "56",
+        "title": "Cumulative Frequency Diagrams",
+        "olt": "U2T55",
+        "anchor": "U2T55",
+        "href": "downloads/Modular/V7/Unit2/U2T55_Notes.pdf",
+        "practiceNotesHref": "https://github.com/EslamAhmedGaber/elite-igcse-math/releases/download/modular-books-20261129/U2T55_NotesAnswers.pdf",
+        "pages": 16,
+        "mb": 3.19
+       },
+       {
+        "num": "57",
+        "title": "Set Notation and Venn Diagrams",
+        "olt": "U1T02",
+        "anchor": "U1T02",
+        "href": "downloads/Modular/V7/Unit1/U1T02_Notes.pdf",
+        "practiceNotesHref": "https://github.com/EslamAhmedGaber/elite-igcse-math/releases/download/modular-books-20261129/U1T02_NotesAnswers.pdf",
+        "pages": 25,
+        "mb": 2.48
+       },
+       {
+        "num": "58",
+        "title": "Probability Toolkit and Two-Way Tables",
+        "olt": "U1T56",
+        "anchor": "U1T56",
+        "href": "downloads/Modular/V7/Unit1/U1T56_Notes.pdf",
+        "practiceNotesHref": "https://github.com/EslamAhmedGaber/elite-igcse-math/releases/download/modular-books-20261129/U1T56_NotesAnswers.pdf",
+        "pages": 19,
+        "mb": 2.3
+       },
+       {
+        "num": "59",
+        "title": "Venn and Tree Diagrams",
+        "olt": "U1T57",
+        "anchor": "U1T57",
+        "href": "downloads/Modular/V7/Unit1/U1T57_Notes.pdf",
+        "practiceNotesHref": "https://github.com/EslamAhmedGaber/elite-igcse-math/releases/download/modular-books-20261129/U1T57_NotesAnswers.pdf",
+        "pages": 22,
+        "mb": 2.57
+       },
+       {
+        "num": "60",
+        "title": "Combined and Conditional Probability",
+        "olt": "U1T58",
+        "anchor": "U1T58",
+        "href": "downloads/Modular/V7/Unit1/U1T58_Notes.pdf",
+        "practiceNotesHref": "https://github.com/EslamAhmedGaber/elite-igcse-math/releases/download/modular-books-20261129/U1T58_NotesAnswers.pdf",
+        "pages": 19,
+        "mb": 2.36
        }
       ]
      }
-    ],
-    "releaseStatus": {
-     "availableTopics": 58,
-     "totalTopics": 58,
-     "message": "All 58 Linear visual notes with answers are live."
-    }
+    ]
    }
   },
   "unit1": {

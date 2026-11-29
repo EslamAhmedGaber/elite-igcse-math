@@ -35,7 +35,7 @@
     setLoading(true);
     await root.EliteRuntime.loadScript(selectedData, { id: "eliteExamCourseData" });
     if (!ialCourse && !baccalaureate) {
-      await root.EliteRuntime.loadScript("topic-normalizer.js?v=20261129n", { id: "eliteExamTopicNormalizer" });
+      await root.EliteRuntime.loadScript("topic-normalizer.js?v=20261129L", { id: "eliteExamTopicNormalizer" });
     }
     if (!ialCourse && !baccalaureate && (pathway === "modular" || root.ELITE_PATHWAY?.mode === "modular")) {
       await root.EliteRuntime.loadScript("data/modular-v7-lessons.js?v=20261129n", { id: "examV7Lessons" });

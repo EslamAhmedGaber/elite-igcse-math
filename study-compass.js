@@ -536,7 +536,7 @@
         </div>
         <div>
           <strong>Courses</strong>
-          <p><a href="/notes.html?pathway=linear#linearNotes">Linear 4MA1</a></p>
+          <p><a href="/library.html?pathway=linear#notes">Linear 4MA1</a></p>
           <p><a href="/practice.html?pathway=modular&choose=unit">Modular 4WM</a></p>
           <p><a href="/ial/wma11/index.html">Pure 1 WMA11</a></p>
           <p><a href="/ial/wma12/index.html">Pure 2 WMA12</a></p>

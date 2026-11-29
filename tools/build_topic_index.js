@@ -116,10 +116,14 @@ function buildIgcse(id) {
   const missed = {};
   const bankCount = {};
   const byNum = new Map(notes.map((t) => [String(t.num), t]));
+  const byLesson = new Map(notes.filter((t) => t.olt).map((t) => [t.olt, t]));
   igcseQuestions(cfg).forEach((q) => {
     // Modular: every question carries its lesson (U1T32 -> note "32"), the one lesson list since 28 Nov 2026.
+    // Linear (since 29 Nov 2026): the same lessons, numbered 01-60 in the Linear order (note.olt = lesson id).
     const lesson = cfg.mode === "modular" && /^U[12]T(\d+)/.exec(q.modular_lesson || "");
-    const note = lesson ? byNum.get(lesson[1]) : byKey.get(key(BANK_TO_NOTE[q.topic] || q.topic));
+    const note = lesson ? byNum.get(lesson[1])
+      : cfg.mode === "linear" && q.linear_lesson && byLesson.has(q.linear_lesson) ? byLesson.get(q.linear_lesson)
+      : byKey.get(key(BANK_TO_NOTE[q.topic] || q.topic));
     if (!note) { missed[q.topic] = (missed[q.topic] || 0) + 1; return; }
     const entry = topics[note.num] || (topics[note.num] = { ids: [] });
     entry.ids.push(q.id.replace(/^all::/, ""));
