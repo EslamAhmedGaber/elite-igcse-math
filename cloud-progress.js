@@ -624,7 +624,7 @@
     return {
       course: "pv_course", practice: "pv_practice", library: "pv_notes", notes: "pv_notes", topics: "pv_notes",
       pastpapers: "pv_papers", downloads: "pv_books", "classified-books": "pv_books", "modular-books": "pv_books",
-      exam: "pv_exam", progress: "pv_progress", about: "pv_about", "egyptian-baccalaureate": "pv_bacc", daily: "pv_daily"
+      exam: "pv_exam", progress: "pv_progress", about: "pv_about", daily: "pv_daily"
     }[page] || "pv_other";
   }
 

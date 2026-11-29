@@ -2,7 +2,7 @@
   const STORAGE_KEY = "elitePathwayMode";
   const params = new URLSearchParams(window.location.search);
   const requested = params.get("pathway");
-  const validModes = new Set(["linear", "modular", "baccalaureate"]);
+  const validModes = new Set(["linear", "modular"]);
 
   if (validModes.has(requested)) {
     localStorage.setItem(STORAGE_KEY, requested);

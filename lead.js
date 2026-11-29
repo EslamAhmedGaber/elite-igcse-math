@@ -406,7 +406,6 @@
       const current = typeof COURSE_SYSTEM.courseFromContext === "function" && document.body?.dataset?.page !== "home"
         ? COURSE_SYSTEM.courseFromContext(params, activeNavGroup()) : "";
       const items = COURSE_SYSTEM.courses.map((course) => `<a class="nav-course" data-nav-course="${course.id}" href="/course.html?${course.query}"${course.id === current ? ' aria-current="page"' : ""}><span>${escapeHtml(course.name)}</span><small>${escapeHtml(course.code)}</small></a>`);
-      items.push(`<a class="nav-course nav-course-other" href="/egyptian-baccalaureate.html"><span>Baccalaureate</span><small>Egypt 2026</small></a>`);
       nav.innerHTML = `<a class="nav-course nav-course-all" href="/index.html"><span>All courses</span></a>${items.join("")}`;
       nav.classList.add("is-flat-course-nav");
       return;

@@ -4,12 +4,11 @@
   const params = new URLSearchParams(root.location.search);
   const pathway = (params.get("pathway") || "").toLowerCase();
   const requested = (params.get("course") || "").toLowerCase();
-  const baccalaureate = pathway === "baccalaureate" || requested === "egyptian-baccalaureate" || requested === "baccalaureate";
+  const baccalaureate = false; // the Egyptian Baccalaureate course was removed (29 Nov 2026)
   const ialCourse = ["wma11", "wma12", "wma13", "wme01"].includes(requested)
     ? requested
     : pathway === "pure" ? "wma11" : "";
   const dataFiles = {
-    baccalaureate: "data/EgyptianBaccalaureate/2026/English/baccalaureate-data.js?v=20260902c",
     wma11: "ial/wma11/wma11-data.js?v=20261020fig",
     wma12: "ial/wma12/wma12-data.js?v=20261020fig",
     wma13: "ial/wma13/wma13-data.js?v=wma13-20261020",
