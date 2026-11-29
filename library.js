@@ -23,12 +23,18 @@
     return decodeURIComponent(String(href).split("?")[0].split("/").pop());
   }
 
+  // Modular 2027 edition: the notes are lesson decks; each lesson also has a copy with the teacher key.
+  const isDeck = (c) => /^unit[12]$/.test(c.id);
+
   function actions(file, label) {
     if (!file) return `<span class="lib-missing">Not available</span>`;
     const tag = label ? `<span class="lib-kind">${esc(label)}</span>` : "";
+    const key = file.practiceNotesHref && isDeck(data.courses[currentCourse()])
+      ? `<a class="lib-btn" href="${esc(file.practiceNotesHref)}" target="_blank" rel="noreferrer">With teacher key</a>` : "";
     return `<span class="lib-actions">${tag}
       <a class="lib-btn" href="${esc(file.href)}" target="_blank" rel="noreferrer">Preview</a>
-      <a class="lib-btn lib-btn-dl" href="${esc(file.href)}" download="${esc(fileName(file.href))}">Download</a>
+      <a class="lib-btn lib-btn-dl" href="${esc(file.href)}" download="${esc(fileName(file.href))}">Download</a>${key ? `
+      ${key}` : ""}
     </span>`;
   }
 
@@ -50,8 +56,8 @@
     const complete = n.complete && n.complete.length ? `
       <article class="lib-block">
         <h3>Complete Book</h3>
-        <p class="lib-note">All ${c.id === "linear" ? "58" : esc((n.topics || []).length)} topics: ${/^unit[12]$/.test(c.id) ? "V7 notes and worked examples, in unit order." : "notes, worked examples and practice, with the answers at the end of each topic."}${n.complete.length > 1 ? " Split into parts so each file opens quickly." : ""}</p>
-        <ul class="lib-list">${partRows(n.complete, "With Answers")}</ul>
+        <p class="lib-note">${isDeck(c) ? `All ${esc((n.topics || []).length)} lesson decks of the unit, in unit order.` : `All ${c.id === "linear" ? "58" : esc((n.topics || []).length)} topics: notes, worked examples and practice, with the answers at the end of each topic.`}${n.complete.length > 1 ? " Split into parts so each file opens quickly." : ""}</p>
+        <ul class="lib-list">${partRows(n.complete, isDeck(c) ? "2027 edition" : "With Answers")}</ul>
       </article>`
       : n.releaseStatus ? `
       <article class="lib-block">
@@ -82,7 +88,7 @@
         <div class="lib-section-head">
           <span class="lib-eyebrow">Notes</span>
           <h2 id="notesTitle">${esc(c.name)} Notes</h2>
-          <p>Every file includes the answers.</p>
+          <p>${isDeck(c) ? "One deck per lesson, to teach from or revise: I do, we do, you do, with a memory word. Students get the deck without answers; the copy with the teacher key has every answer." : "Every file includes the answers."}</p>
         </div>
         ${complete}${chapters}${topics}
       </section>`;
@@ -111,8 +117,8 @@
       <section class="lib-hero">
         <div>
           <span class="lib-eyebrow">${esc(c.family)} · ${esc(c.code)}</span>
-          <h1>${esc(c.name)} Notes</h1>
-          <p>Topic-by-topic visual notes, worked examples and answers.</p>
+          <h1>${esc(c.name)} ${isDeck(c) ? "Lesson Notes · 2027 edition" : "Notes"}</h1>
+          <p>${isDeck(c) ? `A lesson deck for every lesson. For practice and past papers, open the <a href="classified-books.html?pathway=modular&amp;unit=Unit+${c.id.slice(-1)}">classified books</a>.` : "Topic-by-topic visual notes, worked examples and answers."}</p>
         </div>
       </section>
       ${notesSection(c)}
