@@ -8,3 +8,13 @@
 .e27-dua h2{margin:0 0 8px;font-size:clamp(18px,2vw,22px);color:#fff;letter-spacing:0}
 .e27-dua-en{margin:0 auto 14px;max-width:600px;font-size:15px;line-height:1.65;color:#c9d4e6}
 .e27-dua-sign{display:inline-block;font-weight:700;color:#d4a017;font-size:14px;letter-spacing:.4px;border-top:1px solid rgba(212,160,23,.45);padding-top:8px}
+/* duʿāʾ card at the very top of the home page: a little more compact */
+.e27-dua.e27-dua-top{margin:18px auto 6px;padding:24px 24px 20px}
+.e27-dua.e27-dua-top .e27-dua-mark{width:34px;height:34px;margin-bottom:6px}
+.e27-dua.e27-dua-top .e27-dua-ar{font-size:clamp(19px,2.3vw,24px);margin-bottom:8px;line-height:1.8}
+.e27-dua.e27-dua-top h2{font-size:clamp(17px,1.8vw,20px);margin-bottom:6px}
+.e27-dua.e27-dua-top .e27-dua-en{font-size:14px;margin-bottom:10px}
+/* About page: notes and links on the navy panels */
+.trust-panel .about-note{color:#d5deec;font-size:15px;line-height:1.65;max-width:900px;margin:14px 0 4px}
+.trust-panel .credentials-list a{color:#f5d76e;font-weight:700;text-decoration:underline;text-underline-offset:3px;overflow-wrap:anywhere}
+.trust-panel .credentials-list em{font-style:italic}
