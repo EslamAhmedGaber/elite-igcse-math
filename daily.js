@@ -17,8 +17,8 @@
     unit2: { name: "Modular Unit 2", code: "4WM2", kind: "igcse", mode: "modular", unit: "Unit 2" },
     wma11: { name: "Pure 1", code: "WMA11", kind: "ial", data: "ial/wma11/wma11-data.js?v=20261020fig" },
     wma12: { name: "Pure 2", code: "WMA12", kind: "ial", data: "ial/wma12/wma12-data.js?v=20261020fig" },
-    wma13: { name: "Pure 3", code: "WMA13", kind: "ial", data: "ial/wma13/wma13-data.js?v=wma13-20261020" },
-    wme01: { name: "Mechanics 1", code: "WME01", kind: "ial", data: "ial/wme01/wme01-data.js?v=20261020fig" },
+    wma13: { name: "Pure 3", code: "WMA13", kind: "ial", data: "ial/wma13/wma13-data.js?v=wma13-20261205bank" },
+    wme01: { name: "Mechanics 1", code: "WME01", kind: "ial", data: "ial/wme01/wme01-data.js?v=20261205bank" },
   };
   const ALIASES = { "4ma1": "linear", "4wm1": "unit1", "4wm2": "unit2", p1: "wma11", pure1: "wma11", p2: "wma12", pure2: "wma12", p3: "wma13", pure3: "wma13", m1: "wme01", mechanics1: "wme01" };
 

@@ -20,8 +20,8 @@
     "modular-2": { label: "IGCSE Modular Unit 2", script: "topic-normalizer.js", topics: () => modularTopics("Unit 2") },
     wma11: { label: "IAL Pure 1 WMA11", script: "ial/wma11/wma11-data.js?v=20261020fig", topics: () => (window.WMA11_TOPICS || []).map((topic) => ({ name: topic.name, chapter: "Pure 1" })) },
     wma12: { label: "IAL Pure 2 WMA12", script: "ial/wma12/wma12-data.js?v=20261020fig", topics: () => (window.WMA12_TOPICS || []).map((topic) => ({ name: topic.name, chapter: "Pure 2" })) },
-    wma13: { label: "IAL Pure 3 WMA13", script: "ial/wma13/wma13-data.js?v=wma13-20261020", topics: () => (window.WMA13_TOPICS || []).map((topic) => ({ name: topic.name, chapter: "Pure 3" })) },
-    wme01: { label: "IAL Mechanics 1 WME01", script: "ial/wme01/wme01-data.js?v=20261020fig", topics: () => (window.WME01_TOPICS || []).map((topic) => ({ name: topic.name, chapter: "Mechanics 1" })) }
+    wma13: { label: "IAL Pure 3 WMA13", script: "ial/wma13/wma13-data.js?v=wma13-20261205bank", topics: () => (window.WMA13_TOPICS || []).map((topic) => ({ name: topic.name, chapter: "Pure 3" })) },
+    wme01: { label: "IAL Mechanics 1 WME01", script: "ial/wme01/wme01-data.js?v=20261205bank", topics: () => (window.WME01_TOPICS || []).map((topic) => ({ name: topic.name, chapter: "Mechanics 1" })) }
   };
   const COURSE_IDS = Object.keys(COURSES);
   const DEFAULT_COURSE = "modular-2"; // PLAN §1.2: always the first-run default

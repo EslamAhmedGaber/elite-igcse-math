@@ -33,7 +33,7 @@
  *     unregisters the worker and clears caches from the page side.
  */
 
-const SW_VERSION = "v211-about-dua-top";
+const SW_VERSION = "v212-ial-2026-bank";
 const SHELL_CACHE = "elite-igcse-shell-" + SW_VERSION;
 const RUNTIME_CACHE = "elite-igcse-runtime-" + SW_VERSION;
 const CURRENT_CACHES = [SHELL_CACHE, RUNTIME_CACHE];

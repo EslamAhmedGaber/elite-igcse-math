@@ -19,8 +19,8 @@ ROOT = Path(__file__).resolve().parents[1]
 COURSES = {
     "wma11": {"code": "WMA11", "name": "Pure 1", "glyph": "&#8747;", "count": 189, "time": "1 h 30"},
     "wma12": {"code": "WMA12", "name": "Pure 2", "glyph": "&Sigma;", "count": 190, "time": "1 h 30"},
-    "wma13": {"code": "WMA13", "name": "Pure 3", "glyph": "e&#739;", "count": 180, "time": "1 h 30"},
-    "wme01": {"code": "WME01", "name": "Mechanics 1", "glyph": "F", "count": 138, "time": "1 h 30"},
+    "wma13": {"code": "WMA13", "name": "Pure 3", "glyph": "e&#739;", "count": 189, "time": "1 h 30"},
+    "wme01": {"code": "WME01", "name": "Mechanics 1", "glyph": "F", "count": 154, "time": "1 h 30"},
 }
 COURSE = {}
 TOPICS: list[str] = []
