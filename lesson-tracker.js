@@ -45,7 +45,7 @@
      nothing). Real datasets never carry the field (emptyDataset
      is unchanged) and the migration only ever reads/writes
      DEMO_KEY. */
-  const DEMO_SEED_VERSION = 3;
+  const DEMO_SEED_VERSION = 4;
   const DEMO_USER_KEY = "eliteLessonTrackerDemoUserV1";
   const META_DOC_ID = "_meta";
   const NOTE_CAP = 500;
@@ -294,7 +294,7 @@
   /* The last leg of the loop (ASSIGNMENT_PLAN §28-§32): after an
      assignment is generated and sent, the teacher tracks whether it
      came back and whether he checked it. Every record may carry
-       followUp: { status, sentAt, returnedAt, checkedAt }
+       followUp: { status, sentAt, returnedAt, checkedAt, score }
        followUpdatedAt: <ms>   (sibling LWW clock for the object)
      Timestamps are ISO instants (or null); the clock is a ms number
      like every other LWW clock in the tracker. An ABSENT followUp
@@ -318,18 +318,36 @@
     return "open";
   }
 
+  /* A recorded homework score: a finite number of marks, halves
+     allowed, 0 <= score <= totalMarks. Anything else (NaN, a
+     string, a quarter mark, more than the paper was worth) cleans
+     to null - imported or hand-edited data never gets trusted.
+     totalMarks may be omitted when the caller has no record (the
+     upper bound is then simply not enforced). */
+  function cleanScore(value, totalMarks) {
+    if (typeof value !== "number" || !Number.isFinite(value)) return null;
+    if (value < 0) return null;
+    if (Math.abs(value * 2 - Math.round(value * 2)) > 1e-9) return null;
+    if (typeof totalMarks === "number" && Number.isFinite(totalMarks) && value > totalMarks) return null;
+    return Math.round(value * 2) / 2;
+  }
+
   /* Sanitise a raw followUp value. Returns null when there is no
      object to keep (the field then stays ABSENT, like a
      pre-feature record). An object whose timestamps are all null
      SURVIVES: un-marking back to open is meaningful data that must
-     be able to win a merge (§28.2). */
-  function sanitizeFollowUp(raw) {
+     be able to win a merge (§28.2). The score rides inside the
+     same object (and the same followUpdatedAt clock) so the whole
+     follow-up wins or loses a merge as one unit - a cleared score
+     can never resurrect from a stale copy. */
+  function sanitizeFollowUp(raw, totalMarks) {
     if (!raw || typeof raw !== "object" || Array.isArray(raw)) return null;
     const followUp = {
       status: "open",
       sentAt: cleanInstant(raw.sentAt),
       returnedAt: cleanInstant(raw.returnedAt),
-      checkedAt: cleanInstant(raw.checkedAt)
+      checkedAt: cleanInstant(raw.checkedAt),
+      score: cleanScore(raw.score, totalMarks)
     };
     followUp.status = deriveFollowStatus(followUp);
     return followUp;
@@ -338,8 +356,8 @@
   /* The record's normalized followUp: the sanitized stored object,
      or the open/unsent default when the field is absent. */
   function followUpOf(record) {
-    const clean = sanitizeFollowUp(record && record.followUp);
-    return clean || { status: "open", sentAt: null, returnedAt: null, checkedAt: null };
+    const clean = sanitizeFollowUp(record && record.followUp, record && record.totalMarks);
+    return clean || { status: "open", sentAt: null, returnedAt: null, checkedAt: null, score: null };
   }
 
   /* The follow-up state machine (§28.3). Pure: returns a NEW record
@@ -382,6 +400,31 @@
       else { followUp.status = "checked"; followUp.returnedAt = followUp.returnedAt || stamp; followUp.checkedAt = stamp; }
     }
     next.followUp = followUp;
+    next.followUpdatedAt = now;
+    return next;
+  }
+
+  /* Record (or clear, with null) the mark a checked assignment
+     scored. Pure, like applyFollowUp: returns a NEW record with
+     followUpdatedAt = now, input never mutated. Strict at the API
+     boundary - an out-of-range or non-half score throws instead
+     of being silently dropped. Re-saving the same score is a
+     no-op returning the SAME object (no clock bump, so it can
+     never win a merge over a real state change). The score is
+     stored whatever the status; it is only DISPLAYED once the
+     record is checked, and stepping back to returned keeps it -
+     re-checking restores it, like sentAt retention. */
+  function setAssignmentScore(record, score, now) {
+    const totalMarks = record && typeof record.totalMarks === "number" ? record.totalMarks : 0;
+    let clean = null;
+    if (score !== null && score !== undefined) {
+      clean = cleanScore(score, totalMarks);
+      if (clean === null) throw new Error(`Invalid score: ${score} (must be 0 to ${totalMarks}, halves allowed)`);
+    }
+    const current = followUpOf(record);
+    if (current.score === clean) return record;
+    const next = clone(record);
+    next.followUp = { ...current, score: clean };
     next.followUpdatedAt = now;
     return next;
   }
@@ -430,7 +473,11 @@
       key,
       sentDate: followUp.sentAt ? cairoDateOf(followUp.sentAt) : "",
       returnedDate: followUp.returnedAt ? cairoDateOf(followUp.returnedAt) : "",
-      checkedDate: followUp.checkedAt ? cairoDateOf(followUp.checkedAt) : ""
+      checkedDate: followUp.checkedAt ? cairoDateOf(followUp.checkedAt) : "",
+      /* The score shows only once checked; a stored score on an
+         open/returned record stays hidden until re-checked. */
+      score: key === "checked" ? followUp.score : null,
+      totalMarks: record && typeof record.totalMarks === "number" ? record.totalMarks : 0
     };
   }
 
@@ -533,7 +580,7 @@
     /* Follow-up (assignment follow-up, §28.2): kept only when a
        followUp object survives sanitizeFollowUp; the sibling LWW
        clock rides with it and is dropped without it. */
-    const followUp = sanitizeFollowUp(raw.followUp);
+    const followUp = sanitizeFollowUp(raw.followUp, nonNeg(raw.totalMarks));
     const followUpdatedAt = followUp ? Math.max(0, Math.floor(Number(raw.followUpdatedAt) || 0)) : null;
     /* Recency plan (2026-11-27): questions per topic as generated,
        and the weighting used. Absent on older records. */
@@ -1104,6 +1151,11 @@
     return { date, overdue: daysUntil !== null && daysUntil < 0, daysUntil };
   }
 
+  /* 18 -> "18", 18.5 -> "18.5" (scores are halves at most). */
+  function formatScore(score) {
+    return Number.isInteger(score) ? String(score) : String(Math.round(score * 2) / 2);
+  }
+
   /* Parent progress report text (plan §1.1.6 + audit A9: the optional
      note is typed per report - the stored student note is never
      auto-included). */
@@ -1125,10 +1177,193 @@
     }
     if (next) lines.push(`Next lesson: ${next}`);
     else lines.push("Course complete - every lesson has been covered.");
+    /* Recent checked homework with a recorded score (newest
+       first, at most 3): the result leg of the loop, shown to
+       parents by default. Unchecked or unscored records never
+       appear here. */
+    const scored = Object.values((doc && doc.assignments) || {})
+      .map((record) => ({ record, state: followUpState(record) }))
+      .filter(({ state }) => state.key === "checked" && state.score !== null)
+      .sort((a, b) => String(b.state.checkedDate).localeCompare(String(a.state.checkedDate))
+        || ((b.record.createdAt || 0) - (a.record.createdAt || 0)))
+      .slice(0, 3);
+    scored.forEach(({ record, state }) => {
+      const topicsText = (record.topics || []).join(", ");
+      lines.push(`Homework checked: ${formatScore(state.score)}/${state.totalMarks}${topicsText ? ` - ${topicsText}` : ""}${record.date ? ` (${record.date})` : ""}`);
+    });
     if (student.nextSession) lines.push(`Next session: ${student.nextSession}`);
     const note = String(teacherNote || "").trim();
     if (note) lines.push(`Teacher note: ${note}`);
     lines.push("Elite IGCSE Mathematics - Dr Eslam Ahmed");
+    return lines.join("\n");
+  }
+
+
+  /* --------------------- week planning aids ----------------------- */
+  /* Two zero-backend views of the teacher's week, built only from
+     data the tracker already holds: a calendar file for his phone
+     and a copyable text summary. Neither persists anything, and
+     neither carries phone numbers or links. */
+
+  const MONTH_NAMES = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+  const DAY_NAMES = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
+
+  /* "2026-12-11" -> "Fri 11 Dec" ("" for a bad date). */
+  function shortDate(dateStr) {
+    const parsed = parseDay(dateStr);
+    if (!parsed) return "";
+    return `${DAY_NAMES[parsed.getDay()]} ${parsed.getDate()} ${MONTH_NAMES[parsed.getMonth()]}`;
+  }
+
+  function courseLabelsOf(dataset, studentId, courseLabels) {
+    return Object.keys((dataset.courses && dataset.courses[studentId]) || {})
+      .map((courseId) => (courseLabels && courseLabels[courseId]) || courseId);
+  }
+
+  /* RFC 5545 text escaping: backslash first, then ; , and newlines. */
+  function icsEscape(text) {
+    return String(text || "")
+      .replace(/\\/g, "\\\\")
+      .replace(/;/g, "\\;")
+      .replace(/,/g, "\\,")
+      .replace(/\r\n|\r|\n/g, "\\n");
+  }
+
+  /* Fold a content line to <= 75 octets (RFC 5545 §3.1): continuation
+     lines start with one space. Folding counts UTF-8 bytes and never
+     splits a code point, so Arabic names survive intact. */
+  function icsFold(line) {
+    const encoder = typeof TextEncoder !== "undefined" ? new TextEncoder() : null;
+    const byteLen = (ch) => (encoder ? encoder.encode(ch).length : ch.length);
+    const parts = [];
+    let current = "";
+    let currentBytes = 0;
+    let limit = 75;
+    for (const ch of line) {
+      const n = byteLen(ch);
+      if (currentBytes + n > limit) {
+        parts.push(current);
+        current = " " + ch;
+        currentBytes = 1 + n;
+        limit = 75;
+      } else {
+        current += ch;
+        currentBytes += n;
+      }
+    }
+    parts.push(current);
+    return parts.join("\r\n");
+  }
+
+  /* One all-day VEVENT per ACTIVE student with a next-session date
+     (nextSession is date-only, so all-day is the honest shape).
+     Overdue sessions are included and flagged in the summary - a
+     missed session should be visible, not silently dropped. UIDs
+     are stable per student+date, so re-importing an updated file
+     updates events instead of duplicating them (app behaviour
+     varies). opts: { courseLabels, topicsByCourse, now } - labels
+     and next topics are display-only; now stamps DTSTAMP. */
+  function buildSessionsIcs(dataset, todayStr, opts = {}) {
+    const courseLabels = opts.courseLabels || {};
+    const topicsByCourse = opts.topicsByCourse || {};
+    const stamp = new Date(typeof opts.now === "number" ? opts.now : Date.now())
+      .toISOString().replace(/[-:]/g, "").replace(/\.\d{3}/, "");
+    const rows = Object.values((dataset && dataset.students) || {})
+      .filter((student) => !student.archived && parseDay(student.nextSession || ""))
+      .map((student) => ({
+        student,
+        date: student.nextSession,
+        overdue: daysBetween(todayStr, student.nextSession) < 0
+      }))
+      .sort((a, b) => (a.date < b.date ? -1 : a.date > b.date ? 1
+        : String(a.student.name).localeCompare(String(b.student.name))));
+    const lines = [
+      "BEGIN:VCALENDAR",
+      "VERSION:2.0",
+      "PRODID:-//Elite IGCSE//Lesson Tracker//EN",
+      "CALSCALE:GREGORIAN"
+    ];
+    rows.forEach(({ student, date, overdue }) => {
+      const labels = courseLabelsOf(dataset, student.id, courseLabels);
+      const summary = `Lesson: ${student.name}${labels.length ? ` (${labels.join(", ")})` : ""}${overdue ? " (overdue)" : ""}`;
+      const descLines = [];
+      Object.keys((dataset.courses && dataset.courses[student.id]) || {}).forEach((courseId) => {
+        const topics = topicsByCourse[courseId] || [];
+        if (!topics.length) return;
+        const doc = dataset.courses[student.id][courseId];
+        const next = nextTopic(topics, (doc && doc.ticks) || {});
+        descLines.push(next
+          ? `${courseLabels[courseId] || courseId}: next lesson ${next}`
+          : `${courseLabels[courseId] || courseId}: course complete`);
+      });
+      lines.push(
+        "BEGIN:VEVENT",
+        `UID:elite-lesson-${student.id}-${date}@eliteigcse.com`,
+        `DTSTAMP:${stamp}`,
+        `DTSTART;VALUE=DATE:${date.replace(/-/g, "")}`,
+        `DTEND;VALUE=DATE:${shiftDate(date, 1).replace(/-/g, "")}`,
+        `SUMMARY:${icsEscape(summary)}`
+      );
+      if (descLines.length) lines.push(`DESCRIPTION:${icsEscape(descLines.join("\n"))}`);
+      lines.push("END:VEVENT");
+    });
+    lines.push("END:VCALENDAR");
+    return lines.map(icsFold).join("\r\n") + "\r\n";
+  }
+
+  /* Copyable "this week" summary for WhatsApp-to-self: sessions in
+     the next 7 days (today included, overdue flagged first),
+     assignments awaiting return (oldest first, days waiting), and
+     homework pending. Names/courses/topics only - NO phone numbers
+     and NO links, so pasting it anywhere is safe. Lists cap at 10
+     with a "+N more" tail. */
+  function weeklyDigest(dataset, todayStr, courseLabels = {}) {
+    const labelOf = (courseId) => courseLabels[courseId] || courseId;
+    const cap = (rows, render) => {
+      const shown = rows.slice(0, 10).map(render);
+      if (rows.length > 10) shown.push(`- +${rows.length - 10} more`);
+      return shown;
+    };
+    const lines = [`Week summary - ${shortDate(todayStr)} ${String(todayStr || "").slice(0, 4)}`, ""];
+
+    const windowEnd = shiftDate(todayStr, 6);
+    const sessions = Object.values((dataset && dataset.students) || {})
+      .filter((student) => !student.archived && parseDay(student.nextSession || "")
+        && student.nextSession <= windowEnd)
+      .map((student) => ({
+        name: student.name,
+        date: student.nextSession,
+        overdue: student.nextSession < todayStr,
+        labels: courseLabelsOf(dataset, student.id, courseLabels)
+      }))
+      .sort((a, b) => (a.date < b.date ? -1 : a.date > b.date ? 1 : String(a.name).localeCompare(String(b.name))));
+    lines.push("Sessions (next 7 days):");
+    if (sessions.length) {
+      lines.push(...cap(sessions, (row) =>
+        `- ${shortDate(row.date)}: ${row.name}${row.labels.length ? ` (${row.labels.join(", ")})` : ""}${row.overdue ? " - OVERDUE" : ""}`));
+    } else {
+      lines.push("- No sessions scheduled in the next 7 days.");
+    }
+    lines.push("");
+
+    const awaiting = awaitingReturn(dataset, todayStr);
+    lines.push("Awaiting return:");
+    if (awaiting.length) {
+      lines.push(...cap(awaiting, (row) =>
+        `- ${row.name} (${labelOf(row.courseId)}) - sent ${shortDate(row.sentDate)}, waiting ${row.daysWaiting} day${row.daysWaiting === 1 ? "" : "s"}`));
+    } else {
+      lines.push("- Nothing awaiting return.");
+    }
+    lines.push("");
+
+    const pending = homeworkPending(dataset);
+    lines.push("Homework pending:");
+    if (pending.length) {
+      lines.push(...cap(pending, (row) =>
+        `- ${row.name} - ${row.topic} (${row.courseId ? `${labelOf(row.courseId)}, ` : ""}since ${shortDate(row.date)})`));
+    } else {
+      lines.push("- No homework outstanding.");
+    }
     return lines.join("\n");
   }
 
@@ -1229,6 +1464,8 @@
     applyAssignment, ASSIGNMENT_CAP, ASSIGNMENT_LAYOUT_KEYS,
     sanitizeFollowUp, followUpOf, applyFollowUp, mergeFollowUp,
     followUpState, awaitingReturn, FOLLOWUP_ACTIONS,
+    cleanScore, setAssignmentScore, formatScore,
+    buildSessionsIcs, weeklyDigest,
     cleanGroupLink, safeGroupLink, cleanGroupName,
     sanitizePhones, phoneMirror, PHONE_CAP, PHONE_LABELS,
     sanitizeSettings, mergeSettings, TEMPLATE_CAP, DEFAULT_STUDENT_TEMPLATE,
@@ -1352,18 +1589,17 @@
     dataset.students[a.id] = a;
     dataset.students[b.id] = b;
     const docA = emptyCourseDoc("modular-2");
-    docA.ticks["Prime Factors, HCF & LCM"] = { date: yesterday, hw: true, note: "Confident.", at: now - 86400000, updatedAt: now - 86400000 };
-    /* Today's tick is "Percentages": the Unit 2 catalogue's
-       number-work topic (the fractions/decimals/percentages strand
-       itself is a Unit 1 topic in this taxonomy - a "Fractions"
-       tick here would be unmatched and its Unit 2 bank pool is 0,
-       which dead-ended the demo's Finish & send flow; live-test
-       fix, ASSIGNMENT_PLAN §20.2). Percentages has a real Unit 2
-       pool, so the session flow succeeds end-to-end in demo. */
-    docA.ticks["Percentages"] = { date: today, hw: false, note: "", at: now, updatedAt: now };
+    docA.ticks["Prime Factorisation, HCF and LCM"] = { date: yesterday, hw: true, note: "Confident.", at: now - 86400000, updatedAt: now - 86400000 };
+    /* Today's tick is "Percentage Change and Reverse Percentages":
+       a real Unit 2 catalogue topic (the 2026-11-29 modular-v7
+       taxonomy) with a real v7 question pool, so the demo's
+       Finish & send flow succeeds end-to-end. The pre-v7 names
+       ("Prime Factors, HCF & LCM", "Percentages") no longer match
+       the catalogue and showed as unmatched ticks. */
+    docA.ticks["Percentage Change and Reverse Percentages"] = { date: today, hw: false, note: "", at: now, updatedAt: now };
     // One past assignment so the Generate-assignment history is visible
-    // in demo mode. These are real bank ids from the Unit 2 "Prime
-    // Factors, HCF & LCM" pool (2 marks each). It was generated and
+    // in demo mode. These are real bank ids from the Unit 2 prime
+    // factors pool (2 marks each). It was generated and
     // SENT 3 days ago and has not come back, so the dashboard's
     // "Awaiting return" list (§28.8) has exactly one row in demo.
     const threeDaysAgo = cairoToday(new Date(Date.now() - 3 * 86400000));
@@ -1371,7 +1607,7 @@
       id: "asg-demo-1",
       createdAt: now - 3 * 86400000,
       date: threeDaysAgo,
-      topics: ["Prime Factors, HCF & LCM"],
+      topics: ["Prime Factorisation, HCF and LCM"],
       questionIds: [
         "all::Jan2020_P1H__Q02__p04-04__m02__Prime-Factors-HCF-and-LCM",
         "all::Jan2021_P2H__Q09__p11-11__m02__Prime-Factors-HCF-and-LCM",
@@ -1387,9 +1623,39 @@
         status: "open",
         sentAt: new Date(now - 3 * 86400000).toISOString(),
         returnedAt: null,
-        checkedAt: null
+        checkedAt: null,
+        score: null
       },
       followUpdatedAt: now - 3 * 86400000
+    };
+    // One older assignment that came back, was checked and scored,
+    // so the history chip ("Checked · 6.5/8"), the score input and
+    // the parent report's homework line are all visible in demo.
+    const fiveDaysAgo = cairoToday(new Date(Date.now() - 5 * 86400000));
+    docA.assignments["asg-demo-2"] = {
+      id: "asg-demo-2",
+      createdAt: now - 5 * 86400000,
+      date: fiveDaysAgo,
+      topics: ["Prime Factorisation, HCF and LCM"],
+      questionIds: [
+        "all::Jan2020_P1H__Q02__p04-04__m02__Prime-Factors-HCF-and-LCM",
+        "all::Jan2021_P2H__Q09__p11-11__m02__Prime-Factors-HCF-and-LCM",
+        "all::Jun2025_P1HR__Q01__p03-03__m02__Prime-Factors-HCF-and-LCM",
+        "all::Jun2026_P2H__Q11-U2"
+      ],
+      count: 4,
+      targetMarks: 0,
+      totalMarks: 8,
+      estMinutes: 12,
+      includeEP: true,
+      followUp: {
+        status: "checked",
+        sentAt: new Date(now - 5 * 86400000).toISOString(),
+        returnedAt: new Date(now - 4 * 86400000).toISOString(),
+        checkedAt: new Date(now - 4 * 86400000).toISOString(),
+        score: 6.5
+      },
+      followUpdatedAt: now - 4 * 86400000
     };
     docA.updatedAt = now;
     dataset.courses[a.id] = { "modular-2": docA };
@@ -1404,7 +1670,7 @@
     // exactly one of A's topics, so the group intersection (that one
     // topic) is visible in demo mode.
     const docB2 = emptyCourseDoc("modular-2");
-    docB2.ticks["Prime Factors, HCF & LCM"] = { date: yesterday, hw: false, note: "", at: now - 2 * 86400000, updatedAt: now - 2 * 86400000 };
+    docB2.ticks["Prime Factorisation, HCF and LCM"] = { date: yesterday, hw: false, note: "", at: now - 2 * 86400000, updatedAt: now - 2 * 86400000 };
     docB2.updatedAt = now - 2 * 86400000;
     dataset.courses[b.id]["modular-2"] = docB2;
     // One past group assignment (same real question ids as asg-demo-1).
@@ -1417,7 +1683,7 @@
             id: "asg-demo-g1",
             createdAt: now - 86400000,
             date: yesterday,
-            topics: ["Prime Factors, HCF & LCM"],
+            topics: ["Prime Factorisation, HCF and LCM"],
             questionIds: [
               "all::Jan2020_P1H__Q02__p04-04__m02__Prime-Factors-HCF-and-LCM",
               "all::Jan2021_P2H__Q09__p11-11__m02__Prime-Factors-HCF-and-LCM",
@@ -1867,6 +2133,40 @@
       const existing = bucket[assignmentId] || null;
       if (!existing) throw new Error("Group assignment not found.");
       const updated = applyFollowUp(existing, action, Date.now());
+      if (updated === existing) return clone(existing);
+      dataset.groupAssignments[key][courseId][assignmentId] = updated;
+      persistLocal();
+      await cloudPush(() => pushMeta());
+      return clone(updated);
+    },
+
+    /* Record/clear one assignment's score (halves allowed, null
+       clears). Strict like setAssignmentFollowUp; a same-score
+       save writes nothing. */
+    async setAssignmentScore(studentId, courseId, assignmentId, score) {
+      const dataset = datasetOrThrow();
+      getStudent(studentId);
+      const current = getCourseDoc(studentId, courseId, false);
+      const existing = current && current.assignments ? current.assignments[assignmentId] : null;
+      if (!existing) throw new Error("Assignment not found.");
+      const updated = setAssignmentScore(existing, score, Date.now());
+      if (updated === existing) return clone(existing);
+      const next = applyAssignment(current, updated, Date.now());
+      next.courseId = courseId;
+      dataset.courses[studentId][courseId] = next;
+      persistLocal();
+      await cloudPush(() => pushCourseDoc(studentId, next));
+      return clone(updated);
+    },
+
+    /* Score for a group record: same rules, _meta storage. */
+    async setGroupAssignmentScore(groupName, courseId, assignmentId, score) {
+      const dataset = datasetOrThrow();
+      const key = normName(groupName || "");
+      const bucket = ((dataset.groupAssignments || {})[key] || {})[courseId] || {};
+      const existing = bucket[assignmentId] || null;
+      if (!existing) throw new Error("Group assignment not found.");
+      const updated = setAssignmentScore(existing, score, Date.now());
       if (updated === existing) return clone(existing);
       dataset.groupAssignments[key][courseId][assignmentId] = updated;
       persistLocal();

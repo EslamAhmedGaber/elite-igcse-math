@@ -880,7 +880,7 @@
             <b>${escapeHtml(formatDate(record.date))}</b>
             <span>${record.questionIds.length} questions &middot; ${record.totalMarks} marks &middot; about ${record.estMinutes} min &middot; ${escapeHtml(Core.LAYOUTS[Core.recordLayout(record)].label)}</span>
             ${record.origin === "session" ? `<span class="lt-chip is-on">Session homework</span>` : ""}
-            ${followState ? `<span class="lt-follow-chip is-${followState.key}"${followTitle ? ` title="${escapeHtml(followTitle)}"` : ""}>${escapeHtml(followLabels[followState.key] || "Open")}</span>` : ""}
+            ${followState ? `<span class="lt-follow-chip is-${followState.key}"${followTitle ? ` title="${escapeHtml(followTitle)}"` : ""}>${escapeHtml(followLabels[followState.key] || "Open")}${followState.key === "checked" && followState.score !== null && followState.score !== undefined ? ` &middot; ${escapeHtml(ACore.formatScore ? ACore.formatScore(followState.score) : String(followState.score))}/${followState.totalMarks}` : ""}</span>` : ""}
             <span class="lt-muted">${escapeHtml((record.topics || []).join(", "))}</span>
           </div>
           <div class="lt-assign-actions">
@@ -892,6 +892,7 @@
             ${ctx.followUp ? `
             <button type="button" class="lt-chip lt-follow-toggle${followStatus === "returned" || followStatus === "checked" ? " is-on" : ""}" data-asg-follow${group ? "-group" : ""}="${escapeHtml(key)}|${escapeHtml(record.id)}|returned" title="Mark as returned (or step back)">Returned</button>
             <button type="button" class="lt-chip lt-follow-toggle${followStatus === "checked" ? " is-on" : ""}" data-asg-follow${group ? "-group" : ""}="${escapeHtml(key)}|${escapeHtml(record.id)}|checked" title="Mark as checked (or step back)">Checked</button>` : ""}
+            ${ctx.setScore && followStatus === "checked" ? `<label class="lt-score-field">Score <input type="number" inputmode="decimal" min="0" max="${record.totalMarks}" step="0.5" data-asg-score${group ? "-group" : ""}="${escapeHtml(key)}|${escapeHtml(record.id)}" value="${followState && followState.score !== null && followState.score !== undefined ? escapeHtml(ACore.formatScore ? ACore.formatScore(followState.score) : String(followState.score)) : ""}" aria-label="Score out of ${record.totalMarks}"> / ${record.totalMarks}</label>` : ""}
             ${share ? `<button type="button" class="lt-btn is-small is-gold" data-asg-share${group ? "-group" : ""}="${escapeHtml(key)}|${escapeHtml(record.id)}">Share</button>` : ""}
           </div>
         </li>`;
@@ -2143,6 +2144,35 @@
      chosen layout. The stored record is never written - the share
      link and the history label keep the record's own layout. */
   document.addEventListener("change", async (event) => {
+    /* Score entry on a checked history item: empty clears, halves
+       allowed, never above the paper's total. The ctx callback
+       routes to the store API (which validates again, strictly);
+       a rejected value toasts and the refresh re-renders the
+       stored score. */
+    const scoreInput = event.target.closest("[data-asg-score], [data-asg-score-group]");
+    if (scoreInput) {
+      const group = scoreInput.hasAttribute("data-asg-score-group");
+      const [studentId, courseId, recordId] = String(
+        group ? scoreInput.dataset.asgScoreGroup : scoreInput.dataset.asgScore || "").split("|");
+      const ctx = contexts.get(`${studentId}|${courseId}`);
+      const record = ctx
+        ? (group
+          ? (ctx.share && ctx.share.groupRecords ? ctx.share.groupRecords[recordId] : null)
+          : (ctx.doc && ctx.doc.assignments ? ctx.doc.assignments[recordId] : null))
+        : null;
+      if (ctx && record && ctx.setScore) {
+        const raw = String(scoreInput.value || "").trim();
+        const score = raw === "" ? null : Number(raw);
+        if (score !== null && (!Number.isFinite(score) || score < 0 || score > record.totalMarks
+          || Math.abs(score * 2 - Math.round(score * 2)) > 1e-9)) {
+          if (ctx.toast) ctx.toast(`Score must be between 0 and ${record.totalMarks} (halves allowed).`, "error");
+          scoreInput.value = "";
+          return;
+        }
+        await ctx.setScore(record, score);
+      }
+      return;
+    }
     const select = event.target.closest("[data-asg-layout-select]");
     if (select && previewState) {
       previewState.layoutKey = Core.effectiveLayoutKey(previewState.record, select.value);

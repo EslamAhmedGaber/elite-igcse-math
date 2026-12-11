@@ -452,6 +452,10 @@
   .lt-follow-chip.is-returned { background: var(--ux-royal-soft, #e3ebfd); border-color: var(--ux-royal-line, #b9cdf5); color: var(--ux-royal-ink, #143da8); }
   .lt-follow-chip.is-checked { background: var(--ux-ok-soft, #e4f4ee); border-color: var(--ux-ok-line, #a9d9c8); color: #14532d; }
   button.lt-follow-toggle { cursor: pointer; font: inherit; }
+  /* Score entry on a checked history item: small inline field that
+     wraps with the action chips on a phone. */
+  .lt-score-field { display: inline-flex; align-items: center; gap: 4px; font-size: 13px; color: var(--ux-ink-3, #3d5068); }
+  .lt-score-field input { width: 64px; padding: 4px 6px; font: inherit; }
   .lt-card-progress { margin: 0; font-size: 13px; color: var(--ux-muted, #5a6b80); }
   .lt-card-line { margin: 0; font-size: 14px; color: var(--ux-ink-3, #3d5068); }
   .lt-card-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 2px; }

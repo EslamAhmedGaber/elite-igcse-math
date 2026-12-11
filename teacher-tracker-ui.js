@@ -387,6 +387,16 @@
         }, "Follow-up updated");
         await refresh();
       },
+      /* Score entry on a checked history item (null clears);
+         routed by audience exactly like followUp above. */
+      setScore: async (record, score) => {
+        const groupName = record && record.audience ? record.audience.groupName : "";
+        await guard(async () => {
+          if (groupName) await T.api.setGroupAssignmentScore(groupName, view.course, record.id, score);
+          else await T.api.setAssignmentScore(student.id, view.course, record.id, score);
+        }, score === null ? "Score cleared" : "Score saved");
+        await refresh();
+      },
       toast
     });
   }
@@ -786,6 +796,8 @@
             </li>`;
           }).join("")}</ul>
         </section>` : "";
+    const hasSessions = Object.values(view.dataset.students || {})
+      .some((student) => !student.archived && student.nextSession);
     const courseOptions = [`<option value="">All courses</option>`]
       .concat(COURSE_IDS.map((id) => `<option value="${id}"${id === view.dashCourse ? " selected" : ""}>${escapeHtml(COURSES[id].label)}</option>`)).join("");
 
@@ -798,7 +810,9 @@
       </div>
       <div class="lt-dash-tools">
         <label class="lt-field"><span>Show course</span><select id="ltDashCourse">${courseOptions}</select></label>
-        <p class="lt-muted">Cards are sorted by who needs attention first - longest since their last session on top. The gold button ticks the next lesson for today; undo it any time from the checklist.</p>
+        <button type="button" class="lt-btn" data-ics-export ${hasSessions ? "" : "disabled title=\"Set a next-session date on a student card first\""}>Export sessions (.ics)</button>
+        <button type="button" class="lt-btn" data-week-digest>Copy week summary</button>
+        <p class="lt-muted">Cards are sorted by who needs attention first - longest since their last session on top. The gold button ticks the next lesson for today; undo it any time from the checklist. The .ics file imports your next sessions into your phone calendar (re-importing updates them); the week summary is plain text to paste to yourself - no phone numbers or links in it.</p>
       </div>
       ${cards.length ? `<div class="lt-cards">${cards.map(dashCardHtml).join("")}</div>` : `<div class="lt-empty"><p><b>No student cards to show.</b></p><p class="lt-muted">${query || view.dashCourse ? "Nothing matches the current search/filter." : "Add a student and enrol them in a course to see their card here."}</p></div>`}
       <div class="lt-dash-cols">
@@ -1416,6 +1430,37 @@
       if (clearBtn) {
         const ok = await guard(() => T.api.setNextSession(clearBtn.dataset.sessionClear, ""), "Next session cleared");
         if (ok !== undefined) await refresh();
+        return;
+      }
+      /* Week planning aids: calendar file + copyable summary.
+         Both are built locally from the dataset - nothing is
+         uploaded anywhere. */
+      const courseLabels = Object.fromEntries(COURSE_IDS.map((id) => [id, COURSES[id].label]));
+      if (event.target.closest("[data-ics-export]")) {
+        if (!Core.buildSessionsIcs) return;
+        const ics = Core.buildSessionsIcs(view.dataset, Core.cairoToday(), {
+          courseLabels,
+          topicsByCourse: view.topicsByCourse || {}
+        });
+        const blob = new Blob([ics], { type: "text/calendar" });
+        const url = URL.createObjectURL(blob);
+        const link = document.createElement("a");
+        link.href = url;
+        link.download = `elite-sessions-${Core.cairoToday()}.ics`;
+        link.click();
+        setTimeout(() => URL.revokeObjectURL(url), 4000);
+        toast("Sessions calendar downloaded - import it into your phone calendar");
+        return;
+      }
+      if (event.target.closest("[data-week-digest]")) {
+        if (!Core.weeklyDigest) return;
+        const text = Core.weeklyDigest(view.dataset, Core.cairoToday(), courseLabels);
+        try {
+          await navigator.clipboard.writeText(text);
+          toast("Week summary copied - paste it anywhere");
+        } catch (error) {
+          window.prompt("Copy your week summary:", text);
+        }
       }
     });
     overview.addEventListener("change", (event) => {
