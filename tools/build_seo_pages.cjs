@@ -17,8 +17,8 @@ function action(href,label,primary=false) {
   const pdf=/\.pdf(?:[?#]|$)/i.test(href);
   return `<a class="resource-action${primary?' primary':''}" href="${esc(absolute(href))}"${pdf?' target="_blank" rel="noopener"':''}>${esc(label)}${pdf?' <span aria-hidden="true">&#8599;</span>':''}</a>`;
 }
-function row(title,details,actions,id='') {
-  return `<li class="resource-row"${id?` id="${esc(id)}"`:''}><div><strong>${esc(title)}</strong>${details?`<small>${details}</small>`:''}</div><div class="resource-actions">${actions}</div></li>`;
+function row(title,details,actions,id='',badges='') {
+  return `<li class="resource-row"${id?` id="${esc(id)}"`:''}><div><strong>${esc(title)}</strong>${badges}${details?`<small>${details}</small>`:''}</div><div class="resource-actions">${actions}</div></li>`;
 }
 function section(title,content,id='') {
   return `<section class="resource-section"${id?` id="${esc(id)}"`:''}><h2>${esc(title)}</h2>${content}</section>`;
@@ -44,7 +44,13 @@ function papersBody(course,group){
   let content=course.unit?'<p>Original Modular papers and Elite practice editions are listed separately below. <span class="resource-tag">L&rarr;M</span> identifies papers converted from Linear, with their actual marks.</p>':'';
   for(const s of sections){
     const regular=s.sessions.filter(r=>!r.converted),converted=s.sessions.filter(r=>r.converted);
-    const rows=list=>`<ul class="resource-list">${list.map(r=>row(r.label,r.converted?`${esc(r.note||'Converted from Linear Higher')} &middot; Elite practice edition`:'',r.papers.map(p=>action(p.href,p.title,p.kind==='solution')).join('')+(r.isNew?'<span class="resource-new">New</span>':''))).join('')}</ul>`;
+    const rows=list=>`<ul class="resource-list">${list.map(r=>{
+      const newlyAdded=r.isNew?'<span class="resource-new">New</span>':'';
+      const variant=r.variant?`<span class="resource-tag" title="${esc(r.paperCode || '')}">Version ${esc(r.variant)}</span> ${newlyAdded}`:'';
+      const links=r.papers.map(p=>action(p.href,p.title,p.kind==='solution')).join('');
+      const details=r.converted?`${esc(r.note||'Converted from Linear Higher')} &middot; Elite practice edition`:'';
+      return row(r.label,details,links+(variant?'':newlyAdded),'',variant);
+    }).join('')}</ul>`;
     if(regular.length) content+=section(course.unit?'Original Modular papers':s.heading,rows(regular));
     if(converted.length) content+=section('Converted Linear practice papers',rows(converted),'converted-papers');
   }
