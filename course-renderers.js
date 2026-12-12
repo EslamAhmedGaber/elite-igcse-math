@@ -140,10 +140,11 @@
           <h3>${escapeHtml(paperGroup.heading)}</h3>
           <div class="pp-papers">
             ${(paperGroup.sessions || []).map((session) => {
-              const sessionSearch = normalizedText(`${group.label} ${group.detail} ${paperGroup.heading} ${session.label} ${session.variant ? `Version ${session.variant} ${session.paperCode || ""}` : ""} ${(session.papers || []).map((paper) => paper.title).join(" ")}`);
+              const versionLabel = session.versionLabel || (session.variant ? `Version ${session.variant}` : "");
+              const sessionSearch = normalizedText(`${group.label} ${group.detail} ${paperGroup.heading} ${session.label} ${versionLabel} ${session.paperCode || ""} ${(session.papers || []).map((paper) => paper.title).join(" ")}`);
               return `
-                <div class="pp-session${session.converted ? " pp-session-converted" : ""}" data-paper-session="${escapeHtml(session.label)}" data-paper-search="${escapeHtml(sessionSearch)}"><strong>${escapeHtml(session.label)}</strong>${session.note ? `<span class="pp-session-origin">${escapeHtml(session.note)}</span>` : ""}${session.variant ? `<span class="pp-session-origin" title="${escapeHtml(session.paperCode || "")}">Version ${escapeHtml(session.variant)}</span>` : ""}
-                  ${session.variant && session.isNew ? `<span class="pp-new-badge">New</span>` : ""}${(session.papers || []).map(renderPaperLink).join("")}${!session.variant && session.isNew ? `<span class="pp-new-badge">New</span>` : ""}
+                <div class="pp-session${session.converted ? " pp-session-converted" : ""}" data-paper-session="${escapeHtml(session.label)}" data-paper-search="${escapeHtml(sessionSearch)}"><strong>${escapeHtml(session.label)}</strong>${session.note ? `<span class="pp-session-origin">${escapeHtml(session.note)}</span>` : ""}${versionLabel ? `<span class="pp-session-origin" title="${escapeHtml(session.paperCode || "")}">${escapeHtml(versionLabel)}</span>` : ""}
+                  ${versionLabel && session.isNew ? `<span class="pp-new-badge">New</span>` : ""}${(session.papers || []).map(renderPaperLink).join("")}${!versionLabel && session.isNew ? `<span class="pp-new-badge">New</span>` : ""}
                 </div>
               `;
             }).join("")}

@@ -46,7 +46,8 @@ function papersBody(course,group){
     const regular=s.sessions.filter(r=>!r.converted),converted=s.sessions.filter(r=>r.converted);
     const rows=list=>`<ul class="resource-list">${list.map(r=>{
       const newlyAdded=r.isNew?'<span class="resource-new">New</span>':'';
-      const variant=r.variant?`<span class="resource-tag" title="${esc(r.paperCode || '')}">Version ${esc(r.variant)}</span> ${newlyAdded}`:'';
+      const versionLabel=r.versionLabel||(r.variant?`Version ${r.variant}`:'');
+      const variant=versionLabel?`<span class="resource-tag" title="${esc(r.paperCode || '')}">${esc(versionLabel)}</span> ${newlyAdded}`:'';
       const links=r.papers.map(p=>action(p.href,p.title,p.kind==='solution')).join('');
       const details=r.converted?`${esc(r.note||'Converted from Linear Higher')} &middot; Elite practice edition`:'';
       return row(r.label,details,links+(variant?'':newlyAdded),'',variant);
