@@ -33,7 +33,7 @@
  *     unregisters the worker and clears caches from the page side.
  */
 
-const SW_VERSION = "v213-homework-loop";
+const SW_VERSION = "v214-paper-versions";
 const SHELL_CACHE = "elite-igcse-shell-" + SW_VERSION;
 const RUNTIME_CACHE = "elite-igcse-runtime-" + SW_VERSION;
 const CURRENT_CACHES = [SHELL_CACHE, RUNTIME_CACHE];
@@ -79,6 +79,10 @@ function isDataFile(url) {
     /\/answer-index\.js$/i.test(url.pathname) ||
     url.pathname.indexOf("/data/") !== -1
   );
+}
+
+function urlHasPaperVersion(url) {
+  return /\/(course-modules|course-renderers)\.js$/.test(url.pathname) && url.searchParams.has("v");
 }
 
 function isStaticAsset(request, url) {
@@ -164,7 +168,10 @@ async function networkFirst(request) {
  * under bare URLs, page requests carry ?v= cache-busters — hence
  * ignoreSearch), and refresh the runtime cache in the background. */
 async function staleWhileRevalidate(event, request) {
-  const cached = await caches.match(request, { ignoreSearch: true });
+  // Paper catalogs and renderers change together. Respect their version
+  // in the Cache API so an old script cannot mask an online update.
+  const versionedPapers = urlHasPaperVersion(new URL(request.url));
+  const cached = await caches.match(request, { ignoreSearch: !versionedPapers });
   const refresh = fetch(request)
     .then(async (response) => {
       if (cacheable(response)) {
@@ -180,6 +187,10 @@ async function staleWhileRevalidate(event, request) {
   }
   const fresh = await refresh;
   if (fresh) return fresh;
+  if (versionedPapers) {
+    const offlineCopy = await caches.match(request, { ignoreSearch: true });
+    if (offlineCopy) return offlineCopy;
+  }
   throw new Error("Offline and not cached: " + request.url);
 }
 
