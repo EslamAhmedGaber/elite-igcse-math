@@ -5,7 +5,10 @@ const seo = require('../seo-routes.js');
 
 const esc = value => String(value ?? '').replace(/[&<>"']/g, c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const json = value => JSON.stringify(value).replace(/</g,'\\u003c');
-const absolute = href => new URL(href,seo.origin+'/').pathname + new URL(href,seo.origin+'/').search + new URL(href,seo.origin+'/').hash;
+const absolute = href => {
+  const url = new URL(href, seo.origin + '/');
+  return url.origin === seo.origin ? url.pathname + url.search + url.hash : url.href;
+};
 const anchor = value => 'topic-'+String(value).replace(/[^a-zA-Z0-9]+/g,'-');
 function loadCatalog(root) {
   const sandbox={window:{}};
