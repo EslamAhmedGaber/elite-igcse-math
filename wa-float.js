@@ -295,3 +295,109 @@ body.exam-sitting .elite-top,body.exam-sitting .elite-progress{display:none}
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', add, {once: true});
   else add();
 })();
+
+// Maths Sky moments (Dec 2026): when a Solved tick lights a topic's first star or makes it a bright star
+// (75% solved), a short gold note with a link to that course's sky (course.html#sky). Fed by the
+// "elite-solved" event from cloud-progress.js; the small topic index (data/topic-index/<course>.js) is
+// loaded on the first tick only. Quiet for every other tick, under a mock, and in print.
+(function () {
+  const COURSE_BY_KEY = { eliteWMA11SolvedV1: 'wma11', eliteWMA12SolvedV1: 'wma12', eliteWMA13SolvedV1: 'wma13', eliteWME01SolvedV1: 'wme01' };
+  const BANKS = { wma11: 'WMA11_QUESTIONS', wma12: 'WMA12_QUESTIONS', wma13: 'WMA13_QUESTIONS', wme01: 'WME01_QUESTIONS' };
+  const CSS = `.sky-moment{position:fixed;left:50%;top:var(--moment-top,12px);z-index:70;display:flex;align-items:center;gap:12px;width:max-content;max-width:min(520px,calc(100vw - 28px));padding:12px 14px 12px 16px;border-radius:14px;background:#0f2140;border:1px solid rgba(226,184,79,.75);box-shadow:0 16px 40px rgba(8,18,38,.4);color:#fff;font-family:inherit;translate:-50% -16px;opacity:0;transition:opacity .25s ease,translate .35s cubic-bezier(.16,1,.3,1)}
+.sky-moment.is-on{opacity:1;translate:-50% 0}
+@media (max-width:520px){.sky-moment{left:12px;right:12px;width:auto;max-width:none;translate:0 -16px}.sky-moment.is-on{translate:0 0}.sky-moment span{flex:1;min-width:0}}
+.sky-moment .sm-star{flex:none;width:34px;height:34px;display:grid;place-items:center;border-radius:50%;background:radial-gradient(circle,#fff1bf 0,#e2b84f 45%,rgba(226,184,79,0) 72%)}
+.sky-moment .sm-star svg{width:20px;height:20px}
+.sky-moment span{display:grid;gap:1px;font-size:14px;line-height:1.35}
+.sky-moment small{color:#e2b84f;font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase}
+.sky-moment a{flex:none;padding:8px 12px;border-radius:9px;background:#e2b84f;color:#0f2140;font-weight:800;font-size:13.5px;text-decoration:none;white-space:nowrap}
+.sky-moment a:hover{background:#ecc767;color:#0f2140}
+.sky-moment a:focus-visible{outline:3px solid #fff;outline-offset:2px}
+@media (prefers-reduced-motion:no-preference){.sky-moment.is-on .sm-star{animation:sm-pop .7s cubic-bezier(.16,1,.3,1) both}}
+@keyframes sm-pop{0%{scale:.2;rotate:-40deg}60%{scale:1.15}100%{scale:1;rotate:0deg}}
+@media (prefers-reduced-motion:reduce){.sky-moment{transition:none}}
+body.exam-sitting .sky-moment{display:none}
+@media print{.sky-moment{display:none!important}}`;
+  const STAR = '<svg viewBox="-12 -12 24 24" aria-hidden="true"><path d="M0 -11 Q0 0 11 0 Q0 0 0 11 Q0 0 -11 0 Q0 0 0 -11Z" fill="#fff8de"/></svg>';
+  const loading = {};
+  let styled = false;
+  let timer = 0;
+
+  function loadIndex(id) {
+    if (window.ELITE_TOPIC_INDEX?.[id]) return Promise.resolve(window.ELITE_TOPIC_INDEX[id]);
+    if (loading[id]) return loading[id];
+    loading[id] = new Promise((resolve) => {
+      const script = document.createElement('script');
+      script.src = `/data/topic-index/${id}.js?v=20261129L`;
+      script.async = true;
+      script.onload = () => resolve(window.ELITE_TOPIC_INDEX?.[id] || null);
+      script.onerror = () => resolve(null);
+      document.head.appendChild(script);
+    });
+    return loading[id];
+  }
+
+  function coursesFor(key) {
+    if (COURSE_BY_KEY[key]) return [COURSE_BY_KEY[key]];
+    let last = '';
+    try { last = localStorage.getItem('eliteLastCourse') || ''; } catch (err) { /* private mode */ }
+    const mode = String(window.ELITE_PATHWAY?.mode || '').toLowerCase();
+    if (mode === 'modular' || last === 'unit1' || last === 'unit2') return last === 'unit2' ? ['unit2', 'unit1'] : ['unit1', 'unit2'];
+    return ['linear'];
+  }
+
+  function topicName(id, qid, entry) {
+    const bank = window[BANKS[id]] || window.QUESTION_DATA || [];
+    const question = Array.isArray(bank) ? bank.find((q) => q.id === qid) : null;
+    const name = question && (question.primaryTopicName || question.topicName || question.topic);
+    if (name) return String(name);
+    try { return new URL(entry.practice, location.href).searchParams.get('topic').replace(/^\d+_/, '').replace(/_/g, ' '); } catch (err) { return 'a new topic'; }
+  }
+
+  function show(level, name, id, count, total) {
+    if (document.body.classList.contains('exam-sitting')) return;
+    if (!styled) { const style = document.createElement('style'); style.textContent = CSS; document.head.appendChild(style); styled = true; }
+    document.querySelector('.sky-moment')?.remove();
+    const note = document.createElement('div');
+    note.className = 'sky-moment';
+    note.setAttribute('role', 'status');
+    const head = level === 2 ? 'A bright star!' : 'New light in your sky';
+    const text = level === 2 ? `${name} is now a bright star (${count} of ${total} solved)` : `${name} is glowing: ${count} of ${total} solved`;
+    note.innerHTML = `<i class="sm-star">${STAR}</i><span><small></small><b></b></span><a href="/course.html?course=${id}#sky">See my sky</a>`;
+    note.querySelector('small').textContent = head;
+    note.querySelector('b').textContent = text;
+    // At the top, under the header when it is on screen: the bottom already holds the bank's own
+    // "Marked solved / Undo" toast, the sign-in and WhatsApp buttons and the phone shortcut bar.
+    const header = document.querySelector('.site-header');
+    const edge = header ? Math.max(0, header.getBoundingClientRect().bottom) : 0;
+    note.style.setProperty('--moment-top', `${Math.round(edge + 12)}px`);
+    document.body.appendChild(note);
+    void note.offsetHeight;
+    note.classList.add('is-on');
+    clearTimeout(timer);
+    timer = setTimeout(() => { note.classList.remove('is-on'); setTimeout(() => note.remove(), 400); }, 6500);
+  }
+
+  async function onSolved(detail) {
+    if (!detail || !Array.isArray(detail.added) || !detail.added.length) return;
+    let solved;
+    try { solved = new Set(JSON.parse(detail.value || '[]')); } catch (err) { return; }
+    for (const id of coursesFor(detail.key)) {
+      const index = await loadIndex(id);
+      if (!index) continue;
+      for (const qid of detail.added) {
+        const bare = index.prefix && qid.startsWith(index.prefix) ? qid.slice(index.prefix.length) : qid;
+        const entry = Object.values(index.topics).find((t) => t.ids.includes(bare));
+        if (!entry) continue;
+        const total = entry.ids.length;
+        const count = entry.ids.filter((x) => solved.has(index.prefix + x) || solved.has(x)).length;
+        const addedHere = detail.added.filter((a) => entry.ids.includes(index.prefix && a.startsWith(index.prefix) ? a.slice(index.prefix.length) : a)).length;
+        const level = (n) => (n / total >= 0.75 ? 2 : n > 0 ? 1 : 0);
+        if (level(count) > level(count - addedHere)) show(level(count), topicName(id, qid, entry), id, count, total);
+        return;
+      }
+    }
+  }
+
+  window.addEventListener('elite-solved', (event) => { onSolved(event.detail).catch(() => {}); });
+})();

@@ -731,6 +731,19 @@
         // Statistics must never interfere with saving.
       }
       try {
+        // "elite-solved": questions newly marked Solved by the student (wa-float.js lights the Maths Sky).
+        // Restores from the account use the untouched writer, so they never fire this.
+        if (this === localStorage && /^solvedExpertiseQuestions$|^elite(WMA1[123]|WME01)SolvedV1$/.test(String(key))) {
+          const had = new Set(JSON.parse(before || "[]"));
+          const added = JSON.parse(String(value) || "[]").filter((qid) => !had.has(qid));
+          if (added.length && added.length <= 3) {
+            window.dispatchEvent(new CustomEvent("elite-solved", { detail: { key: String(key), added, value: String(value) } }));
+          }
+        }
+      } catch (err) {
+        // The sky must never interfere with saving.
+      }
+      try {
         if (this === localStorage && SYNC_KEYS.has(String(key)) && window.EliteCloud?.queueSync) {
           window.EliteCloud.queueSync();
         }

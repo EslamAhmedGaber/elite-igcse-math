@@ -2,8 +2,11 @@
 // Every topic of the open course is a star, every chapter a constellation. A star is dim until questions
 // in that topic are marked Solved, then glows brighter, and at 75% (the Progress page's "strong") it
 // becomes a bright gold star. Numbers come from progress.js (window.EliteSky), the same as the Topic
-// progress tab. Loaded only on progress.html. Self-contained: it injects its own CSS.
-// - Preview card at the top of the Practice tab; full-screen sky on demand (#sky opens it directly).
+// progress tab on progress.html; on course.html, course.js passes the Topics-list numbers and a slot in
+// the hero (window.EliteSky.slot) and loads this file only once that data is in. Self-contained: it
+// injects its own CSS.
+// - Progress page: preview card on the Practice tab. Course page: a strip of stars at the bottom of the
+//   navy hero. Both open the full-screen sky (#sky in the address opens it directly).
 // - Stars lit since the last visit ignite once (memory: eliteSkySeenV1). Nothing loops forever, and
 //   everything is static under prefers-reduced-motion.
 // - "Save image": a branded 1080x1350 PNG, shared through the phone's share sheet where possible.
@@ -29,6 +32,21 @@
 .sky-card-hit:hover .sky-card-go{background:#ecc767}
 .sky-card-hit:active{scale:.995}
 @media (max-width:640px){.sky-card-hit{grid-template-columns:1fr;padding:16px}.sky-card-art{height:130px;order:-1}}
+
+.sky-strip{all:unset;box-sizing:border-box;display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:18px;width:100%;margin-top:16px;padding:10px 18px 10px 10px;border-radius:16px;border:1px solid rgba(255,255,255,.14);background:linear-gradient(90deg,rgba(5,13,28,.55),rgba(5,13,28,.25));cursor:pointer;color:#fff}
+.sky-strip:hover{border-color:rgba(226,184,79,.55)}
+.sky-strip:focus-visible{outline:3px solid ${GOLD};outline-offset:3px}
+.sky-strip:active{scale:.995}
+.sky-strip-art{height:92px;min-width:0}
+.sky-strip-art svg{display:block;width:100%;height:100%}
+.sky-strip-text{display:grid;gap:2px;justify-items:start;text-align:left}
+.sky-strip-text strong{font-size:18px;line-height:1.2;color:#fff}
+.sky-strip-text .sky-strip-sub{font-size:13px;color:#c9d4e6}
+.sky-strip-go{display:inline-flex;align-items:center;gap:6px;margin-top:6px;padding:7px 13px;border-radius:9px;background:${GOLD};color:#0f2140;font-weight:800;font-size:14px}
+.sky-strip:hover .sky-strip-go{background:#ecc767}
+.sky-strip .sky-card-new{margin-top:4px}
+@media (max-width:640px){.sky-strip{grid-template-columns:1fr;gap:6px;padding:10px 14px 14px}.sky-strip-art{height:74px}}
+@media (prefers-reduced-motion:no-preference){.sky-strip-art .sky-in{animation:sky-pop .6s cubic-bezier(.16,1,.3,1) var(--d,0ms) both}}
 
 html.sky-open{overflow:hidden}
 .sky-overlay{position:fixed;inset:0;z-index:75;display:flex;flex-direction:column;background:radial-gradient(140% 90% at 80% -10%,#1b3766 0,#0c1c38 40%,#050d1c 100%);color:#fff;font-family:inherit}
@@ -129,7 +147,7 @@ html.sky-open{overflow:hidden}
   }
 
   // ---------- layout: constellations in a grid, stars snaking through each one ----------
-  function layout(rows, width, compact = false) {
+  function layout(rows, width, compact = false, strip = false) {
     const groups = [];
     const byUnit = new Map();
     rows.forEach((row) => {
@@ -139,12 +157,12 @@ html.sky-open{overflow:hidden}
     const maxTotal = Math.max(1, ...rows.map((row) => row.total));
     // One constellation only (the IAL courses): a roomier, centred shape with every star named.
     const solo = groups.length === 1 && !compact && rows.length <= 18;
-    const cols = groups.length === 1 ? 1 : width >= 980 ? 3 : width >= 620 ? 2 : 1;
+    const cols = strip ? groups.length : groups.length === 1 ? 1 : width >= 980 ? 3 : width >= 620 ? 2 : 1;
     const gap = compact ? 10 : 22;
     const cellW = solo ? Math.min(width, 860) : (width - gap * (cols - 1)) / cols;
     const shift = solo ? (width - cellW) / 2 : 0;
-    const head = compact ? 8 : 40;
-    const rowH = compact ? 46 : solo ? 124 : 74;
+    const head = strip ? 4 : compact ? 8 : 40;
+    const rowH = strip ? 40 : compact ? 46 : solo ? 124 : 74;
     const step = compact ? 44 : solo ? 120 : 66;
     let y = 0;
     const cells = [];
@@ -154,7 +172,8 @@ html.sky-open{overflow:hidden}
       line.forEach((group, index) => {
         const n = group.rows.length;
         const fit = Math.max(3, Math.floor((cellW - 30) / step));
-        const perRow = solo ? Math.max(3, Math.min(fit, Math.round(Math.sqrt(n * 1.7)))) : Math.max(3, Math.min(n, fit));
+        const perRow = strip ? Math.max(2, Math.ceil(n / (n > 10 ? 2 : 1)))
+          : solo ? Math.max(3, Math.min(fit, Math.round(Math.sqrt(n * 1.7)))) : Math.max(3, Math.min(n, fit));
         const bands = Math.ceil(n / perRow);
         const h = head + bands * rowH + (compact ? 4 : 16);
         const x0 = shift + index * (cellW + gap);
@@ -290,6 +309,36 @@ html.sky-open{overflow:hidden}
     svg.setAttribute("preserveAspectRatio", "xMidYMid meet");
     card.querySelector(".sky-card-art").appendChild(svg);
     card.querySelector(".sky-card-hit").addEventListener("click", (event) => openSky(event.currentTarget));
+  }
+
+  // ---------- hero strip on the course page ----------
+  function renderStrip(slot) {
+    const rows = readRows();
+    if (!rows.length) { slot.innerHTML = ""; return; }
+    const s = summary(rows);
+    const fresh = newSinceLastVisit(rows);
+    const groups = new Set(rows.map((row) => row.unit)).size;
+    const plan = layout(rows, Math.max(700, groups * 170), true, true);
+    slot.innerHTML = `<button type="button" class="sky-strip" aria-label="My Maths Sky: ${s.lit} of ${s.topics} stars lit. Open my sky">
+      <span class="sky-strip-art"></span>
+      <span class="sky-strip-text">
+        <span class="sky-kicker">My Maths Sky</span>
+        <strong>${s.lit} of ${s.topics} stars lit</strong>
+        <span class="sky-strip-sub">${s.lit ? `${s.stars} bright &middot; every Solved question adds light` : "Every question you mark Solved lights a star"}</span>
+        ${fresh.size ? `<span class="sky-card-new">&#10024; ${fresh.size} new since your last look</span>` : ""}
+        <span class="sky-strip-go">Open my sky <span aria-hidden="true">&rarr;</span></span>
+      </span>
+    </button>`;
+    const svg = svgFor(plan, { compact: true, idPrefix: "skyStrip" });
+    svg.setAttribute("preserveAspectRatio", "xMidYMid meet");
+    slot.querySelector(".sky-strip-art").appendChild(svg);
+    slot.querySelector(".sky-strip").addEventListener("click", (event) => openSky(event.currentTarget));
+  }
+
+  function renderEntry() {
+    const slot = window.EliteSky?.slot;
+    if (slot && document.contains(slot)) renderStrip(slot);
+    else renderCard();
   }
 
   // ---------- full-screen sky ----------
@@ -442,7 +491,7 @@ html.sky-open{overflow:hidden}
       toast(names.length === 1 ? `✨ New light: ${names[0]}` : `✨ ${names.length} topics lit up since your last look`);
     }
     rememberNow(rows);
-    if (card) renderCard();
+    renderEntry();
   }
 
   function closeSky() {
@@ -451,7 +500,7 @@ html.sky-open{overflow:hidden}
     overlay.classList.remove("is-intro");
     document.documentElement.classList.remove("sky-open");
     if (opener && document.contains(opener)) opener.focus({ preventScroll: true });
-    else card?.querySelector(".sky-card-hit")?.focus({ preventScroll: true });
+    else document.querySelector(".sky-card-hit, .sky-strip")?.focus({ preventScroll: true });
   }
 
   // ---------- shareable image ----------
@@ -602,16 +651,19 @@ html.sky-open{overflow:hidden}
   }
 
   // ---------- start ----------
+  let started = false;
   function start() {
-    if (!window.EliteSky || document.querySelector(".sky-card")) return;
+    if (!window.EliteSky || started) return;
+    started = true;
     const style = document.createElement("style");
     style.textContent = CSS;
     document.head.appendChild(style);
     const openNow = window.location.hash === "#sky";
-    renderCard();
-    // Another tab marked questions solved: refresh the preview (progress.js reloads its own numbers first).
-    window.addEventListener("storage", () => setTimeout(renderCard, 50));
-    if (openNow) setTimeout(() => openSky(card?.querySelector(".sky-card-hit")), 300);
+    renderEntry();
+    // Another tab marked questions solved: refresh (progress.js reloads its own numbers first).
+    window.addEventListener("storage", () => setTimeout(renderEntry, 50));
+    window.EliteSkyUI = { refresh: renderEntry, open: () => openSky(document.querySelector(".sky-card-hit, .sky-strip")) };
+    if (openNow) setTimeout(() => openSky(document.querySelector(".sky-card-hit, .sky-strip")), 300);
   }
 
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", start, { once: true });

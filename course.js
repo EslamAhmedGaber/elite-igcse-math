@@ -357,6 +357,7 @@
           <span class="e27-mine-txt" data-e27-signed-in><small>Signed in</small><strong>Your progress in ${esc(course.name)} saves automatically</strong></span>
           <a class="e27-btn e27-btn-ghost" href="progress.html" data-e27-signed-in>My progress &rarr;</a>
         </div>
+        <div class="sky-slot" data-sky-slot></div>
       </div>
     </section>
     <div class="e27-wrap">
@@ -404,6 +405,53 @@
       sum.hidden = false;
       sum.innerHTML = `<b class="e27-num">${Math.round((done / all) * 100)}%</b><span>${done.toLocaleString("en-GB")} of ${all.toLocaleString("en-GB")} solved</span>`;
     }
+    publishSky();
+  }
+
+  // My Maths Sky (sky.js, loaded only now): the same per-topic numbers as the Topics list above, drawn
+  // as stars in a strip at the bottom of the hero; the full sky opens on this page (#sky opens it at once).
+  function skyRows() {
+    const index = window.ELITE_TOPIC_INDEX?.[course.id];
+    const notes = window.ELITE_LIBRARY?.courses?.[course.id]?.notes;
+    if (!index || !notes) return [];
+    let solved;
+    try { solved = new Set(JSON.parse(localStorage.getItem(SOLVED_KEYS[course.id] || "solvedExpertiseQuestions") || "[]")); } catch (err) { solved = new Set(); }
+    const groups = Array.isArray(notes.chapters) && notes.chapters.length
+      ? notes.chapters.map((ch) => ({ title: `Chapter ${ch.number}: ${ch.title}`, topics: ch.topics || [] }))
+      : [{ title: course.name, topics: notes.topics || [] }];
+    const rows = [];
+    groups.forEach((group) => group.topics.forEach((t) => {
+      const entry = index.topics[t.num];
+      if (!entry || !entry.ids.length) return;
+      rows.push({
+        unit: group.title,
+        topic: t.title,
+        topicSlug: String(t.num),
+        total: entry.ids.length,
+        solved: entry.ids.filter((qid) => solved.has(index.prefix + qid) || solved.has(qid)).length,
+        practice: entry.practice || ""
+      });
+    }));
+    return rows;
+  }
+  function publishSky() {
+    const slot = root.querySelector("[data-sky-slot]");
+    if (!slot || !skyRows().length) return;
+    window.EliteSky = {
+      topicRows: skyRows,
+      practiceLink: (row) => row.practice || "practice.html",
+      courseKey: `course:${course.id}`,
+      label: course.name,
+      studentName: () => "",
+      slot
+    };
+    if (window.EliteSkyUI) { window.EliteSkyUI.refresh(); return; }
+    if (document.querySelector("script[data-sky]")) return;
+    const sky = document.createElement("script");
+    sky.src = "sky.js?v=20261217t";
+    sky.async = true;
+    sky.dataset.sky = "1";
+    document.head.appendChild(sky);
   }
   if (root.querySelector("[data-topic-num]")) {
     const script = document.createElement("script");
