@@ -150,3 +150,122 @@ body.exam-sitting .elite-fabs{display:none}
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', add, {once: true});
   else add();
 })();
+
+// Page polish (Dec 2026; study and plan in ../_motion_polish_20261217):
+// 1. Scroll reveals: a few below-the-fold blocks (course cards, about panels, resource cards) fade up
+//    once as they enter the screen. Only blocks that start off-screen are touched, so nothing on the
+//    first screen flickers; nothing at all happens under prefers-reduced-motion or without
+//    IntersectionObserver, and print always shows everything. (CSS view() timelines cannot be used:
+//    body{overflow-x:hidden} makes <body> its own scroll container.)
+// 2. Reading aids on long pages: a thin gold reading-progress line along the top edge and a
+//    back-to-top button at bottom left (the bottom right belongs to the sign-in and WhatsApp buttons).
+//    Only on pages at least 3 screens tall. The line is a pure CSS scroll timeline, skipped where the
+// browser has none; the button shows after 1.5 screens of scrolling, sits above the phone shortcut
+// bar, moves keyboard focus back to the top, and hides while a mock exam is sat and in print.
+(function () {
+  if (document.querySelector('.elite-top')) return;
+  const CSS = `.elite-progress{position:fixed;top:0;left:0;right:0;height:3px;z-index:70;pointer-events:none;background:linear-gradient(90deg,#e2b84f,#f4d77f);transform-origin:0 50%;transform:scaleX(0);animation:elite-progress linear both;animation-timeline:scroll(root block)}
+@keyframes elite-progress{to{transform:scaleX(1)}}
+.elite-top{position:fixed;left:18px;bottom:calc(18px + var(--top-lift,0px));z-index:65;width:44px;height:44px;padding:0;border-radius:50%;border:1.5px solid rgba(226,184,79,.8);background:#0f2140;color:#e2b84f;display:grid;place-items:center;box-shadow:0 8px 22px rgba(15,33,64,.28);cursor:pointer;opacity:0;translate:0 12px;visibility:hidden;transition:opacity .2s ease,translate .28s cubic-bezier(.16,1,.3,1),visibility 0s linear .28s}
+.elite-top.is-on{opacity:1;translate:0 0;visibility:visible;transition-delay:0s}
+.elite-top:hover{background:#16305c;color:#f4d77f}
+.elite-top:active{scale:.94}
+.elite-top svg{width:20px;height:20px}
+.elite-top:focus-visible{outline:3px solid #e2c36d;outline-offset:3px}
+body.exam-sitting .elite-top,body.exam-sitting .elite-progress{display:none}
+@media (max-width:640px){.elite-top{left:14px}}
+@media (prefers-reduced-motion:reduce){.elite-top{transition:none}}
+@media print{.elite-top,.elite-progress{display:none!important}}
+.em-pending{animation:none!important;opacity:0;translate:0 14px}
+.em-in{transition:opacity .5s ease,translate .6s cubic-bezier(.16,1,.3,1)!important}
+@media print{.em-pending{opacity:1!important;translate:none!important}}`;
+  const REVEAL = '.e27-courses>.e27-course,.e27-home>.e27-wrap>.e27-block+.e27-block,.hub-footer .footer-grid>div,'
+    + '.page>.trust-panel,.page>.faq-panel,.page>.final-cta,.pricing-card,.resource-card,.tp-stats>div';
+  const ARROW = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M5.5 11.5 12 5l6.5 6.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+  const reduce = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const timelines = Boolean(window.CSS && window.CSS.supports && window.CSS.supports('animation-timeline: scroll()'));
+
+  function reveal() {
+    if (reduce() || !('IntersectionObserver' in window)) return;
+    const fold = window.innerHeight;
+    const wide = window.innerWidth;
+    // Below the first screen, and not parked sideways in a swipe strip (phone pricing cards).
+    const items = [...document.querySelectorAll(REVEAL)].filter((el) => {
+      const box = el.getBoundingClientRect();
+      return box.top > fold && box.left < wide && box.right > 0;
+    });
+    if (!items.length) return;
+    const show = (el, delay) => {
+      el.style.transitionDelay = `${delay}ms`;
+      el.classList.add('em-in');
+      el.classList.remove('em-pending');
+      setTimeout(() => { el.classList.remove('em-in'); el.style.transitionDelay = ''; }, delay + 700);
+    };
+    const io = new IntersectionObserver((entries) => {
+      const shown = entries.filter((entry) => entry.isIntersecting).map((entry) => entry.target);
+      shown.sort((a, b) => a.getBoundingClientRect().top - b.getBoundingClientRect().top || a.getBoundingClientRect().left - b.getBoundingClientRect().left);
+      shown.forEach((el, i) => { io.unobserve(el); show(el, Math.min(i, 3) * 70); });
+    }, {rootMargin: '0px 0px -8% 0px'});
+    items.forEach((el) => { el.classList.add('em-pending'); io.observe(el); });
+    window.addEventListener('beforeprint', () => items.forEach((el) => { io.unobserve(el); el.classList.remove('em-pending'); }), {once: true});
+  }
+
+  function add() {
+    if (document.querySelector('.elite-top')) return;
+    const style = document.createElement('style');
+    style.textContent = CSS;
+    document.head.appendChild(style);
+
+    const top = document.createElement('button');
+    top.type = 'button';
+    top.className = 'elite-top';
+    top.setAttribute('aria-label', 'Back to top');
+    top.title = 'Back to top';
+    top.tabIndex = -1;
+    top.innerHTML = ARROW;
+    document.body.appendChild(top);
+
+    let bar = null;
+    let long = false;
+    let raf = 0;
+    const update = () => {
+      raf = 0;
+      const doc = document.documentElement;
+      long = doc.scrollHeight >= window.innerHeight * 3;
+      if (long && timelines && !bar) {
+        bar = document.createElement('div');
+        bar.className = 'elite-progress';
+        bar.setAttribute('aria-hidden', 'true');
+        document.body.appendChild(bar);
+      } else if (!long && bar) { bar.remove(); bar = null; }
+      const on = long && window.scrollY > window.innerHeight * 1.5;
+      if (on !== top.classList.contains('is-on')) {
+        top.classList.toggle('is-on', on);
+        top.tabIndex = on ? 0 : -1;
+        top.setAttribute('aria-hidden', on ? 'false' : 'true');
+      }
+    };
+    const schedule = () => { if (!raf) raf = requestAnimationFrame(update); };
+    const lift = () => {
+      const nav = document.querySelector('.mobile-bottom-nav');
+      const shown = nav && getComputedStyle(nav).display !== 'none' && getComputedStyle(nav).position === 'fixed';
+      top.style.setProperty('--top-lift', `${shown ? nav.getBoundingClientRect().height : 0}px`);
+      schedule();
+    };
+
+    top.addEventListener('click', () => {
+      window.scrollTo({top: 0, behavior: reduce() ? 'auto' : 'smooth'});
+      const first = document.querySelector('.ux-skip-link, .resource-skip, .site-brand, .resource-brand');
+      if (first) first.focus({preventScroll: true});
+    });
+    reveal();
+    window.addEventListener('scroll', schedule, {passive: true});
+    window.addEventListener('resize', lift);
+    window.addEventListener('load', lift);
+    if ('ResizeObserver' in window) new ResizeObserver(schedule).observe(document.body);
+    lift();
+  }
+
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', add, {once: true});
+  else add();
+})();

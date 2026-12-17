@@ -107,7 +107,7 @@ function documentFor(course,c,group,type,topicPages=[]){
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>${esc(m.title)}</title><meta name="description" content="${esc(m.description)}"><link rel="canonical" href="${m.canonical}">
 <meta property="og:type" content="website"><meta property="og:title" content="${esc(m.title)}"><meta property="og:description" content="${esc(m.description)}"><meta property="og:url" content="${m.canonical}"><meta property="og:image" content="${seo.origin}/assets/og-image.png"><meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#0f2140"><link rel="icon" href="/assets/icon.svg" type="image/svg+xml"><link rel="stylesheet" href="/resource-pages.css?v=20261024n">
+<meta name="theme-color" content="#0f2140"><link rel="icon" href="/assets/icon.svg" type="image/svg+xml"><link rel="stylesheet" href="/resource-pages.css?v=20261217m">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700&display=swap" rel="stylesheet">
 <script type="application/ld+json">${json(ld)}</script></head>
 <body data-stat="pv_resource"><a class="resource-skip" href="#main">Skip to content</a>
@@ -117,7 +117,7 @@ function documentFor(course,c,group,type,topicPages=[]){
 <nav class="resource-tabs" aria-label="${esc(course.name)} resources">${Object.entries(seo.types).map(([t,info])=>`<a href="${r.path}${t?t+'/':''}"${t===type?' aria-current="page"':''}>${info.label}</a>`).join('')}</nav>
 ${body}
 <div class="resource-author"><img src="/assets/Eslam4-home.jpg" width="56" height="56" alt="Dr Eslam Ahmed" loading="lazy"><div><a href="/about.html">Dr Eslam Ahmed</a><p>Elite Mathematics &middot; Notes, practice and worked solutions</p></div></div></main>
-<footer class="resource-footer"><div class="resource-wrap"><nav aria-label="All course resources">${Object.entries(seo.routes).map(([id,route])=>`<a href="${route.path}">${esc(id==='linear'?'Linear':route.name.replace('Edexcel IGCSE Maths ','').replace('Edexcel IAL ',''))}</a>`).join('')}</nav><p>Elite Mathematics &middot; <a href="/about.html">About</a> &middot; <a href="https://wa.me/201120009622">WhatsApp Dr Eslam</a></p></div></footer><script src="/firebase-config.js" defer></script><script src="/topic-pages.js?v=20261024b" defer></script><script src="/wa-float.js?v=20261112a" defer></script></body></html>\n`;
+<footer class="resource-footer"><div class="resource-wrap"><nav aria-label="All course resources">${Object.entries(seo.routes).map(([id,route])=>`<a href="${route.path}">${esc(id==='linear'?'Linear':route.name.replace('Edexcel IGCSE Maths ','').replace('Edexcel IAL ',''))}</a>`).join('')}</nav><p>Elite Mathematics &middot; <a href="/about.html">About</a> &middot; <a href="https://wa.me/201120009622">WhatsApp Dr Eslam</a></p></div></footer><script src="/firebase-config.js" defer></script><script src="/topic-pages.js?v=20261024b" defer></script><script src="/wa-float.js?v=20261217m" defer></script></body></html>\n`;
 }
 function build(root,output,{check=false}={}){
   const {system,library}=loadCatalog(root);const generated=new Map();const pages=[];const topicPages=loadTopicPages(root);

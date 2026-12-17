@@ -985,6 +985,7 @@
 
   function initAnimatedCounters() {
     if (!("IntersectionObserver" in window)) return;
+    if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     const candidates = document.querySelectorAll(
       ".stats-band strong, .hero-stat-strip strong, .home-hero strong[data-count], .review-summary strong, .pathway-stats strong"
     );

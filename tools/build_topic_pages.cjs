@@ -154,7 +154,7 @@ function shell({course, route, title, description, canonical, crumbs, body, ld, 
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>${esc(title)}</title><meta name="description" content="${esc(description)}"><link rel="canonical" href="${canonical}">
 <meta property="og:type" content="website"><meta property="og:title" content="${esc(title)}"><meta property="og:description" content="${esc(description)}"><meta property="og:url" content="${canonical}"><meta property="og:image" content="${seo.origin}/assets/og-image.png"><meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#0f2140"><link rel="icon" href="/assets/icon.svg" type="image/svg+xml"><link rel="stylesheet" href="/resource-pages.css?v=20261024n">
+<meta name="theme-color" content="#0f2140"><link rel="icon" href="/assets/icon.svg" type="image/svg+xml"><link rel="stylesheet" href="/resource-pages.css?v=20261217m">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700&display=swap" rel="stylesheet">
 <script type="application/ld+json">${json({'@context': 'https://schema.org', '@graph': graph})}</script></head>
 <body data-stat="${stat}"><a class="resource-skip" href="#main">Skip to content</a>
@@ -163,7 +163,7 @@ function shell({course, route, title, description, canonical, crumbs, body, ld, 
 ${body}
 <div class="resource-author"><img src="/assets/Eslam4-home.jpg" width="56" height="56" alt="Dr Eslam Ahmed" loading="lazy"><div><a href="/about.html">Dr Eslam Ahmed</a><p>Elite Mathematics &middot; Questions classified by topic, solutions checked by Dr Eslam</p></div></div></main>
 <footer class="resource-footer"><div class="resource-wrap"><nav aria-label="All course resources">${Object.entries(seo.routes).map(([id, r]) => `<a href="${r.path}">${esc(id === 'linear' ? 'Linear' : r.name.replace('Edexcel IGCSE Maths ', '').replace('Edexcel IAL ', ''))}</a>`).join('')}</nav><p>Elite Mathematics &middot; <a href="/about.html">About</a> &middot; <a href="https://wa.me/201120009622">WhatsApp Dr Eslam</a></p></div></footer>
-<script src="/firebase-config.js" defer></script><script src="/topic-pages.js?v=20261024b" defer></script><script src="/wa-float.js?v=20261112a" defer></script></body></html>
+<script src="/firebase-config.js" defer></script><script src="/topic-pages.js?v=20261024b" defer></script><script src="/wa-float.js?v=20261217m" defer></script></body></html>
 `;
 }
 
