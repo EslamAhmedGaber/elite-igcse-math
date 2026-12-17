@@ -1467,6 +1467,16 @@
     updateSendLink();
   }
 
+  // "My Maths Sky" (sky.js) reads the same per-topic numbers as the Topic progress tab. Read-only.
+  window.EliteSky = {
+    topicRows: () => topicRows(),
+    practiceLink: (row) => practiceLink(row),
+    statusFor: (row) => statusFor(row),
+    courseKey: `${coursePack.pathway || "linear"}:${coursePack.course || ""}`,
+    label: coursePack.label || "",
+    studentName: () => String(profile?.name || "").trim()
+  };
+
   recordVisit();
   applyCourseCopy();
   loadProfileForm();
