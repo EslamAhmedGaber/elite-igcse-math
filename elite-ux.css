@@ -21,11 +21,25 @@
 /* ==========================================================================
    Motion and polish layer, Dec 2026 (study and plan: ../_motion_polish_20261217)
    Rules: opacity/translate/scale only, 120-300 ms, nothing loops, every effect
-   is opt-in under prefers-reduced-motion:no-preference. Scroll reveals and the
-   reading aids live in wa-float.js (they need JS: <body> is a scroll container).
+   is opt-in under prefers-reduced-motion:no-preference. Scroll reveals, the phone
+   header hide and the reading aids live in wa-float.js (they reach all 222 pages).
    ========================================================================== */
 :root{--em-ease:cubic-bezier(.16,1,.3,1)}
 ::selection{background:#fbe7a6;color:#0f2140}
+
+/* Sticky header, finally working. body{overflow-x:hidden} (styles.css, elite-system.css) made <body> its own
+   scroll container, so position:sticky never stuck anywhere. clip clips the same overflow without that.
+   Pinned from now on: the site header, the exam live clock (exam.js already places it under the header)
+   and the teacher tracker's top bar. Every other sticky panel keeps today's behaviour and scrolls away
+   (the Practice filter panel alone is ~200px), so nothing new covers the page. */
+@supports (overflow:clip){html,body{overflow-x:clip!important}}
+:root:root :is(.practice-command-center,.tracker-tabs,.builder-draft,.practice-rail,.progress-workbook-nav,.certificate-form,.cls-live,.tg-side,.topbar,.lt-side,.asg-modal>h3,.asg-plan-row.is-head){position:relative!important;top:auto!important}
+/* Phones: the header slides away while reading down and comes back on the first scroll up (wa-float.js). */
+@media screen and (max-width:760px){
+:root:root body .site-header{transition:translate .25s var(--em-ease)}
+html.em-head-away body:not(.exam-sitting) .site-header:not(.nav-open):not(:focus-within){translate:0 -110%}
+}
+@media (prefers-reduced-motion:reduce){:root:root body .site-header{transition:none}}
 
 /* Phone menu: the opened nav takes its own full-width row (it was squeezed
    into a 39px column at <=520px by the nowrap header rule above). */

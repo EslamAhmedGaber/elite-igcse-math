@@ -40,16 +40,7 @@ body.exam-sitting .elite-fabs{display:none}
 .signin-card em{display:block;margin-top:10px;font-style:normal;font-size:12px;line-height:1.4;color:#8ea0ba}
 .signin-card a:focus-visible,.signin-card button:focus-visible{outline:3px solid #e2c36d;outline-offset:2px}
 @media (max-width:640px){.signin-card{right:16px;left:16px;width:auto}}
-.signin-card.is-wall{inset:0;margin:auto;height:fit-content;max-height:calc(100vh - 28px);overflow-y:auto;width:min(520px,calc(100vw - 28px));padding:34px 30px 24px;border-radius:20px;text-align:center;border-color:rgba(226,184,79,.6);box-shadow:0 30px 80px rgba(4,10,24,.6)}
-.signin-card.is-wall strong{margin:10px 0;font-size:clamp(22px,4.6vw,28px)}
-.signin-card.is-wall p{font-size:16px;margin-bottom:20px}
-.signin-card.is-wall div{justify-content:center}
-.signin-card.is-wall .go{width:100%;justify-content:center;min-height:54px;font-size:17px}
-.signin-shade{position:fixed;inset:0;z-index:79;background:rgba(6,14,30,.92);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);opacity:0;transition:opacity .25s ease}
-.signin-shade.is-on{opacity:1}
-html.signin-lock{overflow:hidden}
-@media print{.signin-shade{display:none!important}html.signin-lock{overflow:visible}}
-@media (prefers-reduced-motion:reduce){.signin-card,.signin-shade{transition:none}}
+@media (prefers-reduced-motion:reduce){.signin-card{transition:none}}
 @media print{.signin-card{display:none!important}}`;
   const REMINDER_KEY = 'eliteSignInReminderV2'; // shared with cloud-progress.js
   // After signing in on the home page the student is sent back to the page they were reading.
@@ -115,7 +106,10 @@ html.signin-lock{overflow:hidden}
     if (!hasCloud) remind();
   }
 
-  // Static pages (topic pages from Google): the same free sign-in reminder as the rest of the site.
+  // Static pages (topic pages from Google): the same free sign-in reminder as the rest of the site, but kept
+  // closable on purpose (Dec 2026): these are the search landing pages, and Google demotes mobile pages whose
+  // pop-up covers the content and cannot be dismissed. "Continue with Google" leads to the app pages, where
+  // the sign-in card cannot be closed (cloud-progress.js).
   // It shares the reminder memory with cloud-progress.js, so a student is not asked twice in a row.
   function remind() {
     if (hasAccount() || navigator.webdriver) return;
@@ -130,33 +124,29 @@ html.signin-lock{overflow:hidden}
     setTimeout(() => {
       if (hasAccount() || document.querySelector('.signin-card')) return;
       const card = document.createElement('aside');
-      card.className = 'signin-card is-wall';
+      card.className = 'signin-card';
       card.setAttribute('role', 'dialog');
-      card.setAttribute('aria-modal', 'true');
       card.setAttribute('aria-labelledby', 'signinCardTitle');
-      card.innerHTML = `<small>Free student account</small>
+      card.innerHTML = `<button class="x" type="button" aria-label="Close">&times;</button>
+        <small>Free student account</small>
         <strong id="signinCardTitle">Sign in with Google, free forever</strong>
         <p>Mark the questions you solve, build your Mistake Box and keep your progress on every device. No password, no payment.</p>
-        <div><a class="go" href="${SIGNIN_URL}"><span class="g">${G_SVG}</span>Continue with Google</a></div>
-        <em>Free. We keep your name, email and progress; Dr Eslam can see who signed in and how much they study.</em>`;
-      // Owner's decision (Dec 2026): no close button and no "Not now"; the page behind is dark, locked and
-      // inert, and "Continue with Google" is the only way on. Same timing as before (see `due` above).
-      const shade = document.createElement('div');
-      shade.className = 'signin-shade';
-      document.body.appendChild(shade);
+        <div><a class="go" href="${SIGNIN_URL}"><span class="g">${G_SVG}</span>Continue with Google</a><button class="later" type="button">Not now</button></div>
+        <em>Free and optional. We keep your name, email and progress; Dr Eslam can see who signed in and how much they study.</em>`;
       document.body.appendChild(card);
       const now = JSON.parse(localStorage.getItem(REMINDER_KEY) || 'null') || {};
       save({...now, shown: Number(now.shown || 0) + 1, lastAt: Date.now(), staticDay: today, pages: 0});
-      [...document.body.children].forEach((el) => { if (el !== card && el !== shade) el.inert = true; });
-      document.documentElement.classList.add('signin-lock');
-      const go = card.querySelector('.go');
-      card.addEventListener('keydown', (event) => {
-        if (event.key === 'Escape' || event.key === 'Tab') { event.preventDefault(); go.focus(); }
-      });
+      const close = () => {
+        card.classList.remove('is-on');
+        setTimeout(() => card.remove(), 260);
+        const then = JSON.parse(localStorage.getItem(REMINDER_KEY) || 'null') || {};
+        save({...then, dismissed: Number(then.dismissed || 0) + 1});
+      };
+      card.querySelector('.x').addEventListener('click', close);
+      card.querySelector('.later').addEventListener('click', close);
+      card.addEventListener('keydown', (event) => { if (event.key === 'Escape') close(); });
       void card.offsetHeight;
-      shade.classList.add('is-on');
       card.classList.add('is-on');
-      go.focus({preventScroll: true});
     }, 8000);
   }
 
@@ -168,9 +158,9 @@ html.signin-lock{overflow:hidden}
 // 1. Scroll reveals: a few below-the-fold blocks (course cards, about panels, resource cards) fade up
 //    once as they enter the screen. Only blocks that start off-screen are touched, so nothing on the
 //    first screen flickers; nothing at all happens under prefers-reduced-motion or without
-//    IntersectionObserver, and print always shows everything. (CSS view() timelines cannot be used:
-//    body{overflow-x:hidden} makes <body> its own scroll container.)
-// 2. Reading aids on long pages: a thin gold reading-progress line along the top edge and a
+//    IntersectionObserver, and print always shows everything. Each block reveals once only.
+// 2. Phones: the sticky header hides while reading down and returns on scroll up.
+// 3. Reading aids on long pages: a thin gold reading-progress line along the top edge and a
 //    back-to-top button at bottom left (the bottom right belongs to the sign-in and WhatsApp buttons).
 //    Only on pages at least 3 screens tall. The line is a pure CSS scroll timeline, skipped where the
 // browser has none; the button shows after 1.5 screens of scrolling, sits above the phone shortcut
@@ -223,6 +213,28 @@ body.exam-sitting .elite-top,body.exam-sitting .elite-progress{display:none}
     window.addEventListener('beforeprint', () => items.forEach((el) => { io.unobserve(el); el.classList.remove('em-pending'); }), {once: true});
   }
 
+  // Phones: hide the sticky site header while reading down, bring it back on the first scroll up or near
+  // the top. CSS (elite-ux.css) keeps it shown while the menu is open, while it has focus and during a mock.
+  function headerAway() {
+    if (!document.querySelector('.site-header')) return;
+    const phone = window.matchMedia('(max-width: 760px)');
+    const root = document.documentElement;
+    let last = window.scrollY;
+    let tick = 0;
+    window.addEventListener('scroll', () => {
+      if (tick) return;
+      tick = requestAnimationFrame(() => {
+        tick = 0;
+        const y = window.scrollY;
+        const delta = y - last;
+        if (!phone.matches || y < 140) root.classList.remove('em-head-away');
+        else if (delta > 6) root.classList.add('em-head-away');
+        else if (delta < -6) root.classList.remove('em-head-away');
+        if (Math.abs(delta) > 6 || y < 140) last = y;
+      });
+    }, {passive: true});
+  }
+
   function add() {
     if (document.querySelector('.elite-top')) return;
     const style = document.createElement('style');
@@ -272,6 +284,7 @@ body.exam-sitting .elite-top,body.exam-sitting .elite-progress{display:none}
       if (first) first.focus({preventScroll: true});
     });
     reveal();
+    headerAway();
     window.addEventListener('scroll', schedule, {passive: true});
     window.addEventListener('resize', lift);
     window.addEventListener('load', lift);
