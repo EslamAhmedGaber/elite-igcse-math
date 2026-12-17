@@ -88,3 +88,18 @@ html.e27-invite-lock{overflow:hidden}
 :root:root body .e27-invite.is-modal .e27-invite-perks{text-align:left;max-width:380px;margin:0 auto 20px}
 :root:root body .e27-invite.is-modal .e27-btn-google{min-height:54px;font-size:17px;width:100%}
 :root:root body .e27-invite.is-modal .e27-invite-note{margin-top:14px}
+/* Layout fixes, Dec 2026.
+   Mock builder: a max-height scrolling grid never grows rows past the items' min-height, so long topic
+   names spilled into the next row on phones. Rows now take their content height. */
+.topic-mix-grid{grid-auto-rows:max-content}
+/* Practice on phones: the four answer-trainer buttons (316px) overflowed a 284px box and clipped
+   "Review" and the "Try first" label; they now share the width (4 across, 2 x 2 on phones). */
+@media screen and (max-width:1280px){
+:root:root body[data-page=practice] .answer-trainer.compact{grid-template-columns:minmax(0,1fr)}
+:root:root body[data-page=practice] .answer-trainer.compact .answer-trainer-actions{display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
+:root:root body[data-page=practice] .answer-trainer.compact .answer-trainer-actions button{min-width:0;padding:8px 4px}
+}
+@media screen and (max-width:560px){
+:root:root body[data-page=practice] .answer-trainer.compact .answer-trainer-actions{grid-template-columns:repeat(2,minmax(0,1fr))}
+:root:root body[data-page=practice] .answer-trainer.compact .answer-trainer-actions button{min-height:44px}
+}
