@@ -785,11 +785,11 @@
   }
 
   // ---------- Free sign-in reminder ----------
-  // Signing in stays free and optional, and every card has "Not now". But the reminder comes back:
-  // after a few more pages, on the next day, and at the moments the student has something to lose
-  // (questions solved, the Mistake Box, a finished Daily Challenge or mock, a book download).
-  // The first card on arrival is a small corner card: a full-screen pop-up on a landing page pushes
-  // students away and is penalised by Google on phones. Every later reminder is a centred pop-up.
+  // Signing in is free. The reminder comes back after a few more pages, on the next day, and at the
+  // moments the student has something to lose (questions solved, the Mistake Box, a finished Daily
+  // Challenge or mock, a book download). Owner's decision (Dec 2026): every reminder is a large centred
+  // pop-up over a dark, locked page, with no close button and no "Not now"; the only way on is
+  // "Continue with Google". It never appears during a timed exam or on staff pages.
   const INVITE_STATE_KEY = "eliteSignInReminderV2";
   const INVITE_FIRST_DELAY_MS = 5000;
   const INVITE_RETURN_DELAY_MS = 9000;
@@ -858,8 +858,22 @@
     }
   }
 
+  let inviteInert = [];
+  function lockForInvite(card, shade) {
+    document.documentElement.classList.add("e27-invite-lock");
+    inviteInert = [...document.body.children].filter((el) => el !== card && el !== shade && !el.inert);
+    inviteInert.forEach((el) => { el.inert = true; });
+  }
+
+  function unlockForInvite() {
+    document.documentElement.classList.remove("e27-invite-lock");
+    inviteInert.forEach((el) => { el.inert = false; });
+    inviteInert = [];
+  }
+
   function hideInvite(remember = false) {
     clearTimeout(inviteTimer);
+    unlockForInvite();
     const card = document.querySelector(".e27-invite");
     if (remember && card) {
       const saved = readInviteState();
@@ -890,7 +904,7 @@
     if (!canInvite(force)) return;
     const saved = readInviteState() || {};
     if (!force && Date.now() - Number(saved.lastAt || 0) < INVITE_MIN_GAP_MS) return;
-    const modal = force || reason !== "welcome";
+    const modal = true;
     const copy = inviteCopy(reason);
     const card = document.createElement("aside");
     card.className = `e27-invite${modal ? " is-modal" : ""}`;
@@ -899,7 +913,6 @@
     card.setAttribute("aria-labelledby", "e27InviteTitle");
     if (modal) card.setAttribute("aria-modal", "true");
     card.innerHTML = `
-      <button class="e27-invite-close" type="button" aria-label="Close" data-e27-invite-later>&times;</button>
       <span class="e27-kicker">Free student account</span>
       <h2 id="e27InviteTitle"></h2>
       <p data-e27-invite-text></p>
@@ -910,28 +923,27 @@
       </ul>` : ""}
       <div class="e27-invite-actions">
         <button class="e27-btn e27-btn-google" type="button" data-cloud-login data-cloud-label="Continue with Google">${GOOGLE_ICON}Continue with Google</button>
-        <button class="e27-btn e27-invite-later" type="button" data-e27-invite-later>Not now</button>
       </div>
-      <small class="e27-invite-note">Free and optional. We keep your name, email and progress; Dr Eslam can see who signed in and how much they study.</small>`;
+      <small class="e27-invite-note">Free. We keep your name, email and progress; Dr Eslam can see who signed in and how much they study.</small>`;
     card.querySelector("h2").textContent = copy.title;
     card.querySelector("[data-e27-invite-text]").textContent = copy.text;
     let shade = null;
     if (modal) {
       shade = document.createElement("div");
       shade.className = "e27-invite-shade";
-      shade.addEventListener("click", () => hideInvite(true));
       document.body.append(shade);
     }
     document.body.append(card);
     saveInviteState({ ...saved, shown: Number(saved.shown || 0) + 1, lastAt: Date.now(), lastDay: statsDay(), pages: 0 });
     countStat("e_invite");
     card.querySelector("[data-cloud-login]").addEventListener("click", () => countStat("e_invite_click"));
-    card.querySelectorAll("[data-e27-invite-later]").forEach((button) => {
-      button.addEventListener("click", () => hideInvite(true));
-    });
+    // No way past the card except signing in: Escape does nothing, Tab stays on the Google button,
+    // and everything behind it is inert and cannot scroll.
+    const login = card.querySelector("[data-cloud-login]");
     card.addEventListener("keydown", (event) => {
-      if (event.key === "Escape") hideInvite(true);
+      if (event.key === "Escape" || event.key === "Tab") { event.preventDefault(); login.focus(); }
     });
+    lockForInvite(card, shade);
     // Force a layout so the fade-in transition runs (rAF would stall in background tabs).
     void card.offsetHeight;
     card.classList.add("is-visible");

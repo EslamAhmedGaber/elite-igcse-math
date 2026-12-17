@@ -40,7 +40,16 @@ body.exam-sitting .elite-fabs{display:none}
 .signin-card em{display:block;margin-top:10px;font-style:normal;font-size:12px;line-height:1.4;color:#8ea0ba}
 .signin-card a:focus-visible,.signin-card button:focus-visible{outline:3px solid #e2c36d;outline-offset:2px}
 @media (max-width:640px){.signin-card{right:16px;left:16px;width:auto}}
-@media (prefers-reduced-motion:reduce){.signin-card{transition:none}}
+.signin-card.is-wall{inset:0;margin:auto;height:fit-content;max-height:calc(100vh - 28px);overflow-y:auto;width:min(520px,calc(100vw - 28px));padding:34px 30px 24px;border-radius:20px;text-align:center;border-color:rgba(226,184,79,.6);box-shadow:0 30px 80px rgba(4,10,24,.6)}
+.signin-card.is-wall strong{margin:10px 0;font-size:clamp(22px,4.6vw,28px)}
+.signin-card.is-wall p{font-size:16px;margin-bottom:20px}
+.signin-card.is-wall div{justify-content:center}
+.signin-card.is-wall .go{width:100%;justify-content:center;min-height:54px;font-size:17px}
+.signin-shade{position:fixed;inset:0;z-index:79;background:rgba(6,14,30,.92);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);opacity:0;transition:opacity .25s ease}
+.signin-shade.is-on{opacity:1}
+html.signin-lock{overflow:hidden}
+@media print{.signin-shade{display:none!important}html.signin-lock{overflow:visible}}
+@media (prefers-reduced-motion:reduce){.signin-card,.signin-shade{transition:none}}
 @media print{.signin-card{display:none!important}}`;
   const REMINDER_KEY = 'eliteSignInReminderV2'; // shared with cloud-progress.js
   // After signing in on the home page the student is sent back to the page they were reading.
@@ -121,29 +130,33 @@ body.exam-sitting .elite-fabs{display:none}
     setTimeout(() => {
       if (hasAccount() || document.querySelector('.signin-card')) return;
       const card = document.createElement('aside');
-      card.className = 'signin-card';
+      card.className = 'signin-card is-wall';
       card.setAttribute('role', 'dialog');
+      card.setAttribute('aria-modal', 'true');
       card.setAttribute('aria-labelledby', 'signinCardTitle');
-      card.innerHTML = `<button class="x" type="button" aria-label="Close">&times;</button>
-        <small>Free student account</small>
+      card.innerHTML = `<small>Free student account</small>
         <strong id="signinCardTitle">Sign in with Google, free forever</strong>
         <p>Mark the questions you solve, build your Mistake Box and keep your progress on every device. No password, no payment.</p>
-        <div><a class="go" href="${SIGNIN_URL}"><span class="g">${G_SVG}</span>Continue with Google</a><button class="later" type="button">Not now</button></div>
-        <em>Free and optional. We keep your name, email and progress; Dr Eslam can see who signed in and how much they study.</em>`;
+        <div><a class="go" href="${SIGNIN_URL}"><span class="g">${G_SVG}</span>Continue with Google</a></div>
+        <em>Free. We keep your name, email and progress; Dr Eslam can see who signed in and how much they study.</em>`;
+      // Owner's decision (Dec 2026): no close button and no "Not now"; the page behind is dark, locked and
+      // inert, and "Continue with Google" is the only way on. Same timing as before (see `due` above).
+      const shade = document.createElement('div');
+      shade.className = 'signin-shade';
+      document.body.appendChild(shade);
       document.body.appendChild(card);
       const now = JSON.parse(localStorage.getItem(REMINDER_KEY) || 'null') || {};
       save({...now, shown: Number(now.shown || 0) + 1, lastAt: Date.now(), staticDay: today, pages: 0});
-      const close = () => {
-        card.classList.remove('is-on');
-        setTimeout(() => card.remove(), 260);
-        const then = JSON.parse(localStorage.getItem(REMINDER_KEY) || 'null') || {};
-        save({...then, dismissed: Number(then.dismissed || 0) + 1});
-      };
-      card.querySelector('.x').addEventListener('click', close);
-      card.querySelector('.later').addEventListener('click', close);
-      card.addEventListener('keydown', (event) => { if (event.key === 'Escape') close(); });
+      [...document.body.children].forEach((el) => { if (el !== card && el !== shade) el.inert = true; });
+      document.documentElement.classList.add('signin-lock');
+      const go = card.querySelector('.go');
+      card.addEventListener('keydown', (event) => {
+        if (event.key === 'Escape' || event.key === 'Tab') { event.preventDefault(); go.focus(); }
+      });
       void card.offsetHeight;
+      shade.classList.add('is-on');
       card.classList.add('is-on');
+      go.focus({preventScroll: true});
     }, 8000);
   }
 
