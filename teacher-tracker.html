@@ -17,17 +17,18 @@
   <link rel="stylesheet" href="styles.css?v=20261024u">
   <link rel="stylesheet" href="elite-system.css?v=20260906b">
   <link rel="stylesheet" href="elite-ux.css?v=20261217n">
-  <link rel="stylesheet" href="teacher-tracker.css?v=20261218a">
+  <link rel="stylesheet" href="teacher-tracker.css?v=20261218r">
   <script defer src="firebase-config.js"></script>
   <script defer src="runtime-loader.js?v=20260809a"></script>
   <script defer src="topic-normalizer.js?v=20261129L"></script>
-  <script defer src="lesson-tracker.js?v=20261210a"></script>
+  <script defer src="lesson-tracker.js?v=20261218r"></script>
   <script defer src="data/modular-v7-lessons.js?v=20261129n"></script>
   <script defer src="modular-v7-bank.js?v=20261129n"></script>
-  <script defer src="assignment-generator.js?v=20261218a"></script>
+  <script defer src="tracker-insights.js?v=20261218r"></script>
+  <script defer src="assignment-generator.js?v=20261218r"></script>
   <script defer src="wa-send.js?v=20261128x"></script>
   <script defer src="lesson-resources.js?v=20261129L"></script>
-  <script defer src="teacher-tracker-ui.js?v=20261218a"></script>
+  <script defer src="teacher-tracker-ui.js?v=20261218r"></script>
   <script defer src="announce.js?v=20261129L"></script>
 </head>
 <body data-page="tracker">
@@ -140,12 +141,19 @@
     <div class="lt-modal-backdrop" id="ltReportModal" hidden>
       <div class="lt-modal" role="dialog" aria-modal="true" aria-labelledby="ltReportTitle">
         <h3 id="ltReportTitle">Parent progress report</h3>
+        <div class="lt-report-tools">
+          <div class="lt-seg" role="group" aria-label="Report language">
+            <button type="button" class="lt-seg-btn" data-report-lang="en" aria-pressed="true">English</button>
+            <button type="button" class="lt-seg-btn" data-report-lang="ar" aria-pressed="false" lang="ar">العربية</button>
+          </div>
+        </div>
         <label class="lt-field"><span>Teacher note for this report (optional)</span><input type="text" id="ltReportNote" maxlength="200" placeholder="e.g. Working hard - keep it up"></label>
         <pre class="lt-report-text" id="ltReportText"></pre>
+        <div class="lt-report-send" id="ltReportSend"></div>
         <div class="lt-form-actions">
           <button type="button" class="lt-btn is-primary" id="ltReportCopy">Copy text</button>
-          <a class="lt-btn" id="ltReportWhats" target="_blank" rel="noreferrer" href="#">Send on WhatsApp</a>
-          <button type="button" class="lt-btn" id="ltReportPrint">Print view</button>
+          <a class="lt-btn" id="ltReportWhats" target="_blank" rel="noreferrer" href="#">Other chat</a>
+          <button type="button" class="lt-btn" id="ltReportPrint">Print / PDF</button>
           <button type="button" class="lt-btn" id="ltReportClose">Close</button>
         </div>
       </div>

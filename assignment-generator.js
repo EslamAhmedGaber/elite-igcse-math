@@ -1026,6 +1026,7 @@
             <button type="button" class="lt-chip lt-follow-toggle${followStatus === "returned" || followStatus === "checked" ? " is-on" : ""}" data-asg-follow${group ? "-group" : ""}="${escapeHtml(key)}|${escapeHtml(record.id)}|returned" title="Mark as returned (or step back)">Returned</button>
             <button type="button" class="lt-chip lt-follow-toggle${followStatus === "checked" ? " is-on" : ""}" data-asg-follow${group ? "-group" : ""}="${escapeHtml(key)}|${escapeHtml(record.id)}|checked" title="Mark as checked (or step back)">Checked</button>` : ""}
             ${ctx.setScore && followStatus === "checked" ? `<label class="lt-score-field">Score <input type="number" inputmode="decimal" min="0" max="${record.totalMarks}" step="0.5" data-asg-score${group ? "-group" : ""}="${escapeHtml(key)}|${escapeHtml(record.id)}" value="${followState && followState.score !== null && followState.score !== undefined ? escapeHtml(ACore.formatScore ? ACore.formatScore(followState.score) : String(followState.score)) : ""}" aria-label="Score out of ${record.totalMarks}"> / ${record.totalMarks}</label>` : ""}
+            ${!group && ctx.setMarking && followStatus === "checked" ? `<button type="button" class="lt-chip asg-mark-chip${followState && followState.missed ? " is-on" : ""}" data-asg-mark="${escapeHtml(key)}|${escapeHtml(record.id)}" title="Pick the questions the student got wrong - they feed Lessons to revisit">&#9998; ${followState && followState.missed ? `${followState.missed.length} wrong of ${record.questionIds.length}` : "Mark questions"}</button>` : ""}
             ${share ? `<button type="button" class="lt-btn is-small is-gold" data-asg-share${group ? "-group" : ""}="${escapeHtml(key)}|${escapeHtml(record.id)}">Share</button>` : ""}
           </div>
         </li>`;
@@ -1287,8 +1288,11 @@
       return;
     }
     if (button) { button.disabled = false; button.textContent = original; }
-    const session = Boolean(opts.session);
-    const completedTopics = [...(ctx.completedTopics || [])];
+    /* Revision homework: the weak lessons stand in for the completed
+       topics, split evenly, two questions each (set after the plan). */
+    const revision = Array.isArray(opts.revision) && opts.revision.length ? [...new Set(opts.revision.map(String))] : null;
+    const session = Boolean(opts.session) && !revision;
+    const completedTopics = revision ? revision : [...(ctx.completedTopics || [])];
     const todayTopics = [...(ctx.todayTopics || [])];
     const bands = COURSE_META[ctx.courseId] && COURSE_META[ctx.courseId].family === "ial" ? Core.BANDS.ial : Core.BANDS.igcse;
     /* Group-today snapshot (session mode only, audit S10): the
@@ -1321,9 +1325,12 @@
     const topics = modalState.topics;
     const avail = availability(index, topics, true, modalState.usedAt);
     const modal = document.getElementById("asgModal");
-    document.getElementById("asgModalTitle").textContent = session
-      ? `Finish & send homework - ${ctx.name}`
-      : `Generate assignment - ${ctx.name}`;
+    modalState.revision = revision;
+    document.getElementById("asgModalTitle").textContent = revision
+      ? `Revision homework - ${ctx.name}`
+      : session
+        ? `Finish & send homework - ${ctx.name}`
+        : `Generate assignment - ${ctx.name}`;
     document.getElementById("asgModalBody").innerHTML = `
       ${session ? `
       <div class="asg-session-block">
@@ -1341,7 +1348,8 @@
           ${group.excluded.length ? `<p class="lt-muted">Not counted today (no lessons ticked today): ${escapeHtml(group.excluded.join(", "))}</p>` : ""}
         </div>` : ""}
       </div>` : ""}
-      <p class="lt-muted" id="asgTopicsLine">${escapeHtml(COURSE_META[ctx.courseId] ? COURSE_META[ctx.courseId].label : ctx.courseId)} &middot; from the ${session ? "topics" : "completed topics"}: ${escapeHtml(topics.join(", "))}</p>
+      ${revision ? `<p class="asg-revision-note">&#9998; Revision of the lessons ${escapeHtml(ctx.name)} found hardest on marked homework - fresh questions only, as long as the bank has them.</p>` : ""}
+      <p class="lt-muted" id="asgTopicsLine">${escapeHtml(COURSE_META[ctx.courseId] ? COURSE_META[ctx.courseId].label : ctx.courseId)} &middot; from the ${revision ? "lessons to revisit" : session ? "topics" : "completed topics"}: ${escapeHtml(topics.join(", "))}</p>
       <p class="lt-muted" id="asgAvail">${escapeHtml(availabilityText(avail, modalState.who))}</p>
       <div class="asg-grid">
         <label class="lt-field"><span>Number of questions</span>
@@ -1391,7 +1399,16 @@
     document.getElementById("asgCancel").addEventListener("click", closeModal);
     document.getElementById("asgDoGenerate").addEventListener("click", () => doGenerate());
     wirePlan();
+    if (revision) {
+      const weighting = document.getElementById("asgWeighting");
+      if (weighting) weighting.value = "even";
+    }
     recomputePlan();
+    if (revision && modalState && modalState.plan) {
+      topics.forEach((topic) => { modalState.plan[topic] = Math.min(2, modalState.poolSizes[topic] || 0); });
+      modalState.planEdited = true;
+      renderPlanRows();
+    }
   }
 
   /* Dashboard entry point (plan audit S2): the Overview card button
@@ -1403,6 +1420,95 @@
     const ctx = contexts.get(`${studentId}|${courseId}`);
     if (ctx) return openGenerator(ctx, null, { session: true });
     return Promise.resolve();
+  }
+
+  /* Revision homework (2026-12-18): the generator pre-set to the
+     lessons the Insights panel found weak - two fresh questions each
+     (fresh first still skips what the student already had). */
+  function openRevision(studentId, courseId, topics) {
+    const ctx = contexts.get(`${studentId}|${courseId}`);
+    if (ctx && Array.isArray(topics) && topics.length) return openGenerator(ctx, null, { revision: topics });
+    return Promise.resolve();
+  }
+
+  /* --------------------------------------------- per-question marking */
+  /* On a checked paper the teacher taps the questions the student got
+     wrong; each is saved with its lesson (tracker API
+     setAssignmentMarking), so the Insights panel can find weak lessons
+     without loading the bank. Questions are numbered as printed. */
+  async function openMarking(ctx, record, button) {
+    ensureChrome();
+    const original = button ? button.textContent : "";
+    if (button) { button.disabled = true; button.textContent = "Loading..."; }
+    let index;
+    try {
+      index = await loadBank(ctx.courseId);
+    } catch (error) {
+      if (button) { button.disabled = false; button.textContent = original; }
+      if (ctx.toast) ctx.toast("The question bank could not be loaded. Check the connection and try again.", "error");
+      return;
+    }
+    if (button) { button.disabled = false; button.textContent = original; }
+    const state = ACore && ACore.followUpState ? ACore.followUpState(record) : { missed: null };
+    const wrong = new Set((state.missed || []).map((entry) => entry.q));
+    const items = (record.questionIds || []).map((id, i) => {
+      const q = index.byId[id] || null;
+      const saved = (state.missed || []).find((entry) => entry.q === id);
+      return { id, n: i + 1, topic: q ? q.topic : (saved ? saved.t : ""), marks: q ? Number(q.marks || 0) : 0 };
+    });
+    modalState = { kind: "marking", ctx, record, items, wrong };
+    const modal = document.getElementById("asgModal");
+    document.getElementById("asgModalTitle").textContent = `Mark questions - ${ctx.name}`;
+    const body = document.getElementById("asgModalBody");
+    body.innerHTML = `
+      <p class="lt-muted">${escapeHtml(formatDate(record.date))} &middot; ${items.length} questions &middot; ${record.totalMarks} marks. Tap every question ${escapeHtml(ctx.name)} got wrong (or mostly wrong). The lessons with the most wrong answers show up as <b>Lessons to revisit</b> in Insights, ready for a revision homework.</p>
+      <div class="asg-mark-grid" role="group" aria-label="Questions">
+        ${items.map((item) => `
+          <button type="button" class="asg-mark-q${wrong.has(item.id) ? " is-wrong" : ""}" data-mark-q="${escapeHtml(item.id)}" aria-pressed="${wrong.has(item.id) ? "true" : "false"}">
+            <b>Q${item.n}</b>
+            <span>${escapeHtml(item.topic || "Not in the bank any more")}</span>
+            ${item.marks ? `<small>${item.marks} mark${item.marks === 1 ? "" : "s"}</small>` : ""}
+          </button>`).join("")}
+      </div>
+      <p class="asg-mark-summary" id="asgMarkSummary" aria-live="polite"></p>
+      <div class="lt-form-actions">
+        <button type="button" class="lt-btn is-gold" id="asgMarkSave">Save marking</button>
+        <button type="button" class="lt-btn" id="asgMarkAllRight">All right</button>
+        ${state.missed ? `<button type="button" class="lt-btn" id="asgMarkClear">Clear marking</button>` : ""}
+        <button type="button" class="lt-btn" id="asgCancel">Cancel</button>
+      </div>`;
+    const summary = () => {
+      const el = document.getElementById("asgMarkSummary");
+      if (!el || !modalState || modalState.kind !== "marking") return;
+      const n = modalState.wrong.size;
+      const lessons = [...new Set(modalState.items.filter((item) => modalState.wrong.has(item.id)).map((item) => item.topic).filter(Boolean))];
+      el.innerHTML = n
+        ? `<b>${n} wrong</b> of ${items.length}${lessons.length ? ` &middot; ${escapeHtml(lessons.join(", "))}` : ""}`
+        : `No question marked wrong yet - tap the wrong ones, or press <b>All right</b>.`;
+    };
+    summary();
+    modal.hidden = false;
+    body.querySelectorAll("[data-mark-q]").forEach((btn) => btn.addEventListener("click", () => {
+      if (!modalState || modalState.kind !== "marking") return;
+      const id = btn.dataset.markQ;
+      if (modalState.wrong.has(id)) modalState.wrong.delete(id);
+      else modalState.wrong.add(id);
+      const on = modalState.wrong.has(id);
+      btn.classList.toggle("is-wrong", on);
+      btn.setAttribute("aria-pressed", on ? "true" : "false");
+      summary();
+    }));
+    const save = async (missed) => {
+      if (!modalState || modalState.kind !== "marking") return;
+      const saved = await ctx.setMarking(record, missed);
+      if (saved !== false) closeModal();
+    };
+    document.getElementById("asgMarkSave").addEventListener("click", () => save(
+      items.filter((item) => wrong.has(item.id)).map((item) => ({ q: item.id, t: item.topic || "" }))));
+    document.getElementById("asgMarkAllRight").addEventListener("click", () => save([]));
+    const clearBtn = document.getElementById("asgMarkClear");
+    if (clearBtn) clearBtn.addEventListener("click", () => save(null));
+    document.getElementById("asgCancel").addEventListener("click", closeModal);
   }
 
   async function doGenerate() {
@@ -2287,6 +2393,14 @@
       if (ctx) await openGroupGenerator(ctx, groupGen);
       return;
     }
+    const markBtn = event.target.closest("[data-asg-mark]");
+    if (markBtn) {
+      const [studentId, courseId, recordId] = String(markBtn.dataset.asgMark || "").split("|");
+      const ctx = contexts.get(`${studentId}|${courseId}`);
+      const record = ctx && ctx.doc && ctx.doc.assignments ? ctx.doc.assignments[recordId] : null;
+      if (ctx && record && ctx.setMarking) await openMarking(ctx, record, markBtn);
+      return;
+    }
     if (event.target.closest("[data-asg-share-preview]") && previewState) {
       openSharePanel(previewState.shareCtx || previewState.ctx, previewState.record);
       return;
@@ -2345,5 +2459,5 @@
     closePreview();
   });
 
-  root.EliteAssignments = { renderSection, openPreview, closePreview, openSession, loadBank, COURSE_META, assignmentPaperSpec, ensurePaperEngine };
+  root.EliteAssignments = { renderSection, openPreview, closePreview, openSession, openRevision, openMarking, loadBank, COURSE_META, assignmentPaperSpec, ensurePaperEngine };
 })(window);

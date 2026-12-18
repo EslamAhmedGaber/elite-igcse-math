@@ -336,8 +336,10 @@
       <div class="lt-student-head">${studentHeaderHtml(student, { progress, next })}</div>
       ${view.editing ? editFormHtml(student) : ""}
       ${unmatched.length ? `<div class="lt-warn"><strong>Unmatched ticks:</strong> ${unmatched.map((name) => escapeHtml(name)).join(", ")} &mdash; these saved lessons no longer match the ${escapeHtml(COURSES[view.course].label)} topic list, so they are kept safe but not shown as rows. Nothing was deleted.</div>` : ""}
-      ${next ? `<div class="lt-nextbar"><span>Next lesson: <b>${escapeHtml(next)}</b></span><button type="button" class="lt-btn is-small" data-jump-next>Jump to it</button></div>` : `<div class="lt-nextbar is-done"><span><b>Course complete.</b> Every lesson in ${escapeHtml(COURSES[view.course].label)} is ticked for ${escapeHtml(student.name)}.</span></div>`}
+      ${groupTickBarHtml(student, ticks)}
       ${justTickedBarHtml(student, ticks)}
+      ${insightsPanelHtml(student, doc)}
+      ${next ? `<div class="lt-nextbar"><span>Next lesson: <b>${escapeHtml(next)}</b></span><button type="button" class="lt-btn is-small" data-jump-next>Jump to it</button></div>` : `<div class="lt-nextbar is-done"><span><b>Course complete.</b> Every lesson in ${escapeHtml(COURSES[view.course].label)} is ticked for ${escapeHtml(student.name)}.</span></div>`}
       <div id="ltAssignSection"></div>
       ${/^modular-/.test(view.course) ? `<div class="lt-order-switch" role="group" aria-label="Lesson order">
         <span>Lesson order</span>
@@ -396,6 +398,14 @@
           else await T.api.setAssignmentScore(student.id, view.course, record.id, score);
         }, score === null ? "Score cleared" : "Score saved");
         await refresh();
+      },
+      /* Per-question marking (2026-12-18) - the student's own papers
+         only (a group paper is shared, so it is never marked here). */
+      setMarking: async (record, missed) => {
+        const ok = await guard(() => T.api.setAssignmentMarking(student.id, view.course, record.id, missed),
+          missed === null ? "Marking cleared" : `Marked: ${missed.length} wrong`);
+        if (ok !== undefined) await refresh();
+        return ok !== undefined;
       },
       toast
     });
@@ -604,6 +614,75 @@
     </div>`;
   }
 
+  /* ----------------------------------------------- insights (2026-12-18) */
+  /* tracker-insights.js: pace + exam countdown, sessions calendar,
+     homework results and lessons to revisit for the open student.
+     Folded or open as the teacher left it (this device). */
+  const INSIGHTS_OPEN_KEY = "eliteTrackerInsightsOpenV1";
+
+  function insightsOpen() {
+    try { return localStorage.getItem(INSIGHTS_OPEN_KEY) !== "0"; } catch (error) { return true; }
+  }
+
+  function insightsModel(student, courseId, doc, topics) {
+    const I = window.EliteTrackerInsights;
+    if (!I || !student || !doc) return null;
+    const today = Core.cairoToday();
+    const ticks = doc.ticks || {};
+    const examDate = I.core.examDateOf(student, courseId);
+    return {
+      name: student.name,
+      today,
+      examInput: examDate,
+      pace: I.core.pace({ topics, ticks, today, examDate }),
+      attendance: I.core.attendance(ticks, today),
+      homework: I.core.homework(doc, Core),
+      lessons: I.core.lessonAccuracy(doc, Core),
+      open: insightsOpen()
+    };
+  }
+
+  function insightsPanelHtml(student, doc) {
+    const model = insightsModel(student, view.course, doc, view.topics);
+    if (!model || !model.attendance) return "";
+    view.revisionTopics = model.lessons.weak.slice(0, 5).map((row) => row.topic);
+    return window.EliteTrackerInsights.panelHtml(model);
+  }
+
+  /* Dashboard card chips: exam countdown and homework average. */
+  function cardInsightsHtml(card) {
+    const I = window.EliteTrackerInsights;
+    if (!I || !view.dataset) return "";
+    const student = (view.dataset.students || {})[card.studentId];
+    const doc = ((view.dataset.courses || {})[card.studentId] || {})[card.courseId];
+    if (!student || !doc) return "";
+    const today = Core.cairoToday();
+    const examDate = I.core.examDateOf(student, card.courseId);
+    const pace = examDate ? I.core.pace({ topics: view.topicsByCourse[card.courseId] || [], ticks: doc.ticks || {}, today, examDate }) : null;
+    return I.cardChipsHtml(pace, I.core.homework(doc, Core));
+  }
+
+  /* Group tick (2026-12-18): right after a lesson is ticked for a
+     student in a group, offer the same lesson - same date - for the
+     group members enrolled in this course who do not have it yet. */
+  function groupTickBarHtml(student, ticks) {
+    const jt = view.justTicked;
+    const I = window.EliteTrackerInsights;
+    if (!I || !jt || jt.groupDone || jt.studentId !== student.id || jt.course !== view.course || !ticks[jt.topic]) return "";
+    const mates = I.core.groupMates(view.dataset, student.id, view.course, jt.topic, Core.normName);
+    if (!mates.members.length) return "";
+    const names = mates.members.map((m) => m.name);
+    const shown = names.slice(0, 4).join(", ") + (names.length > 4 ? ` +${names.length - 4} more` : "");
+    const many = names.length !== 1;
+    return `<div class="lt-groupbar" role="status">
+      <span><b>${escapeHtml(mates.groupName)}</b>: ${escapeHtml(shown)} ${many ? "have" : "has"} not got <b>${escapeHtml(jt.topic)}</b> ticked yet. Taught it to the whole group? Tick it for them too, dated ${escapeHtml(formatDate(ticks[jt.topic].date || Core.cairoToday()))}.</span>
+      <span class="lt-sendbar-actions">
+        <button type="button" class="lt-btn is-primary is-small" data-group-tick>&#10003; Tick for ${names.length} more</button>
+        <button type="button" class="lt-btn is-small" data-group-tick-dismiss>Only ${escapeHtml(student.name)}</button>
+      </span>
+    </div>`;
+  }
+
   /* The student's own WhatsApp group link, or one saved on another
      student with the same group name. */
   function groupLinkFor(student) {
@@ -748,6 +827,7 @@
       ${card.progress ? `
       ${stepsBar(card.progress)}
       <p class="lt-card-progress"><b>${card.progress.done} of ${card.progress.total}</b> lessons &middot; ${card.progress.pct}%</p>` : `<p class="lt-card-progress lt-muted">Topic list unavailable for this course.</p>`}
+      ${cardInsightsHtml(card)}
       <p class="lt-card-line">${lastLine}</p>
       ${card.nextTopic ? `<p class="lt-card-line">Next lesson: <b>${escapeHtml(card.nextTopic)}</b></p>` : `<p class="lt-card-line"><b>Course complete</b></p>`}
       ${card.nextSession ? `<p class="lt-card-line">Next session: <b>${escapeHtml(formatDate(card.nextSession))}</b>${card.session.overdue ? ` <span class="lt-badge is-red">Overdue</span>` : ""}</p>` : ""}
@@ -868,6 +948,19 @@
     };
   }
 
+  /* Report language (2026-12-18): English or Arabic, remembered on
+     this device - parents mostly read the Arabic one. */
+  const REPORT_LANG_KEY = "eliteTrackerReportLangV1";
+
+  function reportLang() {
+    try { return localStorage.getItem(REPORT_LANG_KEY) === "ar" ? "ar" : "en"; } catch (error) { return "en"; }
+  }
+
+  function reportExamDate(ctx) {
+    const I = window.EliteTrackerInsights;
+    return I ? I.core.examDateOf(ctx.student, ctx.courseId) : "";
+  }
+
   function buildReportText() {
     const ctx = reportContext();
     if (!ctx) return "";
@@ -876,7 +969,10 @@
       courseLabel: ctx.courseLabel,
       topics: ctx.topics,
       doc: ctx.doc,
-      teacherNote: $("#ltReportNote").value
+      teacherNote: $("#ltReportNote").value,
+      lang: reportLang(),
+      today: Core.cairoToday(),
+      examDate: reportExamDate(ctx)
     });
   }
 
@@ -884,13 +980,30 @@
     const ctx = reportContext();
     if (!ctx) return;
     const text = buildReportText();
-    $("#ltReportText").textContent = text;
+    const lang = reportLang();
+    const pre = $("#ltReportText");
+    pre.textContent = text;
+    pre.dir = lang === "ar" ? "rtl" : "ltr";
     $("#ltReportTitle").textContent = `Parent progress report - ${ctx.student.name}`;
-    const phone = Core.normalisePhone(ctx.student.phone);
+    $$("[data-report-lang]").forEach((btn) => {
+      const on = btn.dataset.reportLang === lang;
+      btn.classList.toggle("is-on", on);
+      btn.setAttribute("aria-pressed", on ? "true" : "false");
+    });
+    /* One button per saved number (Student / Mother / Father...), so a
+       report goes straight to the parent; "Other chat" lets WhatsApp ask. */
+    const phones = Core.sanitizePhones(ctx.student.phones, ctx.student.phone)
+      .map((entry) => ({ label: entry.label || "Student", digits: Core.normalisePhone(entry.number) }))
+      .filter((entry) => entry.digits);
+    const send = $("#ltReportSend");
+    if (send) {
+      send.innerHTML = phones.length
+        ? phones.map((entry) => `<a class="lt-btn is-small ${/mother|father|parent/i.test(entry.label) ? "is-gold" : ""}" target="_blank" rel="noreferrer" href="https://wa.me/${escapeHtml(entry.digits)}?text=${encodeURIComponent(text)}">WhatsApp: ${escapeHtml(entry.label)}</a>`).join("")
+        : `<span class="lt-muted">No WhatsApp number saved for ${escapeHtml(ctx.student.name)} - add the parent's number in Edit student, or use Other chat.</span>`;
+    }
     const link = $("#ltReportWhats");
-    link.href = phone
-      ? `https://wa.me/${phone}?text=${encodeURIComponent(text)}`
-      : `https://wa.me/?text=${encodeURIComponent(text)}`;
+    link.textContent = "Other chat";
+    link.href = `https://wa.me/?text=${encodeURIComponent(text)}`;
   }
 
   function openReport(studentId, courseId) {
@@ -900,12 +1013,39 @@
     $("#ltReportModal").hidden = false;
   }
 
+  /* Print / save as PDF: a branded A4 page (tracker-insights.js
+     reportDocument) in the report's language, with the numbers the
+     insights panel shows. Falls back to the plain text page. */
   function printReport() {
     const ctx = reportContext();
     if (!ctx) return;
     const win = window.open("", "_blank");
     if (!win) {
       toast("Popups are blocked - allow popups to open the print view.", "error");
+      return;
+    }
+    const I = window.EliteTrackerInsights;
+    if (I && ctx.doc) {
+      const today = Core.cairoToday();
+      const ticks = ctx.doc.ticks || {};
+      const recentLessons = Object.entries(ticks)
+        .map(([topic, tick]) => ({ topic, date: (tick && tick.date) || "", at: (tick && (tick.at || tick.updatedAt)) || 0 }))
+        .sort((a, b) => (a.date < b.date ? 1 : a.date > b.date ? -1 : (b.at - a.at)));
+      win.document.write(I.reportDocument({
+        lang: reportLang(),
+        name: ctx.student.name,
+        courseLabel: ctx.courseLabel,
+        today,
+        pace: I.core.pace({ topics: ctx.topics, ticks, today, examDate: reportExamDate(ctx) }),
+        attendance: I.core.attendance(ticks, today),
+        homework: I.core.homework(ctx.doc, Core),
+        lessons: I.core.lessonAccuracy(ctx.doc, Core),
+        recentLessons,
+        nextTopic: Core.nextTopic(ctx.topics, ticks),
+        nextSession: ctx.student.nextSession || "",
+        note: $("#ltReportNote").value.trim()
+      }));
+      win.document.close();
       return;
     }
     const text = escapeHtml(buildReportText()).replace(/\n/g, "<br>");
@@ -991,6 +1131,62 @@
   }
 
   /* -------------------------------------------------------------- events */
+
+  /* Insights panel, exam date, revision homework and group ticks
+     (2026-12-18). A listener of its own on the detail panel: none of
+     these data- attributes is used by the handlers in bindEvents. */
+  function bindInsightEvents() {
+    const detail = $("#ltDetail");
+    /* <details> toggle does not bubble - catch it on the way down. */
+    detail.addEventListener("toggle", (event) => {
+      if (!event.target.matches || !event.target.matches("[data-lti-panel]")) return;
+      try { localStorage.setItem(INSIGHTS_OPEN_KEY, event.target.open ? "1" : "0"); } catch (error) { /* this device only */ }
+    }, true);
+    detail.addEventListener("click", async (event) => {
+      const student = selectedStudent();
+      if (!student) return;
+      if (event.target.closest("[data-exam-save]")) {
+        const input = detail.querySelector("[data-exam-date]");
+        const value = input ? input.value : "";
+        if (!value) { toast("Pick the exam date first.", "error"); return; }
+        const ok = await guard(() => T.api.setExamDate(student.id, view.course, value), "Exam date saved");
+        if (ok !== undefined) await refresh();
+        return;
+      }
+      if (event.target.closest("[data-exam-clear]")) {
+        const ok = await guard(() => T.api.setExamDate(student.id, view.course, ""), "Exam date cleared");
+        if (ok !== undefined) await refresh();
+        return;
+      }
+      if (event.target.closest("[data-revision]")) {
+        const topics = (view.revisionTopics || []).slice();
+        if (!topics.length || !window.EliteAssignments || !window.EliteAssignments.openRevision) return;
+        await window.EliteAssignments.openRevision(student.id, view.course, topics);
+        return;
+      }
+      if (event.target.closest("[data-group-tick-dismiss]")) {
+        if (view.justTicked) view.justTicked = { ...view.justTicked, groupDone: true };
+        renderDetail();
+        return;
+      }
+      const groupBtn = event.target.closest("[data-group-tick]");
+      if (groupBtn && view.justTicked && window.EliteTrackerInsights) {
+        const jt = view.justTicked;
+        const tick = (((currentDoc() || {}).ticks) || {})[jt.topic];
+        if (!tick) return;
+        const mates = window.EliteTrackerInsights.core.groupMates(view.dataset, student.id, view.course, jt.topic, Core.normName);
+        groupBtn.disabled = true;
+        let ticked = 0;
+        for (const mate of mates.members) {
+          const ok = await guard(() => T.api.setTick(mate.id, view.course, jt.topic, { date: tick.date || Core.cairoToday() }));
+          if (ok !== undefined) ticked += 1;
+        }
+        view.justTicked = { ...jt, groupDone: true };
+        if (ticked) toast(`${jt.topic}: ticked for ${ticked} more in ${mates.groupName}`);
+        await refresh();
+      }
+    });
+  }
 
   function bindEvents() {
     document.addEventListener("click", async (event) => {
@@ -1483,6 +1679,11 @@
 
     /* V2: parent report modal */
     $("#ltReportNote").addEventListener("input", syncReportModal);
+    $$("[data-report-lang]").forEach((btn) => btn.addEventListener("click", () => {
+      try { localStorage.setItem(REPORT_LANG_KEY, btn.dataset.reportLang === "ar" ? "ar" : "en"); } catch (error) { /* this device only */ }
+      syncReportModal();
+    }));
+    bindInsightEvents();
     $("#ltReportClose").addEventListener("click", () => { $("#ltReportModal").hidden = true; });
     $("#ltReportModal").addEventListener("click", (event) => {
       if (event.target.id === "ltReportModal") event.target.hidden = true;

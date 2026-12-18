@@ -248,6 +248,31 @@
     return text;
   }
 
+  /* Exam dates (2026-12-18): one per enrolment, kept on the STUDENT
+     doc as examDates: { courseId: "YYYY-MM-DD" | "" } so the roster's
+     editedAt last-writer-wins carries them. A cleared date is stored
+     as "" - never deleted - because pushStudent writes with
+     merge: true, which can update a map key but never remove one. */
+  const EXAM_COURSE_RE = /^[a-z0-9-]{2,24}$/;
+
+  function cleanExamDate(value) {
+    try {
+      return cleanSessionDate(value);
+    } catch (error) {
+      throw new Error("Exam date must be a real date like 2027-05-14.");
+    }
+  }
+
+  function cleanExamDates(raw) {
+    const out = {};
+    if (!raw || typeof raw !== "object" || Array.isArray(raw)) return out;
+    Object.entries(raw).slice(0, 12).forEach(([courseId, value]) => {
+      if (!EXAM_COURSE_RE.test(courseId)) return;
+      try { out[courseId] = cleanSessionDate(value || ""); } catch (error) { out[courseId] = ""; }
+    });
+    return out;
+  }
+
   /* ------------------------------------------------------- tick editing */
 
   function applyTick(courseDoc, topic, data, now) {
@@ -350,7 +375,30 @@
       score: cleanScore(raw.score, totalMarks)
     };
     followUp.status = deriveFollowStatus(followUp);
+    /* Per-question marking (2026-12-18) rides the same object and
+       clock. A cleared marking is kept as an explicit null: the
+       course doc is pushed with merge: true, so a removed key would
+       survive in the cloud and resurrect. Absent stays absent. */
+    if (Object.prototype.hasOwnProperty.call(raw, "marking")) followUp.marking = cleanMarking(raw.marking);
     return followUp;
+  }
+
+  /* marking: { missed: [{ q: questionId, t: lesson }] } - the
+     questions the student got wrong on a checked paper, each with its
+     lesson so weak lessons can be found without the question bank.
+     An empty list is real data ("marked, all right"). */
+  function cleanMarking(raw) {
+    if (!raw || typeof raw !== "object" || Array.isArray(raw) || !Array.isArray(raw.missed)) return null;
+    const seen = new Set();
+    const missed = [];
+    raw.missed.forEach((entry) => {
+      if (!entry || typeof entry !== "object") return;
+      const q = typeof entry.q === "string" ? entry.q.slice(0, 200) : "";
+      if (!q || seen.has(q)) return;
+      seen.add(q);
+      missed.push({ q, t: typeof entry.t === "string" ? entry.t.slice(0, 120) : "" });
+    });
+    return { missed: missed.slice(0, ASSIGNMENT_MAX_QUESTIONS) };
   }
 
   /* The record's normalized followUp: the sanitized stored object,
@@ -429,6 +477,31 @@
     return next;
   }
 
+  /* Record (or clear, with null) which questions of a paper the
+     student got wrong: missed = [{ q, t }] with every q one of the
+     record's questionIds. Pure and strict like setAssignmentScore;
+     the same marking again is a no-op returning the SAME object. A
+     clear stores marking: null (see sanitizeFollowUp). */
+  function applyMarking(record, missed, now) {
+    let marking = null;
+    if (missed !== null && missed !== undefined) {
+      if (!Array.isArray(missed)) throw new Error("Marking must be a list of questions.");
+      const ids = new Set((record && record.questionIds) || []);
+      missed.forEach((entry) => {
+        if (!entry || !ids.has(entry.q)) throw new Error("Marking names a question that is not on this paper.");
+      });
+      marking = cleanMarking({ missed });
+    }
+    const current = followUpOf(record);
+    const has = Object.prototype.hasOwnProperty.call(current, "marking");
+    if (has && JSON.stringify(current.marking) === JSON.stringify(marking)) return record;
+    if (!has && marking === null) return record; // clearing a paper never marked
+    const next = clone(record);
+    next.followUp = { ...current, marking };
+    next.followUpdatedAt = now;
+    return next;
+  }
+
   /* Merge two copies of one record's follow-up (§28.4). The ladder
      state (status/returnedAt/checkedAt + the clock) comes from the
      side with the greater followUpdatedAt; an absent followUp
@@ -477,7 +550,10 @@
       /* The score shows only once checked; a stored score on an
          open/returned record stays hidden until re-checked. */
       score: key === "checked" ? followUp.score : null,
-      totalMarks: record && typeof record.totalMarks === "number" ? record.totalMarks : 0
+      totalMarks: record && typeof record.totalMarks === "number" ? record.totalMarks : 0,
+      /* Per-question marking: the wrong questions ({ q, t }) or null
+         when the paper was never marked (or the marking was cleared). */
+      missed: followUp.marking && Array.isArray(followUp.marking.missed) ? followUp.marking.missed : null
     };
   }
 
@@ -1159,7 +1235,53 @@
   /* Parent progress report text (plan §1.1.6 + audit A9: the optional
      note is typed per report - the stored student note is never
      auto-included). */
-  function buildParentReport({ student, courseLabel, topics, doc, teacherNote = "" }) {
+  /* Report wording (2026-12-18: Arabic for parents next to English). */
+  const REPORT_TEXT = {
+    en: {
+      title: (name) => `Progress update for ${name}`,
+      course: (label) => `Course: ${label}`,
+      done: (p) => `Lessons completed: ${p.done} of ${p.total} (${p.pct}%)`,
+      recent: (list) => `Most recent lessons: ${list}`,
+      next: (topic) => `Next lesson: ${topic}`,
+      complete: "Course complete - every lesson has been covered.",
+      month: (n) => `Sessions this month: ${n}`,
+      exam: (date, days) => (days > 0 ? `Exam: ${date} (${days} day${days === 1 ? "" : "s"} to go)` : `Exam: ${date} (today)`),
+      hwAvg: (pct, n) => `Homework average: ${pct}% (${n} checked)`,
+      hw: (score, total, topics, date) => `Homework checked: ${score}/${total}${topics ? ` - ${topics}` : ""}${date ? ` (${date})` : ""}`,
+      session: (date) => `Next session: ${date}`,
+      note: (text) => `Teacher note: ${text}`,
+      sign: "Elite IGCSE Mathematics - Dr Eslam Ahmed"
+    },
+    ar: {
+      title: (name) => `تقرير متابعة الطالب: ${name}`,
+      course: (label) => `المادة: ${label}`,
+      done: (p) => `الدروس اللي اتشرحت: ${p.done} من ${p.total} (${p.pct}%)`,
+      recent: (list) => `آخر الدروس: ${list}`,
+      next: (topic) => `الدرس الجاي: ${topic}`,
+      complete: "خلصنا المنهج كله، الحمد لله.",
+      month: (n) => `عدد الحصص الشهر ده: ${n}`,
+      exam: (date, days) => (days > 0 ? `ميعاد الامتحان: ${date} (فاضل ${days} يوم)` : `ميعاد الامتحان: ${date} (النهارده)`),
+      hwAvg: (pct, n) => `متوسط درجات الواجبات: ${pct}% (${n} واجب اتصحح)`,
+      hw: (score, total, topics, date) => `واجب اتصحح: ${score}/${total}${topics ? ` - ${topics}` : ""}${date ? ` (${date})` : ""}`,
+      session: (date) => `الحصة الجاية: ${date}`,
+      note: (text) => `ملاحظة المدرس: ${text}`,
+      sign: "Elite IGCSE Mathematics - د. إسلام أحمد"
+    }
+  };
+
+  /* Scored (checked) homework of one course doc, newest checked first:
+     [{ record, state, pct }]. Unchecked or unscored records never count. */
+  function scoredHomework(doc) {
+    return Object.values((doc && doc.assignments) || {})
+      .map((record) => ({ record, state: followUpState(record) }))
+      .filter(({ state }) => state.key === "checked" && state.score !== null && state.totalMarks > 0)
+      .map((row) => ({ ...row, pct: Math.round((100 * row.state.score) / row.state.totalMarks) }))
+      .sort((a, b) => String(b.state.checkedDate).localeCompare(String(a.state.checkedDate))
+        || ((b.record.createdAt || 0) - (a.record.createdAt || 0)));
+  }
+
+  function buildParentReport({ student, courseLabel, topics, doc, teacherNote = "", lang = "en", today = "", examDate = "" }) {
+    const words = REPORT_TEXT[lang] || REPORT_TEXT.en;
     const ticks = (doc && doc.ticks) || {};
     const progress = progressFor(topics || [], ticks);
     const next = nextTopic(topics || [], ticks);
@@ -1168,33 +1290,40 @@
       .sort((a, b) => (a.date < b.date ? 1 : a.date > b.date ? -1 : (b.at - a.at)))
       .slice(0, 3);
     const lines = [
-      `Progress update for ${student.name}`,
-      `Course: ${courseLabel}`,
-      `Lessons completed: ${progress.done} of ${progress.total} (${progress.pct}%)`
+      words.title(student.name),
+      words.course(courseLabel),
+      words.done(progress)
     ];
     if (recent.length) {
-      lines.push(`Most recent lessons: ${recent.map((row) => row.topic).join(", ")}`);
+      lines.push(words.recent(recent.map((row) => row.topic).join(", ")));
     }
-    if (next) lines.push(`Next lesson: ${next}`);
-    else lines.push("Course complete - every lesson has been covered.");
+    if (next) lines.push(words.next(next));
+    else lines.push(words.complete);
+    /* Sessions this month = distinct lesson dates in today's month. */
+    if (/^\d{4}-\d{2}-\d{2}$/.test(today)) {
+      const month = today.slice(0, 7);
+      const days = new Set(Object.values(ticks).map((tick) => tick.date || "").filter((date) => date.slice(0, 7) === month));
+      lines.push(words.month(days.size));
+    }
+    if (examDate && /^\d{4}-\d{2}-\d{2}$/.test(today)) {
+      const left = daysBetween(today, examDate);
+      if (left !== null && left >= 0) lines.push(words.exam(examDate, left));
+    }
     /* Recent checked homework with a recorded score (newest
        first, at most 3): the result leg of the loop, shown to
        parents by default. Unchecked or unscored records never
        appear here. */
-    const scored = Object.values((doc && doc.assignments) || {})
-      .map((record) => ({ record, state: followUpState(record) }))
-      .filter(({ state }) => state.key === "checked" && state.score !== null)
-      .sort((a, b) => String(b.state.checkedDate).localeCompare(String(a.state.checkedDate))
-        || ((b.record.createdAt || 0) - (a.record.createdAt || 0)))
-      .slice(0, 3);
-    scored.forEach(({ record, state }) => {
-      const topicsText = (record.topics || []).join(", ");
-      lines.push(`Homework checked: ${formatScore(state.score)}/${state.totalMarks}${topicsText ? ` - ${topicsText}` : ""}${record.date ? ` (${record.date})` : ""}`);
+    const scored = scoredHomework(doc);
+    if (scored.length >= 2) {
+      lines.push(words.hwAvg(Math.round(scored.reduce((sum, row) => sum + row.pct, 0) / scored.length), scored.length));
+    }
+    scored.slice(0, 3).forEach(({ record, state }) => {
+      lines.push(words.hw(formatScore(state.score), state.totalMarks, (record.topics || []).join(", "), record.date || ""));
     });
-    if (student.nextSession) lines.push(`Next session: ${student.nextSession}`);
+    if (student.nextSession) lines.push(words.session(student.nextSession));
     const note = String(teacherNote || "").trim();
-    if (note) lines.push(`Teacher note: ${note}`);
-    lines.push("Elite IGCSE Mathematics - Dr Eslam Ahmed");
+    if (note) lines.push(words.note(note));
+    lines.push(words.sign);
     return lines.join("\n");
   }
 
@@ -1411,6 +1540,7 @@
         groupWhatsApp: safeGroupLink(rawStudent.groupWhatsApp || ""),
         note: capNote(typeof rawStudent.note === "string" ? rawStudent.note : ""),
         nextSession,
+        ...(rawStudent.examDates && typeof rawStudent.examDates === "object" ? { examDates: cleanExamDates(rawStudent.examDates) } : {}),
         archived: Boolean(rawStudent.archived),
         createdAt: Number(rawStudent.createdAt) || 0,
         editedAt: Number(rawStudent.editedAt) || 0
@@ -1465,6 +1595,7 @@
     sanitizeFollowUp, followUpOf, applyFollowUp, mergeFollowUp,
     followUpState, awaitingReturn, FOLLOWUP_ACTIONS,
     cleanScore, setAssignmentScore, formatScore,
+    cleanMarking, applyMarking, cleanExamDate, cleanExamDates, scoredHomework, REPORT_TEXT,
     buildSessionsIcs, weeklyDigest,
     cleanGroupLink, safeGroupLink, cleanGroupName,
     sanitizePhones, phoneMirror, PHONE_CAP, PHONE_LABELS,
@@ -2015,6 +2146,20 @@
       return clone(student);
     },
 
+    /* Exam date for one enrolment ("" clears it - stored as "", see
+       cleanExamDates). Rides the student doc like nextSession. */
+    async setExamDate(studentId, courseId, date) {
+      datasetOrThrow();
+      const student = getStudent(studentId);
+      if (!EXAM_COURSE_RE.test(String(courseId || ""))) throw new Error("Unknown course.");
+      const clean = cleanExamDate(date);
+      student.examDates = { ...cleanExamDates(student.examDates), [courseId]: clean };
+      student.editedAt = Date.now();
+      persistLocal();
+      await cloudPush(() => pushStudent(student));
+      return clone(student);
+    },
+
     /* V2: full backup export (teacher-only - datasetOrThrow asserts). */
     async exportAll() {
       const dataset = datasetOrThrow();
@@ -2150,6 +2295,25 @@
       const existing = current && current.assignments ? current.assignments[assignmentId] : null;
       if (!existing) throw new Error("Assignment not found.");
       const updated = setAssignmentScore(existing, score, Date.now());
+      if (updated === existing) return clone(existing);
+      const next = applyAssignment(current, updated, Date.now());
+      next.courseId = courseId;
+      dataset.courses[studentId][courseId] = next;
+      persistLocal();
+      await cloudPush(() => pushCourseDoc(studentId, next));
+      return clone(updated);
+    },
+
+    /* Per-question marking of a student's own paper (null clears).
+       Group papers are shared by several students, so they are never
+       marked per question. */
+    async setAssignmentMarking(studentId, courseId, assignmentId, missed) {
+      const dataset = datasetOrThrow();
+      getStudent(studentId);
+      const current = getCourseDoc(studentId, courseId, false);
+      const existing = current && current.assignments ? current.assignments[assignmentId] : null;
+      if (!existing) throw new Error("Assignment not found.");
+      const updated = applyMarking(existing, missed, Date.now());
       if (updated === existing) return clone(existing);
       const next = applyAssignment(current, updated, Date.now());
       next.courseId = courseId;
