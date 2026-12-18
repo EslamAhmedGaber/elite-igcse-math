@@ -420,11 +420,19 @@
           /* lesson date per topic - the group question plan weights the
              newest lessons by these (without them every topic ties). */
           topicDates: Object.fromEntries(Object.entries((sDoc && sDoc.ticks) || {}).map(([topic, tick]) => [topic, (tick && tick.date) || ""])),
-          todayTopics: Core.topicsTickedOn((sDoc && sDoc.ticks) || {}, Core.cairoToday())
+          todayTopics: Core.topicsTickedOn((sDoc && sDoc.ticks) || {}, Core.cairoToday()),
+          /* this member's own saved assignments in this course - a
+             group paper skips questions any member was already sent
+             (fresh first, owner request 2026-12-18). */
+          history: (sDoc && sDoc.assignments) || {}
         };
       });
     const groupKey = Core.normName(student.groupName || "");
-    const groupRecords = groupKey ? (((dataset.groupAssignments || {})[groupKey] || {})[view.course] || {}) : {};
+    const recordsOfGroup = (name) => {
+      const key = Core.normName(name || "");
+      return key ? (((dataset.groupAssignments || {})[key] || {})[view.course] || {}) : {};
+    };
+    const groupRecords = groupKey ? recordsOfGroup(student.groupName) : {};
     return {
       phones: Core.sanitizePhones(student.phones, student.phone),
       groupName: student.groupName || "",
@@ -435,6 +443,9 @@
       groupLinkFor: (name) => groupLinkFor({ groupName: name || "" }),
       members,
       groupRecords,
+      /* any group's saved records in this course (the group
+         generator can pick a group other than the student's own). */
+      groupRecordsFor: recordsOfGroup,
       settings: () => (view.dataset && view.dataset.settings) || {},
       saveGroupRecord: async (groupName, record) => {
         const saved = await guard(() => T.api.saveGroupAssignment(groupName, view.course, record));

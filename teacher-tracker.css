@@ -850,7 +850,7 @@
   #asgTopicsLine, #asgAvail { margin: 0 0 6px; }
   #asgAvail { margin-bottom: 14px; }
   .asg-plan-row {
-    display: grid; grid-template-columns: minmax(0, 1fr) 132px 64px 112px; gap: 8px; align-items: center;
+    display: grid; grid-template-columns: minmax(0, 1fr) 132px 72px 112px; gap: 8px; align-items: center;
     padding: 8px 14px; border-bottom: 1px solid #eef1f6; font-size: 13.5px;
   }
   .asg-plan-row:last-child { border-bottom: 0; }
@@ -865,6 +865,10 @@
   .asg-tag.is-new { background: var(--lt-navy); color: #fff; }
   .asg-tag.is-old { background: #eef1f6; color: #5a6b80; }
   .asg-none { color: #a8323c; font-weight: 700; }
+  /* Fresh first: how many of a lesson's questions this student was
+     already sent; red when the plan asks for more than are unsent. */
+  .asg-sent { display: block; font-size: 11px; font-weight: 700; color: #5a6b80; line-height: 1.25; }
+  .asg-sent.is-short { color: #a8323c; }
   .asg-stepper { display: inline-flex; align-items: center; justify-content: flex-end; gap: 6px; }
   .asg-stepper b { min-width: 24px; text-align: center; font-size: 15px; color: var(--lt-navy); }
   .asg-stepper button {

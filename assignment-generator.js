@@ -5,9 +5,13 @@
    From a student's ticked (completed) topics in one enrolment, build a
    printable mock assignment from the site's own question bank:
    student copy (questions only) + teacher copy (worked solutions).
-   Selection is purely random from the completed topics; the saved
-   history record (kept in the course doc's `assignments` map) exists
-   for re-open/re-print only and never excludes questions.
+   Selection is random from the completed topics, fresh first (owner
+   request 2026-12-18: "the student must not tell me these are the
+   same questions again"): inside each lesson every question has the
+   same chance, but questions the student - or his group - was already
+   sent (the saved history records in the course doc's `assignments`
+   map and the group's records) wait until the lesson has no unsent
+   question left; then the ones sent longest ago come back first.
 
    Two layers:
    - window.EliteAssignmentCore: pure, headless-testable. Pool indexing,
@@ -113,7 +117,7 @@
   }
 
   /* Deterministic RNG (mulberry32) so selection is testable; the UI
-     seeds it from Date.now(). */
+     seeds it with randomSeed() - a new random seed every generation. */
   function mulberry32(seed) {
     let a = Number(seed || 0) >>> 0;
     return function () {
@@ -131,6 +135,48 @@
       [out[i], out[j]] = [out[j], out[i]];
     }
     return out;
+  }
+
+  /* A fresh 32-bit seed for every generation: the browser's crypto
+     generator when present, else the clock mixed with Math.random. */
+  function randomSeed() {
+    try {
+      const cryptoApi = root.crypto || (typeof crypto !== "undefined" ? crypto : null);
+      if (cryptoApi && cryptoApi.getRandomValues) return cryptoApi.getRandomValues(new Uint32Array(1))[0] >>> 0;
+    } catch (error) { /* fall through to the clock */ }
+    return (Date.now() ^ Math.floor(Math.random() * 4294967296)) >>> 0;
+  }
+
+  /* Fresh first (owner request 2026-12-18). From saved assignment
+     records - a student's own history plus his group's - build
+     { questionId: last time it was sent (record createdAt, ms) }. */
+  function usedQuestionMap(records) {
+    const out = Object.create(null);
+    (records || []).forEach((record) => {
+      if (!record || !Array.isArray(record.questionIds)) return;
+      const at = Math.max(0, Number(record.createdAt) || 0);
+      record.questionIds.forEach((id) => {
+        if (typeof id !== "string" || !id) return;
+        if (!(id in out) || at > out[id]) out[id] = at;
+      });
+    });
+    return out;
+  }
+
+  function wasUsed(usedAt, id) {
+    return Boolean(usedAt) && Object.prototype.hasOwnProperty.call(usedAt, id);
+  }
+
+  /* One lesson's questions in pick order: the ones never sent, in a
+     random order, then the ones already sent - the one sent longest
+     ago first, ties in random order. Taking the first n gives every
+     unsent question the same chance, and a repeat only once the
+     unsent ones run out. */
+  function freshFirst(list, rng, usedAt) {
+    return shuffle(list || [], rng)
+      .map((q, order) => ({ q, order, at: wasUsed(usedAt, q.id) ? Number(usedAt[q.id]) || 0 : -1 }))
+      .sort((a, b) => (a.at - b.at) || (a.order - b.order))
+      .map((entry) => entry.q);
   }
 
   /* Largest-remainder apportionment with per-key caps (water-filling):
@@ -326,44 +372,48 @@
     return Math.round(Number(totalMarks || 0) * MINUTES_PER_MARK);
   }
 
-  /* Greedy topic x level picker - the batch-6 selectBalanced contract:
-     quotas guide via score; when a marks target is set, only questions
-     that FIT the remaining marks are eligible, so the total can never
-     overshoot. `state.total` carries the running marks across phases. */
-  function greedyPick(poolByTopic, topicQuota, levelQuota, want, targetMarks, state, bands, rng) {
+  /* Topic-by-topic picker. Each topic gets exactly its quota (the
+     teacher's per-lesson plan) whenever its pool allows: a topic that
+     still owes questions always goes before one that is done. Inside
+     a topic the order is freshFirst's, so every unsent question has
+     the same chance and an already-sent one is reused only when the
+     unsent ones run out. (Until 2026-12-18 a topic x level quota
+     steered the pick: it forced one question of every level into the
+     paper, so a lesson's only medium or hard question came back in
+     almost every assignment - Pure 1 Polynomials 2026 Jun Q6 was in
+     100% of them. The paper is still printed easiest first.) When a
+     marks target is set, only questions that FIT the remaining marks
+     are eligible, so the total can never overshoot. `state.total`
+     carries the running marks. */
+  function greedyPick(poolByTopic, topicQuota, want, targetMarks, state, rng, usedAt) {
     const topics = Object.keys(poolByTopic);
-    const groups = {};
-    topics.forEach((topic) => {
-      groups[topic] = { easy: [], medium: [], hard: [] };
-      shuffle(poolByTopic[topic], rng).forEach((q) => groups[topic][questionLevel(q.marks, bands)].push(q));
-    });
+    const queue = Object.fromEntries(topics.map((topic) => [topic, freshFirst(poolByTopic[topic], rng, usedAt)]));
     const pickedTopic = Object.fromEntries(topics.map((topic) => [topic, 0]));
-    const pickedLevel = { easy: 0, medium: 0, hard: 0 };
-    const tieBreak = Object.fromEntries(topics.map((topic) => [topic, rng()]));
     const picked = [];
     while (picked.length < want) {
       if (targetMarks && picked.length && state.total >= targetMarks) break;
       const remaining = targetMarks ? targetMarks - state.total : Infinity;
       const fits = (q) => !targetMarks || Number(q.marks || 0) <= remaining;
-      let best = null;
+      const candidates = [];
       topics.forEach((topic) => {
-        LEVELS.forEach((level) => {
-          const cell = groups[topic][level];
-          if (!cell.some(fits)) return;
-          const topicNeed = (topicQuota[topic] || 0) - pickedTopic[topic];
-          const levelNeed = (levelQuota[level] || 0) - pickedLevel[level];
-          const score = topicNeed * 100 + levelNeed * 10 + tieBreak[topic];
-          if (!best || score > best.score) best = { topic, level, score };
+        const at = queue[topic].findIndex(fits);
+        if (at < 0) return;
+        candidates.push({
+          topic, at,
+          need: (topicQuota[topic] || 0) - pickedTopic[topic],
+          fresh: !wasUsed(usedAt, queue[topic][at].id),
+          key: rng()
         });
       });
-      if (!best) break;
-      const cell = groups[best.topic][best.level];
-      const question = targetMarks ? cell.splice(cell.findIndex(fits), 1)[0] : cell.shift();
+      if (!candidates.length) break;
+      const owed = candidates.filter((c) => c.need > 0);
+      const choices = owed.length ? owed : candidates;
+      choices.sort((a, b) => (b.need - a.need) || (Number(b.fresh) - Number(a.fresh)) || (a.key - b.key));
+      const best = choices[0];
+      const question = queue[best.topic].splice(best.at, 1)[0];
       picked.push(question);
       state.total += Number(question.marks || 0);
       pickedTopic[best.topic] += 1;
-      pickedLevel[best.level] += 1;
-      tieBreak[best.topic] = rng();
     }
     return picked;
   }
@@ -381,17 +431,19 @@
 
   /* The selection itself. byTopic: { topic: [records] } for ONE course.
      topics: the student's completed topic names for that course.
-     Selection is purely random from those topics (owner's design:
-     repetition ACROSS assignments is fine - assignments are random by
-     nature, and the history record is kept for re-open/re-print only,
-     never to exclude questions). Within ONE assignment a question
-     never repeats: the greedy picker splices each picked question out
-     of its cell. Topic quotas are EVEN across the completed topics
+     Selection is random from those topics, fresh first (owner request
+     2026-12-18, replacing the earlier "repetition across assignments
+     is fine" design): usedAt (usedQuestionMap of the student's - or
+     the group's - saved records) holds every question already sent,
+     and those wait until a lesson has no unsent question left; then
+     the ones sent longest ago come back first, and a "repeat" warning
+     names the lessons. Within ONE assignment a question never repeats:
+     the picker splices each picked question out of its lesson's queue.
+     Without a plan, topic quotas are EVEN across the completed topics
      (each taught topic gets equal practice weight), capped by pool
-     size with the leftover redistributed; level quotas follow the
-     pool's natural mix. Returns { picked, totalMarks, warnings,
-     perTopic }. */
-  function selectAssignment({ byTopic, topics, count, targetMarks = 0, includeEP = true, bands = BANDS.igcse, rng = Math.random, plan = null }) {
+     size with the leftover redistributed. Returns { picked,
+     totalMarks, warnings, perTopic, repeated }. */
+  function selectAssignment({ byTopic, topics, count, targetMarks = 0, includeEP = true, bands = BANDS.igcse, rng = Math.random, plan = null, usedAt = null }) {
     /* A per-topic plan (recency plan, possibly edited by the teacher)
        fixes how many questions each topic gets; the count is then
        the plan's total. Topics planned at 0 are left out. */
@@ -441,13 +493,9 @@
       }
     });
 
-    const levelSizes = { easy: 0, medium: 0, hard: 0 };
-    Object.values(pool).forEach((list) => list.forEach((q) => { levelSizes[questionLevel(q.marks, bands)]++; }));
-    const levelQuota = apportion(levelSizes, Math.min(wanted, poolTotal));
-
     const state = { total: 0 };
     const picked = wanted && poolTotal
-      ? greedyPick(pool, topicQuota, levelQuota, wanted, target, state, bands, rng)
+      ? greedyPick(pool, topicQuota, wanted, target, state, rng, usedAt)
       : [];
 
     if (wanted && picked.length < wanted) {
@@ -456,6 +504,19 @@
     if (target && picked.length && state.total < target) {
       warnings.push({ type: "marks-shortfall", message: `The paper totals ${state.total} of the ${target}-mark target - no more questions fit without going over.` });
     }
+    /* Repeats happen only when a lesson has no unsent question left
+       (or, with a marks target, none left that fits): say which. */
+    const repeated = picked.filter((q) => wasUsed(usedAt, q.id));
+    if (repeated.length) {
+      const lessons = [...new Set(repeated.map((q) => q.topic))];
+      const many = repeated.length !== 1;
+      warnings.push({
+        type: "repeat",
+        topics: lessons,
+        count: repeated.length,
+        message: `${repeated.length} question${many ? "s" : ""} from ${lessons.join(", ")} ${many ? "were" : "was"} sent before: ${lessons.length === 1 ? "that lesson has" : "those lessons have"} no unsent question left${target ? " that fits the marks target" : ""}, so the ${many ? "ones" : "one"} sent longest ago came back.`
+      });
+    }
 
     const perTopic = {};
     picked.forEach((q) => { perTopic[q.topic] = (perTopic[q.topic] || 0) + 1; });
@@ -463,7 +524,8 @@
       picked: examOrder(picked, bands, rng),
       totalMarks: state.total,
       warnings,
-      perTopic
+      perTopic,
+      repeated: repeated.length
     };
   }
 
@@ -656,7 +718,8 @@
     LEVELS, BANDS, MINUTES_PER_MARK, MAX_COUNT,
     LAYOUTS, LAYOUT_KEYS, DEFAULT_LAYOUT, layoutFor, layoutOptions,
     spaceMm, recordLayout, effectiveLayoutKey,
-    questionLevel, mulberry32, shuffle, apportion, buildCourseIndex,
+    questionLevel, mulberry32, shuffle, randomSeed, usedQuestionMap, wasUsed, freshFirst,
+    apportion, buildCourseIndex,
     indexFromPasses, ialIndex, defaultCount, estimateMinutes,
     recencyWeights, planQuestions, modularUnitFor, UNIT_CONTENT_RULES,
     selectAssignment, makeRecord,
@@ -813,14 +876,84 @@
   }
 
   /* Availability summary for the settings modal: how many bank
-     questions the completed topics offer in total (selection is random
-     across assignments, so earlier assignments do not reduce this). */
-  function availability(index, topics, includeEP) {
+     questions the topics offer in total, and how many of them this
+     paper's audience was already sent (usedAt - fresh first). */
+  function availability(index, topics, includeEP, usedAt) {
     let total = 0;
+    let sent = 0;
     (topics || []).forEach((topic) => {
-      total += (index.byTopic[topic] || []).filter((q) => includeEP || !q.ep).length;
+      (index.byTopic[topic] || []).forEach((q) => {
+        if (!includeEP && q.ep) return;
+        total += 1;
+        if (Core.wasUsed(usedAt, q.id)) sent += 1;
+      });
     });
-    return { total };
+    return { total, sent };
+  }
+
+  function availabilityText(avail, who) {
+    return `${avail.total} bank questions across these topics${avail.sent
+      ? ` · ${avail.sent} already sent to ${who} - those come back only when a lesson has no unsent question left`
+      : ""}.`;
+  }
+
+  /* Fresh first (owner request 2026-12-18): what this paper's
+     audience was already sent in this course. A student paper counts
+     the student's own records plus his group's records; a group paper
+     counts every enrolled member's own records plus the group's. */
+  function recordList(map) {
+    return Object.values(map || {}).filter((record) => record && Array.isArray(record.questionIds));
+  }
+
+  function groupRecordsOf(share, groupName) {
+    if (!share) return {};
+    if (share.groupRecordsFor) return share.groupRecordsFor(groupName) || {};
+    const norm = (value) => (ACore && ACore.normName ? ACore.normName(value || "") : String(value || "").trim().toLowerCase());
+    return norm(groupName) && norm(groupName) === norm(share.groupName) ? (share.groupRecords || {}) : {};
+  }
+
+  function studentUsedAt(ctx) {
+    return Core.usedQuestionMap([
+      ...recordList(ctx && ctx.doc && ctx.doc.assignments),
+      ...recordList(ctx && ctx.share && ctx.share.groupRecords)
+    ]);
+  }
+
+  function groupUsedAt(share, groupName, members) {
+    const records = [];
+    (members || []).forEach((m) => { if (m && m.enrolled) records.push(...recordList(m.history)); });
+    records.push(...recordList(groupRecordsOf(share, groupName)));
+    return Core.usedQuestionMap(records);
+  }
+
+  /* The open modal's audience: the group generator's chosen group,
+     a session homework routed to the group, or the student. */
+  function currentAudience() {
+    if (!modalState) return { usedAt: null, who: "this student" };
+    const { ctx } = modalState;
+    if (modalState.kind === "group") {
+      const members = ((ctx.share && ctx.share.members) || []).filter((m) => (ACore ? ACore.normName(m.groupName || "") : "") === modalState.groupKey);
+      return { usedAt: groupUsedAt(ctx.share, modalState.groupName, members), who: modalState.groupName || "this group" };
+    }
+    if (modalState.session && modalState.groupToday && modalState.group) {
+      return { usedAt: groupUsedAt(ctx.share, modalState.group.name, modalState.group.members), who: modalState.group.name || "this group" };
+    }
+    return { usedAt: studentUsedAt(ctx), who: ctx.name || "this student" };
+  }
+
+  function refreshAudience() {
+    if (!modalState) return;
+    const audience = currentAudience();
+    modalState.usedAt = audience.usedAt;
+    modalState.who = audience.who;
+  }
+
+  /* Saved-toast tail: when the audience already had papers and none
+     of the new questions repeats, say so (a repeat has its own
+     warning toast). */
+  function freshToastNote(result, usedAt, who) {
+    if (!result || result.repeated || !usedAt || !Object.keys(usedAt).length) return "";
+    return ` - none sent to ${who} before`;
   }
 
   /* Student mock (owner request 2026-11-27): the real Random Mock
@@ -1017,18 +1150,24 @@
   function renderPlanRows() {
     const body = document.getElementById("asgPlanBody");
     if (!body || !modalState) return;
-    const { planOrder = [], plan = {}, poolSizes = {}, topicDates = {} } = modalState;
+    const { planOrder = [], plan = {}, poolSizes = {}, sentSizes = {}, topicDates = {} } = modalState;
     const dates = [...new Set(planOrder.map((topic) => topicDates[topic] || ""))].filter(Boolean).sort().reverse();
     body.innerHTML = planOrder.map((topic) => {
       const date = topicDates[topic] || "";
       const pool = poolSizes[topic] || 0;
+      const sent = Math.min(pool, sentSizes[topic] || 0);
       const n = plan[topic] || 0;
       const rank = date ? dates.indexOf(date) : -1;
       const tag = rank === 0 ? `<em class="asg-tag is-new">Newest</em>` : rank === dates.length - 1 && dates.length > 1 ? `<em class="asg-tag is-old">Oldest</em>` : "";
+      /* Fresh first: how many of the lesson's questions were already
+         sent; a plan above the unsent count means some will repeat. */
+      const sentNote = pool && sent
+        ? `<small class="asg-sent${pool - sent < n ? " is-short" : ""}" title="${escapeHtml(`${sent} of ${pool} already sent to ${modalState.who || "this student"}; ${pool - sent} not sent yet`)}">${sent === pool ? "all sent" : `${sent} sent`}</small>`
+        : "";
       return `<div class="asg-plan-row${pool ? "" : " is-empty"}" role="row">
         <span class="asg-plan-topic" role="cell">${escapeHtml(topic)}</span>
         <span role="cell">${date ? escapeHtml(formatDate(date)) : "&ndash;"} ${tag}</span>
-        <span role="cell">${pool || `<b class="asg-none">none</b>`}</span>
+        <span role="cell">${pool || `<b class="asg-none">none</b>`}${sentNote}</span>
         <span class="asg-stepper" role="cell">
           <button type="button" data-plan-step="-1" data-plan-topic="${escapeHtml(topic)}" ${pool && n > 0 ? "" : "disabled"} aria-label="One fewer ${escapeHtml(topic)} question">&minus;</button>
           <b>${n}</b>
@@ -1054,6 +1193,9 @@
     const weightingEl = document.getElementById("asgWeighting");
     modalState.weighting = weightingEl ? weightingEl.value : "recent";
     modalState.poolSizes = poolSizesFor(modalState.index, modalState.topics, ep ? ep.checked : true);
+    modalState.sentSizes = Object.fromEntries((modalState.topics || []).map((topic) => [topic,
+      ((modalState.index && modalState.index.byTopic[topic]) || [])
+        .filter((q) => ((ep ? ep.checked : true) || !q.ep) && Core.wasUsed(modalState.usedAt, q.id)).length]));
     const result = Core.planQuestions({
       topics: modalState.topics,
       topicDates: modalState.topicDates,
@@ -1115,14 +1257,15 @@
   function refreshSessionLines() {
     if (!modalState) return;
     modalState.topics = effectiveTopics();
+    refreshAudience();
     const topics = modalState.topics;
     const topicsEl = document.getElementById("asgTopicsLine");
     if (topicsEl) topicsEl.textContent = `${COURSE_META[modalState.ctx.courseId] ? COURSE_META[modalState.ctx.courseId].label : modalState.ctx.courseId} · from the topics: ${topics.join(", ")}`;
     const ep = document.getElementById("asgEP");
     const availEl = document.getElementById("asgAvail");
     if (availEl) {
-      const avail = availability(modalState.index, topics, ep ? ep.checked : true);
-      availEl.textContent = `${avail.total} bank questions across these topics.`;
+      const avail = availability(modalState.index, topics, ep ? ep.checked : true, modalState.usedAt);
+      availEl.textContent = availabilityText(avail, modalState.who);
     }
     const countEl = document.getElementById("asgCount");
     const nextDefault = Core.defaultCount(topics.length);
@@ -1174,8 +1317,9 @@
     };
     modalState.topics = effectiveTopics();
     modalState.lastDefault = Core.defaultCount(modalState.topics.length);
+    refreshAudience();
     const topics = modalState.topics;
-    const avail = availability(index, topics, true);
+    const avail = availability(index, topics, true, modalState.usedAt);
     const modal = document.getElementById("asgModal");
     document.getElementById("asgModalTitle").textContent = session
       ? `Finish & send homework - ${ctx.name}`
@@ -1198,7 +1342,7 @@
         </div>` : ""}
       </div>` : ""}
       <p class="lt-muted" id="asgTopicsLine">${escapeHtml(COURSE_META[ctx.courseId] ? COURSE_META[ctx.courseId].label : ctx.courseId)} &middot; from the ${session ? "topics" : "completed topics"}: ${escapeHtml(topics.join(", "))}</p>
-      <p class="lt-muted" id="asgAvail">${avail.total} bank questions across these topics.</p>
+      <p class="lt-muted" id="asgAvail">${escapeHtml(availabilityText(avail, modalState.who))}</p>
       <div class="asg-grid">
         <label class="lt-field"><span>Number of questions</span>
           <input type="number" id="asgCount" min="1" max="${Core.MAX_COUNT}" step="1" value="${Core.defaultCount(topics.length)}">
@@ -1217,7 +1361,7 @@
         </label>
         <label class="lt-checkline asg-ep"><input type="checkbox" id="asgEP" checked> Include practice questions (untick = past-paper questions only)</label>
       </div>
-      <p class="lt-muted">Printed in the mock-exam paper design (cover, formulae sheet, test code). Time is estimated at ${Core.MINUTES_PER_MARK} minutes per mark. A question never repeats inside one assignment.</p>
+      <p class="lt-muted">Printed in the mock-exam paper design (cover, formulae sheet, test code). Time is estimated at ${Core.MINUTES_PER_MARK} minutes per mark. Questions are picked at random every time; a question never repeats inside one assignment, and questions already sent to ${escapeHtml(ctx.name)}${group ? " or the group" : ""} come back only when a lesson has no unsent question left.</p>
       <div class="lt-warn" id="asgError" hidden></div>
       <div class="lt-form-actions">
         <button type="button" class="lt-btn is-gold" id="asgDoGenerate">${session ? "Generate &amp; share" : "Generate"}</button>
@@ -1241,8 +1385,8 @@
       }
     }
     document.getElementById("asgEP").addEventListener("change", (event) => {
-      const next = availability(index, modalState.topics, event.target.checked);
-      document.getElementById("asgAvail").textContent = `${next.total} bank questions across these topics.`;
+      const next = availability(index, modalState.topics, event.target.checked, modalState.usedAt);
+      document.getElementById("asgAvail").textContent = availabilityText(next, modalState.who);
     });
     document.getElementById("asgCancel").addEventListener("click", closeModal);
     document.getElementById("asgDoGenerate").addEventListener("click", () => doGenerate());
@@ -1271,10 +1415,15 @@
     const includeEP = document.getElementById("asgEP").checked;
     const layout = document.getElementById("asgLayout").value;
     const errorBox = document.getElementById("asgError");
-    const rng = Core.mulberry32(Date.now() % 2147483647);
+    /* A new random seed every click, and fresh first: the history is
+       re-read at click time so a paper made a moment ago counts too. */
+    refreshAudience();
+    const { usedAt, who } = modalState;
+    const rng = Core.mulberry32(Core.randomSeed());
     const result = Core.selectAssignment({
       byTopic: index.byTopic, topics, count, targetMarks, includeEP, bands, rng,
-      plan: modalState.plan || null
+      plan: modalState.plan || null,
+      usedAt
     });
     if (!result.picked.length) {
       errorBox.hidden = false;
@@ -1346,15 +1495,16 @@
       return;
     }
     closeModal();
+    const freshNote = freshToastNote(result, usedAt, who);
     if (ctx.toast) {
       ctx.toast(groupRoute
-        ? `Group session homework saved for ${record.audience.groupName}: ${record.questionIds.length} questions, ${record.totalMarks} marks`
+        ? `Group session homework saved for ${record.audience.groupName}: ${record.questionIds.length} questions, ${record.totalMarks} marks${freshNote}`
         : session
-          ? `Session homework saved: ${record.questionIds.length} questions, ${record.totalMarks} marks`
-          : `Assignment saved: ${record.questionIds.length} questions, ${record.totalMarks} marks`);
+          ? `Session homework saved: ${record.questionIds.length} questions, ${record.totalMarks} marks${freshNote}`
+          : `Assignment saved: ${record.questionIds.length} questions, ${record.totalMarks} marks${freshNote}`);
     }
     if (result.warnings.length && ctx.toast) {
-      ctx.toast(result.warnings[0].message, "error");
+      ctx.toast(result.warnings.map((w) => w.message).join(" "), "error");
     }
     const freshCtx = contexts.get(`${ctx.studentId}|${ctx.courseId}`) || ctx;
     if (session) {
@@ -1563,7 +1713,7 @@
     const ownKey = ACore ? ACore.normName(ctx.share.groupName || "") : "";
     const first = groups.find((g) => g.key === ownKey) || groups[0];
     const bands = COURSE_META[ctx.courseId] && COURSE_META[ctx.courseId].family === "ial" ? Core.BANDS.ial : Core.BANDS.igcse;
-    modalState = { ctx, index, bands, groupKey: first.key, groupName: first.name, mode: "intersection", topics: [] };
+    modalState = { kind: "group", ctx, index, bands, groupKey: first.key, groupName: first.name, mode: "intersection", topics: [] };
     renderGroupBody();
   }
 
@@ -1576,7 +1726,8 @@
     modalState.topics = calc.topics;
     const enrolled = members.filter((m) => m.enrolled);
     const notEnrolled = members.filter((m) => !m.enrolled);
-    const avail = calc.topics.length ? availability(index, calc.topics, true) : { total: 0 };
+    refreshAudience();
+    const avail = calc.topics.length ? availability(index, calc.topics, true, modalState.usedAt) : { total: 0, sent: 0 };
     const modal = document.getElementById("asgModal");
     document.getElementById("asgModalTitle").textContent = "Group assignment";
     document.getElementById("asgModalBody").innerHTML = `
@@ -1593,7 +1744,7 @@
       ${notEnrolled.length ? `<p class="lt-muted">In the group but not enrolled in this course: ${escapeHtml(notEnrolled.map((m) => m.name).join(", "))}</p>` : ""}
       ${calc.topics.length ? `
         <p class="lt-muted">${modalState.mode === "union" ? "Using the UNION of the group's topics (your choice):" : "Topics everyone counted above has completed:"} <b>${escapeHtml(calc.topics.join(", "))}</b></p>
-        <p class="lt-muted" id="asgAvail">${avail.total} bank questions across these topics.</p>
+        <p class="lt-muted" id="asgAvail">${escapeHtml(availabilityText(avail, modalState.who))}</p>
         ${modalState.mode === "union" ? `<p><button type="button" class="lt-btn is-small" id="asgUseIntersection">Back to the shared topics only</button></p>` : ""}
         <div class="asg-grid">
           <label class="lt-field"><span>Number of questions</span>
@@ -1612,7 +1763,8 @@
             </select>
           </label>
           <label class="lt-checkline asg-ep"><input type="checkbox" id="asgEP" checked> Include practice questions (untick = past-paper questions only)</label>
-        </div>` : `
+        </div>
+        <p class="lt-muted">Questions are picked at random every time. Questions already sent to anyone in ${escapeHtml(modalState.groupName || "the group")} (their own papers or the group's) come back only when a lesson has no unsent question left.</p>` : `
         <div class="lt-warn"><strong>${modalState.mode === "union" ? "No topics at all yet." : "No topics in common."}</strong> ${modalState.mode === "union"
           ? "Nobody counted above has completed any topic in this course yet, so there is nothing to build a group assignment from."
           : "The counted members share no completed topic in this course, so there is nothing to build a fair group assignment from yet."}</div>
@@ -1633,9 +1785,9 @@
     if (interBtn) interBtn.addEventListener("click", () => { modalState.mode = "intersection"; renderGroupBody(); });
     const ep = document.getElementById("asgEP");
     if (ep) ep.addEventListener("change", (event) => {
-      const next = availability(index, modalState.topics, event.target.checked);
+      const next = availability(index, modalState.topics, event.target.checked, modalState.usedAt);
       const availEl = document.getElementById("asgAvail");
-      if (availEl) availEl.textContent = `${next.total} bank questions across these topics.`;
+      if (availEl) availEl.textContent = availabilityText(next, modalState.who);
     });
     document.getElementById("asgCancel").addEventListener("click", closeModal);
     const gen = document.getElementById("asgDoGenerateGroup");
@@ -1653,10 +1805,13 @@
     const includeEP = document.getElementById("asgEP").checked;
     const layout = document.getElementById("asgLayout").value;
     const errorBox = document.getElementById("asgError");
-    const rng = Core.mulberry32(Date.now() % 2147483647);
+    refreshAudience();
+    const { usedAt, who } = modalState;
+    const rng = Core.mulberry32(Core.randomSeed());
     const result = Core.selectAssignment({
       byTopic: index.byTopic, topics, count, targetMarks, includeEP, bands, rng,
-      plan: modalState.plan || null
+      plan: modalState.plan || null,
+      usedAt
     });
     if (!result.picked.length) {
       errorBox.hidden = false;
@@ -1684,8 +1839,8 @@
     }
     const groupName = modalState.groupName;
     closeModal();
-    if (ctx.toast) ctx.toast(`Group assignment saved for ${groupName}: ${record.questionIds.length} questions, ${record.totalMarks} marks`);
-    if (result.warnings.length && ctx.toast) ctx.toast(result.warnings[0].message, "error");
+    if (ctx.toast) ctx.toast(`Group assignment saved for ${groupName}: ${record.questionIds.length} questions, ${record.totalMarks} marks${freshToastNote(result, usedAt, who)}`);
+    if (result.warnings.length && ctx.toast) ctx.toast(result.warnings.map((w) => w.message).join(" "), "error");
     /* Distribution is the point of a group assignment: open the share
        panel straight away (WhatsApp to me / copy link). */
     const freshCtx = contexts.get(`${ctx.studentId}|${ctx.courseId}`) || ctx;
