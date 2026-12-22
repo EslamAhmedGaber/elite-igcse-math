@@ -163,11 +163,11 @@
   }
 
   function sessionLabel(session) {
-    return session === "MayJune" ? "May/June" : session;
+    return String(session || "").replace("MayJune", "May/June").replace(/A$/, " (A)");
   }
 
   function sessionOrder(session) {
-    return ({ Jan: 1, MayJune: 2, Oct: 3 })[session] || 9;
+    return ({ Jan: 1, JanA: 1.5, MayJune: 2, MayJuneA: 2.5, Oct: 3, OctA: 3.5 })[session] || 9;
   }
 
   function notePracticeHref(slug) {
@@ -250,7 +250,7 @@
       });
     }
     populateSelect(els.year, "All years", years);
-    populateSelect(els.session, "All sessions", ["Jan", "MayJune", "Oct"], (value) => value === "MayJune" ? "May/June" : value);
+    populateSelect(els.session, "All sessions", ["Jan", "MayJune", "Oct"], sessionLabel);
     populateSelect(els.marks, "All marks", marks, (value) => `${value} marks`);
   }
 
@@ -289,7 +289,7 @@
     const itemTopics = item.topics || [item.topic];
     if (filters.topic && !itemTopics.includes(filters.topic)) return false;
     if (filters.year && String(item.year) !== filters.year) return false;
-    if (filters.session && item.session !== filters.session) return false;
+    if (filters.session && String(item.session).replace(/A$/, "") !== filters.session) return false;
     if (filters.marks && String(item.marks) !== filters.marks) return false;
     if (filters.expertise && item.qNo < 6) return false;
     if (filters.mistakeOnly && !state.mistakes[item.id]) return false;

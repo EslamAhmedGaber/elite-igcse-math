@@ -36,7 +36,7 @@
     wma11: { topics: 13, questions: 189, papers: 19, glyph: "∫" },
     wma12: { topics: 12, questions: 190, papers: 19, glyph: "Σ" },
     wma13: { topics: 13, questions: 189, papers: 20, glyph: "eˣ" },
-    wme01: { topics: 10, questions: 154, papers: 20, glyph: "F" },
+    wme01: { topics: 10, questions: 208, papers: 27, glyph: "F" },
   };
 
   // Course structured data (schema.org) for Google, built from the same course + FACTS

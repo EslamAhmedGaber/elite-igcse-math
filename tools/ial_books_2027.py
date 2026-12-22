@@ -1,7 +1,7 @@
 """Elite IAL books, 2027 design (navy/gold): classified, expertise, past-paper and per-paper solution books.
 One builder for every IAL course; questions, solutions and figures come from the site's own data file.
 
-python tools/ial_books_2027.py wma11|wma12|wma13|wme01 [--papers-only]
+python tools/ial_books_2027.py wma11|wma12|wma13|wme01 [--papers-only|--books-only]
 """
 from __future__ import annotations
 
@@ -20,7 +20,7 @@ COURSES = {
     "wma11": {"code": "WMA11", "name": "Pure 1", "glyph": "&#8747;", "count": 189, "time": "1 h 30"},
     "wma12": {"code": "WMA12", "name": "Pure 2", "glyph": "&Sigma;", "count": 190, "time": "1 h 30"},
     "wma13": {"code": "WMA13", "name": "Pure 3", "glyph": "e&#739;", "count": 189, "time": "1 h 30"},
-    "wme01": {"code": "WME01", "name": "Mechanics 1", "glyph": "F", "count": 154, "time": "1 h 30"},
+    "wme01": {"code": "WME01", "name": "Mechanics 1", "glyph": "F", "count": 208, "time": "1 h 30"},
 }
 COURSE = {}
 TOPICS: list[str] = []
@@ -57,8 +57,9 @@ def site_data(course_id: str) -> dict:
     return out
 
 
-SESSIONS = {"Jan": 1, "MayJune": 2, "MayJuneR": 3, "Oct": 4}
-SESSION_NAMES = {"Jan": "January", "MayJune": "May/June", "MayJuneR": "May/June R", "Oct": "October"}
+SESSIONS = {"Jan": 1, "JanA": 1.5, "MayJune": 2, "MayJuneA": 2.5, "MayJuneR": 3, "Oct": 4, "OctA": 4.5}
+SESSION_NAMES = {"Jan": "January", "MayJune": "May/June", "MayJuneR": "May/June R", "Oct": "October",
+                 "JanA": "January (A)", "MayJuneA": "May/June (A)", "OctA": "October (A)"}
 
 
 def file_url(path: Path) -> str:
@@ -484,7 +485,8 @@ def main() -> None:
             items,
         ),
     ]
-    outputs.extend(build_single_paper_html(paper, paper_items) for paper, paper_items in paper_groups(items))
+    if "--books-only" not in sys.argv:
+        outputs.extend(build_single_paper_html(paper, paper_items) for paper, paper_items in paper_groups(items))
 
     for html_path, pdf_path in outputs:
         print_pdf(html_path, pdf_path)

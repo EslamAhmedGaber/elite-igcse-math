@@ -742,7 +742,7 @@
     wma11: { label: "IAL Pure 1 WMA11", family: "ial", global: "WMA11_QUESTIONS", script: "ial/wma11/wma11-data.js?v=20261020fig" },
     wma12: { label: "IAL Pure 2 WMA12", family: "ial", global: "WMA12_QUESTIONS", script: "ial/wma12/wma12-data.js?v=20261020fig" },
     wma13: { label: "IAL Pure 3 WMA13", family: "ial", global: "WMA13_QUESTIONS", script: "ial/wma13/wma13-data.js?v=wma13-20261205bank" },
-    wme01: { label: "IAL Mechanics 1 WME01", family: "ial", global: "WME01_QUESTIONS", script: "ial/wme01/wme01-data.js?v=20261205bank" }
+    wme01: { label: "IAL Mechanics 1 WME01", family: "ial", global: "WME01_QUESTIONS", script: "ial/wme01/wme01-data.js?v=20261222bank" }
   };
 
   const bankCache = new Map();   // courseId -> index (buildCourseIndex + solutions?)

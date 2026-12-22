@@ -20,7 +20,7 @@
   ];
 
   function sessionLabel(session) {
-    return session === "MayJune" ? "May/June" : session;
+    return String(session || "").replace("MayJune", "May/June").replace(/A$/, " (A)");
   }
 
   function resolveProgressCoursePack() {
@@ -581,7 +581,7 @@
       });
     }
     paperAttempts.forEach(rememberPaper);
-    const sessionOrder = { Jan: 1, May: 2, MayJune: 2, Jun: 3, Oct: 4, Nov: 5 };
+    const sessionOrder = { Jan: 1, JanA: 1.5, May: 2, MayJune: 2, MayJuneA: 2.5, Jun: 3, Oct: 4, OctA: 4.5, Nov: 5 };
     return [...map.values()].sort((a, b) => {
       const yearDiff = Number(b.year) - Number(a.year);
       if (yearDiff) return yearDiff;
@@ -916,7 +916,7 @@
     const extraYears = coursePack.trackerExtraYears || DEFAULT_TRACKER_EXTRA_YEARS;
     const extraPaperCodes = coursePack.trackerExtraPaperCodes || DEFAULT_TRACKER_EXTRA_PAPER_CODES;
     const years = uniqueSorted([...papers.map((paper) => paper.year), ...extraYears, currentYear]).sort((a, b) => Number(b) - Number(a));
-    const sessionOrder = ["Jan", "May", "MayJune", "Jun", "Oct", "Nov"];
+    const sessionOrder = ["Jan", "JanA", "May", "MayJune", "MayJuneA", "Jun", "Oct", "OctA", "Nov"];
     const sessions = uniqueSorted(papers.map((paper) => paper.session)).sort((a, b) => sessionOrder.indexOf(a) - sessionOrder.indexOf(b));
     const modularUnits = uniqueSorted(bankQuestions("all").map((question) => question.modular_force_unit));
     const codes = sortPaperCodes([...papers.map((paper) => paper.paperCode), ...modularUnits, ...extraPaperCodes]);
