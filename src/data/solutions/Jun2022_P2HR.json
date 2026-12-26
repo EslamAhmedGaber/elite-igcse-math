@@ -324,7 +324,7 @@
     "all::Jun2022_P2HR__Q16__p18-19__m03__Graphs-of-Functions": {
       "status": "checked",
       "checkedBy": "Dr Eslam Ahmed + Codex",
-      "updated": "2026-05-06T13:35:18",
+      "updated": "2026-12-26T14:00:00",
       "topicNote": "Corrected to Graphs of Functions.",
       "steps": [
         {
@@ -332,8 +332,8 @@
           "body": "\\[\ny=-2x+3\n\\]\nis a negative straight line with positive \\(y\\)-intercept, so it is **Graph C**."
         },
         {
-          "title": "Read the graph",
-          "body": "\\[\ny=\\frac1x\n\\]\nis the reciprocal graph in quadrants I and III, so it is **Graph B**."
+          "title": "Graph of the negative reciprocal",
+          "body": "For\n\\[\ny=-\\frac1x\n\\]\n\n\\(y\\) is positive when \\(x\\) is negative, and negative when \\(x\\) is positive. This is **Graph F**."
         },
         {
           "title": "has repeating branches with vertical",
@@ -344,7 +344,7 @@
           "body": "\\[\ny=(x+1)(x-1)(x-2)\n\\]\nis a positive cubic with three roots, so it is **Graph H**."
         }
       ],
-      "finalAnswer": "C, B, D, H."
+      "finalAnswer": "C, F, D, H."
     },
     "all::Jun2022_P2HR__Q22__p24-24__m04__Transformations-of-Graphs": {
       "status": "checked",

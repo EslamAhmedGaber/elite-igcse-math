@@ -276,7 +276,7 @@
     "all::Jan2021_P1H__Q13__p15-15__m03__Coordinate-Geometry": {
       "status": "checked",
       "checkedBy": "Dr Eslam Ahmed + Codex",
-      "updated": "2026-05-06T07:57:33",
+      "updated": "2026-12-26T14:00:00",
       "topicNote": "Coordinate geometry. The tag is correct.",
       "steps": [
         {
@@ -284,11 +284,11 @@
           "body": "(a) The gradient of \\(AB\\), where \\(A(5,8)\\) and \\(B(9,-4)\\), is\n\\[\n\\frac{-4-8}{9-5}=\\frac{-12}{4}=-3\n\\]"
         },
         {
-          "title": "Find the gradient",
-          "body": "(b) A line perpendicular to a line with gradient \\(-3\\) has gradient\n\\[\n\\frac13\n\\]"
+          "title": "(b) Perpendicular gradient",
+          "body": "(b) The line \\(y=-4x+5\\) has gradient \\(-4\\). Perpendicular gradients multiply to give \\(-1\\), so the gradient is\n\\[\n\\frac14\n\\]"
         }
       ],
-      "finalAnswer": "Gradient of \\(AB=-3\\), perpendicular gradient \\(\\frac13\\)."
+      "finalAnswer": "(a) \\(-3\\), (b) \\(\\frac14\\)."
     },
     "all::Jan2021_P1H__Q21__p24-24__m04__Transformations-of-Graphs": {
       "status": "checked",

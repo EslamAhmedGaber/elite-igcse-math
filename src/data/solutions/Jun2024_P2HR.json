@@ -255,31 +255,23 @@
     "all::Jun2024_P2HR__Q17__p19-19__m03__Functions": {
       "status": "checked",
       "checkedBy": "Dr Eslam Ahmed + Codex",
-      "updated": "2026-05-06T07:57:33",
+      "updated": "2026-12-26T14:00:00",
       "topicNote": "Functions. The tag is correct.",
       "steps": [
         {
-          "title": "Evaluate fraction",
-          "body": "\\[\nf(x)=\\frac{k}{2x-4},\\qquad g(x)=3x+1\n\\]"
+          "title": "Work out g(k)",
+          "body": "\\[\ng(k)=3k+1\n\\]"
         },
         {
-          "title": "Given",
-          "body": "Given\n\\[\nfg(k)=2\n\\]"
+          "title": "Put it into f",
+          "body": "Replace every \\(x\\) in \\(f(x)=\\frac{x}{2x-4}\\) by \\(3k+1\\):\n\\[\nfg(k)=\\frac{3k+1}{2(3k+1)-4}=\\frac{3k+1}{6k-2}\n\\]"
         },
         {
-          "title": "This means",
-          "body": "This means\n\\[\nf(g(k))=2\n\\]"
-        },
-        {
-          "title": "Calculate value",
-          "body": "Now\n\\[\ng(k)=3k+1\n\\]"
-        },
-        {
-          "title": "Evaluate fraction",
-          "body": "So\n\\[\nf(g(k))=\\frac{k}{2(3k+1)-4}=\\frac{k}{6k-2}\n\\]\n\n\\[\n\\frac{k}{6k-2}=2\n\\]\n\n\\[\nk=12k-4\n\\]\n\n\\[\n11k=4\n\\]\n\n\\[\nk=\\frac{4}{11}\n\\]"
+          "title": "Solve the equation",
+          "body": "\\[\n\\frac{3k+1}{6k-2}=2\n\\]\n\n\\[\n3k+1=12k-4\n\\]\n\n\\[\n9k=5\n\\]\n\n\\[\nk=\\frac59\n\\]"
         }
       ],
-      "finalAnswer": "\\(k=\\frac{4}{11}\\)."
+      "finalAnswer": "\\(k=\\frac59\\)."
     },
     "all::Jun2024_P2HR__Q21__p23-23__m04__Coordinate-Geometry": {
       "status": "checked",

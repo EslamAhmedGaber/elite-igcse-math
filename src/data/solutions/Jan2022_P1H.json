@@ -239,12 +239,12 @@
     "all::Jan2022_P1H__Q06__p07-07__m05__Factorising": {
       "status": "checked",
       "checkedBy": "Dr Eslam Ahmed + Codex",
-      "updated": "2026-05-06T02:49:46",
+      "updated": "2026-12-26T14:00:00",
       "topicNote": "Factorising. The tag is correct.",
       "steps": [
         {
           "title": "(a)",
-          "body": "(a)\n\\[\n5x-7<2\n\\]\n\n\\[\n5x<9\n\\]\n\n\\[\nx<\\frac95\n\\]"
+          "body": "(a)\n\\[\n5x-7\\leq2\n\\]\n\n\\[\n5x\\leq9\n\\]\n\n\\[\nx\\leq\\frac95\n\\]"
         },
         {
           "title": "(b)(i)",
@@ -255,7 +255,7 @@
           "body": "(b)(ii) \\(y=7\\) or \\(y=-5\\)."
         }
       ],
-      "finalAnswer": "(a) \\(x<\\frac95\\), (b)(i) \\((y-7)(y+5)\\), (b)(ii) \\(y=7\\) or \\(y=-5\\)"
+      "finalAnswer": "(a) \\(x\\leq\\frac95\\), (b)(i) \\((y-7)(y+5)\\), (b)(ii) \\(y=7\\) or \\(y=-5\\)"
     },
     "all::Jan2022_P1H__Q20__p21-21__m04__Completing-the-Square": {
       "status": "checked",
@@ -318,7 +318,7 @@
     "all::Jan2022_P1H__Q10__p10-10__m03__Coordinate-Geometry": {
       "status": "checked",
       "checkedBy": "Dr Eslam Ahmed + Codex",
-      "updated": "2026-05-06T07:57:33",
+      "updated": "2026-12-26T14:00:00",
       "topicNote": "Coordinate geometry. The tag is correct.",
       "steps": [
         {
@@ -330,11 +330,11 @@
           "body": "So the gradient is\n\\[\n-\\frac72\n\\]"
         },
         {
-          "title": "Evaluate fraction",
-          "body": "For the x-axis, \\(y=0\\):\n\\[\n2(0)+7x=10\n\\]\n\n\\[\nx=\\frac{10}{7}\n\\]"
+          "title": "(b) Crossing the y-axis",
+          "body": "(b) On the \\(y\\)-axis, \\(x=0\\):\n\\[\n2y=10\n\\]\n\n\\[\ny=5\n\\]"
         }
       ],
-      "finalAnswer": "Gradient \\(-\\frac72\\), and x-axis intersection \\(\\left(\\frac{10}{7},0\\right)\\)."
+      "finalAnswer": "(a) \\(-\\frac72\\), (b) \\((0,5)\\)."
     },
     "all::Jan2022_P1H__Q23__p26-26__m02__Transformations-of-Graphs": {
       "status": "checked",

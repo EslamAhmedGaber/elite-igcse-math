@@ -352,48 +352,44 @@
     "all::Jun2025_P1H__Q19__p18-18__m02__Transformations-of-Graphs": {
       "status": "checked",
       "checkedBy": "Dr Eslam Ahmed + Codex",
-      "updated": "2026-05-06T12:16:55",
+      "updated": "2026-12-26T14:00:00",
       "topicNote": "Correct. This is transforming graph coordinates.",
       "steps": [
         {
-          "title": "The minimum point of is",
-          "body": "The minimum point of \\(y=f(x)\\) is\n\\[\n(8,12)\n\\]"
+          "title": "(i) y = f(x) + 3",
+          "body": "(i) The graph moves up by \\(3\\), so the \\(y\\)-coordinate increases by \\(3\\):\n\\[\n(8,-12)\\to(8,-9)\n\\]"
         },
         {
-          "title": "Read the graph",
-          "body": "For\n\\[\ny=f(x)+5\n\\]\nthe graph moves up by 5:\n\\[\n(8,12)\\to(8,17)\n\\]"
-        },
-        {
-          "title": "Read the graph",
-          "body": "For\n\\[\ny=f(2x)\n\\]\nthe graph is horizontally compressed by scale factor \\(\\frac12\\), so the \\(x\\)-coordinate is halved:\n\\[\n(8,12)\\to(4,12)\n\\]"
+          "title": "(ii) y = f(2x)",
+          "body": "(ii) The \\(x\\)-coordinate is halved and the \\(y\\)-coordinate does not change:\n\\[\n(8,-12)\\to(4,-12)\n\\]"
         }
       ],
-      "finalAnswer": "(i) \\((8,17)\\) and (ii) \\((4,12)\\)."
+      "finalAnswer": "(i) \\((8,-9)\\), (ii) \\((4,-12)\\)."
     },
     "all::Jun2025_P1H__Q03__p05-05__m04__Angles-in-Polygons-and-Parallel-Lines": {
       "status": "checked",
       "checkedBy": "Dr Eslam Ahmed + Codex",
-      "updated": "2026-05-06T12:59:49",
+      "updated": "2026-12-26T14:00:00",
       "topicNote": "Angles in Polygons & Parallel Lines. The tag is correct.",
       "steps": [
         {
-          "title": "Find the gradient",
+          "title": "Angles at point B",
           "body": "Angles around point \\(B\\) add to \\(360^\\circ\\)."
         },
         {
-          "title": "The interior angle of the",
-          "body": "The interior angle of the regular polygon is\n\\[\n360^\\circ-140^\\circ-50^\\circ=170^\\circ\n\\]"
+          "title": "Interior angle",
+          "body": "\\[\n\\angle ABC=360^\\circ-148^\\circ-50^\\circ=162^\\circ\n\\]"
         },
         {
-          "title": "Find the gradient",
-          "body": "So the exterior angle is\n\\[\n180^\\circ-170^\\circ=10^\\circ\n\\]"
+          "title": "Exterior angle",
+          "body": "\\[\n180^\\circ-162^\\circ=18^\\circ\n\\]"
         },
         {
-          "title": "Find the gradient",
-          "body": "For a regular polygon,\n\\[\nn=\\frac{360}{10}=36\n\\]"
+          "title": "Number of sides",
+          "body": "\\[\nn=\\frac{360}{18}=20\n\\]"
         }
       ],
-      "finalAnswer": "\\(n=36\\)."
+      "finalAnswer": "\\(n=20\\)."
     },
     "all::Jun2025_P1H__Q09__p10-10__m05__Area-and-Perimeter": {
       "status": "checked",

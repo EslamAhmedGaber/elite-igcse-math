@@ -67,7 +67,7 @@
     "all::Nov2021_P1H__Q13__p13-13__m03__Rounding-Estimation-and-Bounds": {
       "status": "checked",
       "checkedBy": "Dr Eslam Ahmed + Codex",
-      "updated": "2026-05-06T01:57:17",
+      "updated": "2026-12-26T14:00:00",
       "topicNote": "Rounding, Estimation and Bounds. The tag is correct; sine rule is used inside the bounds calculation.",
       "steps": [
         {
@@ -75,15 +75,15 @@
           "body": "Using the sine rule,\n\n\\[\n\\frac{YZ}{\\sin X}=\\frac{XZ}{\\sin Y}\n\\]"
         },
         {
-          "title": "Find upper bound",
-          "body": "For the upper bound of \\(YZ\\):\n\n\\[\nXZ<16.5,\\quad X<25.5^\\circ,\\quad Y<135^\\circ\n\\]\n\n\\[\nYZ_{\\text{upper}}=\\frac{16.5\\sin 25.5^\\circ}{\\sin 135^\\circ}=10.0457\\ldots\n\\]"
+          "title": "Choose the bounds",
+          "body": "\\(XZ\\) is between \\(15.5\\) and \\(16.5\\), \\(X\\) is between \\(125^\\circ\\) and \\(135^\\circ\\), and \\(Y\\) is between \\(24.5^\\circ\\) and \\(25.5^\\circ\\).\n\n\\(X\\) is obtuse, so \\(\\sin X\\) is largest when \\(X=125^\\circ\\). For the upper bound of \\(YZ\\), use the largest \\(XZ\\), the largest \\(\\sin X\\) and the smallest \\(\\sin Y\\)."
         },
         {
-          "title": "Use trigonometry",
-          "body": "Correct to one decimal place,\n\n\\[\n10.0457\\ldots\\approx 10.0\n\\]"
+          "title": "Find the upper bound",
+          "body": "\\[\nYZ=\\frac{16.5\\times\\sin125^\\circ}{\\sin24.5^\\circ}=32.59\\ldots\n\\]"
         }
       ],
-      "finalAnswer": "\\(10.0\\) cm"
+      "finalAnswer": "\\(32.6\\) cm"
     },
     "all::Nov2021_P1H__Q01__p03-03__m03__Expanding-Brackets": {
       "status": "checked",
@@ -437,7 +437,7 @@
     "all::Nov2021_P1H__Q03__p04-04__m04__Probability-Toolkit": {
       "status": "checked",
       "checkedBy": "Dr Eslam Ahmed + Codex",
-      "updated": "2026-05-06T17:15:57",
+      "updated": "2026-12-26T14:00:00",
       "topicNote": "Corrected to Probability Toolkit.",
       "steps": [
         {
@@ -445,15 +445,15 @@
           "body": "(a) Let the number of white fish be \\(w\\).\n\n\\[\n\\frac{w}{54}=\\frac49\n\\]\n\n\\[\nw=54\\times\\frac49=24\n\\]"
         },
         {
-          "title": "(b) There are still 54",
-          "body": "(b) There are still 54 fish, and now\n\n\\[\n\\frac{\\text{white fish}}{54}=\\frac12\n\\]\n\n\\[\n\\text{white fish}=27\n\\]"
+          "title": "(b) Red fish do not change",
+          "body": "(b) There are \\(54-24=30\\) red fish, and this number does not change."
         },
         {
-          "title": "Jeevan added",
-          "body": "Jeevan added\n\n\\[\n27-24=3\n\\]"
+          "title": "White and red are now equal",
+          "body": "The probability of white is now \\(\\frac12\\), so there are also \\(30\\) white fish:\n\\[\n30-24=6\n\\]"
         }
       ],
-      "finalAnswer": "(a) \\(24\\) white fish, (b) \\(3\\) white fish."
+      "finalAnswer": "(a) \\(24\\) white fish, (b) \\(6\\) white fish."
     },
     "all::Nov2021_P1H__Q15__p16-17__m08__Probability-Diagrams-Venn-and-Tree-Diagrams": {
       "status": "checked",

@@ -588,33 +588,31 @@
     "all::May2021_P1H__Q18__p16-17__m05__Histograms": {
       "status": "checked",
       "checkedBy": "Dr Eslam Ahmed + Codex",
-      "updated": "2026-05-06T18:13:48",
+      "updated": "2026-12-26T14:00:00",
       "topicNote": "Histograms. The tag is correct.",
       "steps": [
         {
-          "title": "Use histogram",
-          "body": "The \\(0\\le d<10\\) class has frequency \\(40\\), so its density is\n\n\\[\n\\frac{40}{10}=4\n\\]"
+          "title": "Find the scale",
+          "body": "The \\(0\\le d<10\\) class has frequency \\(40\\), so its frequency density is\n\\[\n\\frac{40}{10}=4\n\\]\n\nIts bar is \\(20\\) small squares high, so \\(5\\) small squares is a frequency density of \\(1\\)."
         },
         {
-          "title": "Use histogram",
-          "body": "From the histogram, the missing frequencies are\n\n\\[\n10\\le d<15:\\ 35,\\qquad 15\\le d<20:\\ 40,\\qquad 20\\le d<30:\\ 60\n\\]",
-          "figures": [
-            {
-              "src": "assets/solution-diagrams/igcse/May2021_P1H__Q18__p16-17__m05__Histograms.png",
-              "alt": "Histogram"
-            }
-          ]
+          "title": "(a) Missing frequencies",
+          "body": "(a) The other bars have densities \\(7\\), \\(7.8\\) and \\(5.6\\). Frequency = width \\(\\times\\) frequency density:\n\\[\n5\\times7=35,\\qquad 5\\times7.8=39,\\qquad 10\\times5.6=56\n\\]"
         },
         {
-          "title": "Together with the table",
-          "body": "Together with the table:\n\n\\[\n40+35+40+60+30=205\n\\]"
+          "title": "(b) Missing bar",
+          "body": "(b) For \\(30\\le d<60\\), the frequency density is\n\\[\n\\frac{30}{30}=1\n\\]"
         },
         {
-          "title": "Use histogram",
-          "body": "For \\(d>25\\):\n\n\\[\n5(6)+30=60\n\\]\n\n\\[\nP(d>25)=\\frac{60}{205}=\\frac{12}{41}\n\\]"
+          "title": "(c) Total number of people",
+          "body": "(c)\n\\[\n40+35+39+56+30=200\n\\]"
+        },
+        {
+          "title": "Distance greater than 25 km",
+          "body": "Half of the \\(20\\le d<30\\) class is greater than \\(25\\) km:\n\\[\n\\frac{56}{2}+30=58\n\\]\n\n\\[\nP(d>25)=\\frac{58}{200}=\\frac{29}{100}\n\\]"
         }
       ],
-      "finalAnswer": "completed frequencies \\(35,40,60\\), missing histogram density \\(1\\), and probability \\(\\frac{12}{41}\\)."
+      "finalAnswer": "(a) \\(35,\\ 39,\\ 56\\), (b) bar from \\(30\\) to \\(60\\) with frequency density \\(1\\), (c) \\(\\frac{29}{100}\\)."
     },
     "all::May2021_P1H__Q06__p07-07__m05__Probability-Toolkit": {
       "status": "checked",

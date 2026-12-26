@@ -17,23 +17,27 @@
     "all::May2025_4WM1HR__Q03__p04-04__m05__Probability-Toolkit": {
       "status": "checked",
       "checkedBy": "Dr Eslam Ahmed + Codex",
-      "updated": "2026-05-16T08:42:24",
+      "updated": "2026-12-26T14:00:00",
       "topicNote": "Probability Toolkit. The tag is correct.",
       "steps": [
         {
-          "title": "Let the yellow probability be",
-          "body": "Let the yellow probability be \\(x\\). Then the red probability is \\(4x\\).\n\n\\[\n0.12+0.20+0.30+4x+x=1\n\\]\n\n\\[\n5x=0.38\n\\]\n\n\\[\nx=0.076\n\\]"
+          "title": "(a) Add the probabilities",
+          "body": "(a)\n\\[\n0.12+0.20+0.38=0.7\n\\]"
         },
         {
-          "title": "Calculate probability",
-          "body": "So\n\n\\[\nP(\\text{red})=4x=0.304\n\\]\n\n\\[\nP(\\text{blue, green or purple})=0.12+0.20+0.30=0.62\n\\]"
+          "title": "(b) Find x",
+          "body": "(b) The probabilities add to \\(1\\):\n\\[\n0.7+4x+x=1\n\\]\n\n\\[\n5x=0.3\n\\]\n\n\\[\nx=0.06\n\\]"
         },
         {
-          "title": "Expected red",
-          "body": "Expected red:\n\n\\[\n350\\times 0.304=106.4\n\\]"
+          "title": "Probability of red",
+          "body": "\\[\n4x=4\\times0.06=0.24\n\\]"
+        },
+        {
+          "title": "Expected number of reds",
+          "body": "\\[\n350\\times0.24=84\n\\]"
         }
       ],
-      "finalAnswer": "\\(0.62\\), and about \\(106\\)."
+      "finalAnswer": "(a) \\(0.7\\), (b) \\(84\\)."
     },
     "all::May2025_4WM1HR__Q04__p05-05__m04__Algebra-Toolkit": {
       "status": "checked",
@@ -315,7 +319,7 @@
     "all::May2025_4WM1HR__Q09__p10-10__m07__Factorising": {
       "status": "checked",
       "checkedBy": "Dr Eslam Ahmed + Codex",
-      "updated": "2026-05-16T09:00:28",
+      "updated": "2026-12-26T14:00:00",
       "topicNote": "",
       "steps": [
         {
@@ -323,8 +327,8 @@
           "body": "(a)\n\\[\n(5k^3n^4)^2=25k^6n^8\n\\]"
         },
         {
-          "title": "(b)",
-          "body": "(b)\n\\[\n12m^2y^4+18m^3y^3=6m^2y^3(2y+3m)\n\\]"
+          "title": "(b) Factorise fully",
+          "body": "(b) The highest common factor is \\(6m^2y\\):\n\\[\n12m^2y^4+18m^3y=6m^2y(2y^3+3m)\n\\]"
         },
         {
           "title": "(c)",
@@ -335,7 +339,7 @@
           "body": "So\n\\[\nx=6 \\quad \\text{or} \\quad x=7\n\\]"
         }
       ],
-      "finalAnswer": "\\(25k^6n^8\\), \\(6m^2y^3(2y+3m)\\), \\((x-6)(x-7)\\), \\(x=6,7\\)."
+      "finalAnswer": "(a) \\(25k^6n^8\\), (b) \\(6m^2y(2y^3+3m)\\), (c)(i) \\((x-6)(x-7)\\), (c)(ii) \\(x=6\\) or \\(x=7\\)."
     },
     "all::May2025_4WM1HR__Q10__p11-11__m05__Standard-Compound-Units": {
       "status": "checked",
@@ -475,7 +479,7 @@
     "all::May2025_4WM1HR__Q21__p23-23__m03__Standard-Compound-Units": {
       "status": "checked",
       "checkedBy": "Dr Eslam Ahmed + Codex",
-      "updated": "2026-05-16T09:00:28",
+      "updated": "2026-12-26T14:00:00",
       "topicNote": "",
       "steps": [
         {
@@ -483,11 +487,11 @@
           "body": "The interval \\(10\\) to \\(25\\) has width \\(15\\) and frequency \\(60\\), so its frequency density is\n\n\\[\n\\frac{60}{15}=4\n\\]"
         },
         {
-          "title": "Use histogram",
-          "body": "Using that scale from the histogram:\n\n\\[\n35\\text{ to }40: 5\\times 1=5\n\\]\n\n\\[\n40\\text{ to }70: 30\\times 0.75=22.5\n\\]\n\n\\[\n5+22.5=27.5\n\\]"
+          "title": "Members over 35",
+          "body": "This bar is \\(40\\) small squares high, so \\(10\\) small squares is a frequency density of \\(1\\).\n\nThe \\(30\\) to \\(40\\) bar has density \\(1\\), and the \\(40\\) to \\(70\\) bar has density \\(0.7\\):\n\\[\n35\\text{ to }40:\\ 5\\times1=5\n\\]\n\n\\[\n40\\text{ to }70:\\ 30\\times0.7=21\n\\]\n\n\\[\n5+21=26\n\\]"
         }
       ],
-      "finalAnswer": "about \\(28\\) members."
+      "finalAnswer": "\\(26\\) members."
     },
     "all::May2025_4WM1HR__Q23__p26-27__m05__Algebra-Toolkit": {
       "status": "checked",
@@ -534,7 +538,7 @@
     "expertise::May2025_4WM1HR__Q21__p23-23__m03__Standard-Compound-Units": {
       "status": "checked",
       "checkedBy": "Dr Eslam Ahmed + Codex",
-      "updated": "2026-05-16T09:00:28",
+      "updated": "2026-12-26T14:00:00",
       "topicNote": "",
       "steps": [
         {
@@ -542,11 +546,11 @@
           "body": "The interval \\(10\\) to \\(25\\) has width \\(15\\) and frequency \\(60\\), so its frequency density is\n\n\\[\n\\frac{60}{15}=4\n\\]"
         },
         {
-          "title": "Use histogram",
-          "body": "Using that scale from the histogram:\n\n\\[\n35\\text{ to }40: 5\\times 1=5\n\\]\n\n\\[\n40\\text{ to }70: 30\\times 0.75=22.5\n\\]\n\n\\[\n5+22.5=27.5\n\\]"
+          "title": "Members over 35",
+          "body": "This bar is \\(40\\) small squares high, so \\(10\\) small squares is a frequency density of \\(1\\).\n\nThe \\(30\\) to \\(40\\) bar has density \\(1\\), and the \\(40\\) to \\(70\\) bar has density \\(0.7\\):\n\\[\n35\\text{ to }40:\\ 5\\times1=5\n\\]\n\n\\[\n40\\text{ to }70:\\ 30\\times0.7=21\n\\]\n\n\\[\n5+21=26\n\\]"
         }
       ],
-      "finalAnswer": "about \\(28\\) members."
+      "finalAnswer": "\\(26\\) members."
     },
     "expertise::May2025_4WM1HR__Q23__p26-27__m05__Algebra-Toolkit": {
       "status": "checked",

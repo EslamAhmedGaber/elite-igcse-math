@@ -323,7 +323,7 @@
     "all::Jun2023_P2H__Q18__p18-18__m03__Graphs-of-Functions": {
       "status": "checked",
       "checkedBy": "Dr Eslam Ahmed + Codex",
-      "updated": "2026-05-06T17:15:57",
+      "updated": "2026-12-26T14:00:00",
       "topicNote": "Corrected to Graphs of Functions.",
       "steps": [
         {
@@ -331,15 +331,15 @@
           "body": "\\[\ny=\\sin x\n\\]\nis the periodic sine-shaped graph, so it is **Graph C**."
         },
         {
-          "title": "Read the graph",
-          "body": "\\[\ny=\\frac{3}{x}\n\\]\nis the positive reciprocal graph, so it is **Graph B**."
+          "title": "Graph of the negative reciprocal",
+          "body": "For\n\\[\ny=-\\frac3x\n\\]\n\n\\(y\\) is positive when \\(x\\) is negative, and negative when \\(x\\) is positive. This is **Graph F**."
         },
         {
           "title": "Find turning point",
           "body": "\\[\ny=4x^3-5x\n\\]\nis a cubic graph with two turning points, so it is **Graph A**."
         }
       ],
-      "finalAnswer": "\\(C,\\ B,\\ A\\)."
+      "finalAnswer": "C, F, A."
     },
     "all::Jun2023_P2H__Q09__p09-09__m03__Standard-and-Compound-Units": {
       "status": "checked",

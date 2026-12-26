@@ -293,27 +293,23 @@
     "all::Jan2020_P1H__Q10__p12-12__m03__Graphing-Inequalities": {
       "status": "checked",
       "checkedBy": "Dr Eslam Ahmed + Codex",
-      "updated": "2026-05-06T12:16:55",
+      "updated": "2026-12-26T14:00:00",
       "topicNote": "Correct. This is identifying inequalities from a shaded region.",
       "steps": [
         {
-          "title": "The shaded region is left",
-          "body": "The shaded region is left of the \\(y\\)-axis:\n\\[\nx\\leq0\n\\]"
+          "title": "The vertical boundary",
+          "body": "The region is to the right of the vertical line \\(x=-1\\):\n\\[\nx\\geq-1\n\\]"
         },
         {
-          "title": "It is below the line",
-          "body": "It is below the line through \\((0,4)\\) and \\((4,0)\\):\n\\[\ny\\leq -x+4\n\\]"
+          "title": "The sloping line through (0, 4)",
+          "body": "It is below the line through \\((0,4)\\) and \\((4,0)\\), which is \\(x+y=4\\):\n\\[\nx+y\\leq4\n\\]"
         },
         {
-          "title": "It is above the line",
-          "body": "It is above the line\n\\[\ny=\\frac13x-2\n\\]"
-        },
-        {
-          "title": "Evaluate fraction",
-          "body": "So\n\\[\ny\\geq \\frac13x-2\n\\]"
+          "title": "The given line",
+          "body": "It is above the line \\(y=\\frac13x-2\\):\n\\[\ny\\geq\\frac13x-2\n\\]"
         }
       ],
-      "finalAnswer": "\\(x\\leq0\\), \\(y\\leq -x+4\\), \\(y\\geq \\frac13x-2\\)."
+      "finalAnswer": "\\(x\\geq-1\\), \\(x+y\\leq4\\), \\(y\\geq\\frac13x-2\\)."
     },
     "all::Jan2020_P1H__Q15__p18-19__m08__Differentiation": {
       "status": "checked",
@@ -410,7 +406,7 @@
     "all::Jan2020_P1H__Q14__p17-17__m05__Sine-Cosine-Rule-and-Area-of-Triangles": {
       "status": "checked",
       "checkedBy": "Dr Eslam Ahmed + Codex",
-      "updated": "2026-05-06T17:15:57",
+      "updated": "2026-12-26T14:00:00",
       "topicNote": "Sine, Cosine Rule & Area of Triangles. The tag is correct.",
       "steps": [
         {
@@ -426,7 +422,7 @@
           "body": "(b) In triangle \\(EFG\\),\n\n\\[\nEG^2=9.3^2+14.7^2-2(9.3)(14.7)\\cos106^\\circ\n\\]\n\n\\[\nEG=19.440\\ldots\n\\]"
         }
       ],
-      "finalAnswer": "\\(19.4\\text{ cm}\\)."
+      "finalAnswer": "(a) \\(131\\text{ cm}^2\\), (b) \\(19.4\\text{ cm}\\)."
     },
     "all::Jan2020_P1H__Q19__p23-23__m04__3D-Pythagoras-and-Trigonometry": {
       "status": "checked",

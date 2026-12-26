@@ -407,7 +407,7 @@
     "all::Nov2023_P1H__Q21__p24-24__m05__Volume-and-Surface-Area": {
       "status": "checked",
       "checkedBy": "Dr Eslam Ahmed + Codex",
-      "updated": "2026-05-06T07:04:07",
+      "updated": "2026-12-26T14:00:00",
       "topicNote": "Correct.",
       "steps": [
         {
@@ -435,15 +435,15 @@
           "body": "Area of triangle \\(DEF\\):\n\n\\[\n\\frac{1}{2}(14)(14\\sqrt3)=98\\sqrt3\n\\]"
         },
         {
-          "title": "The length of the prism",
-          "body": "The length of the prism is\n\n\\[\nAD=53\n\\]"
+          "title": "Find the length of the prism",
+          "body": "The length of the prism is \\(AF\\). Triangle \\(AFD\\) has a right angle at \\(F\\):\n\\[\nAF^2=53^2-28^2=2025\n\\]\n\n\\[\nAF=45\n\\]"
         },
         {
           "title": "Volume of the prism",
-          "body": "Volume of the prism:\n\n\\[\n98\\sqrt3\\times 53\n\\]\n\n\\[\n=5194\\sqrt3\n\\]\n\n\\[\n=8996.2719\\ldots\n\\]"
+          "body": "\\[\n98\\sqrt3\\times45=4410\\sqrt3=7638.3\\ldots\n\\]"
         }
       ],
-      "finalAnswer": "\\(\\boxed{8996\\text{ cm}^3}\\)"
+      "finalAnswer": "\\(7638\\text{ cm}^3\\)"
     },
     "all::Nov2023_P1H__Q23__p26-27__m05__Area-and-Volume-of-Similar-Shapes": {
       "status": "checked",
@@ -668,7 +668,7 @@
     "expertise::Nov2023_P1H__Q21__p24-24__m05__Volume-and-Surface-Area": {
       "status": "checked",
       "checkedBy": "Dr Eslam Ahmed + Codex",
-      "updated": "2026-05-05",
+      "updated": "2026-12-26T14:00:00",
       "topicNote": "Correct.",
       "steps": [
         {
@@ -696,15 +696,15 @@
           "body": "Area of triangle \\(DEF\\):\n\n\\[\n\\frac{1}{2}(14)(14\\sqrt3)=98\\sqrt3\n\\]"
         },
         {
-          "title": "The length of the prism",
-          "body": "The length of the prism is\n\n\\[\nAD=53\n\\]"
+          "title": "Find the length of the prism",
+          "body": "The length of the prism is \\(AF\\). Triangle \\(AFD\\) has a right angle at \\(F\\):\n\\[\nAF^2=53^2-28^2=2025\n\\]\n\n\\[\nAF=45\n\\]"
         },
         {
           "title": "Volume of the prism",
-          "body": "Volume of the prism:\n\n\\[\n98\\sqrt3\\times 53\n\\]\n\n\\[\n=5194\\sqrt3\n\\]\n\n\\[\n=8996.2719\\ldots\n\\]"
+          "body": "\\[\n98\\sqrt3\\times45=4410\\sqrt3=7638.3\\ldots\n\\]"
         }
       ],
-      "finalAnswer": "\\(\\boxed{8996\\text{ cm}^3}\\)"
+      "finalAnswer": "\\(7638\\text{ cm}^3\\)"
     },
     "expertise::Nov2023_P1H__Q23__p26-27__m05__Area-and-Volume-of-Similar-Shapes": {
       "status": "checked",

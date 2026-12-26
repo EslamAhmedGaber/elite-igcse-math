@@ -445,31 +445,27 @@
     "all::Jan2020_P2H__Q13__p13-13__m04__Circle-Theorems": {
       "status": "checked",
       "checkedBy": "Dr Eslam Ahmed + Codex",
-      "updated": "2026-05-06T12:59:49",
+      "updated": "2026-12-26T14:00:00",
       "topicNote": "Circle Theorems. The tag is correct.",
       "steps": [
         {
-          "title": "Use trigonometry",
-          "body": "Since \\(AD\\) is a diameter,\n\\[\n\\angle ABD=90^\\circ\n\\]"
+          "title": "Angles in the same segment",
+          "body": "Angles in the same segment are equal, on chord \\(CD\\):\n\\[\n\\angle CAD=\\angle CBD=28^\\circ\n\\]"
         },
         {
-          "title": "Given",
-          "body": "Given\n\\[\n\\angle CBD=28^\\circ\n\\]"
+          "title": "Angle in a semicircle",
+          "body": "\\(AD\\) is a diameter, and the angle in a semicircle is \\(90^\\circ\\):\n\\[\n\\angle ACD=90^\\circ\n\\]"
         },
         {
-          "title": "Use trigonometry",
-          "body": "So\n\\[\n\\angle ABC=90^\\circ-28^\\circ=62^\\circ\n\\]"
+          "title": "Angles in triangle ACD",
+          "body": "Angles in a triangle add to \\(180^\\circ\\):\n\\[\n\\angle ADC=180^\\circ-90^\\circ-28^\\circ=62^\\circ\n\\]"
         },
         {
-          "title": "Opposite angles in a cyclic",
-          "body": "Opposite angles in a cyclic quadrilateral add to \\(180^\\circ\\):\n\\[\n\\angle ADC=180^\\circ-62^\\circ=118^\\circ\n\\]"
-        },
-        {
-          "title": "Use trigonometry",
-          "body": "At \\(D\\),\n\\[\n\\angle ADC=\\angle BDA+\\angle BDC\n\\]\n\n\\[\n118^\\circ=32^\\circ+\\angle BDC\n\\]\n\n\\[\n\\angle BDC=86^\\circ\n\\]"
+          "title": "Find angle BDC",
+          "body": "\\[\n\\angle BDC=62^\\circ-32^\\circ=30^\\circ\n\\]"
         }
       ],
-      "finalAnswer": "\\(86^\\circ\\)."
+      "finalAnswer": "\\(30^\\circ\\)."
     },
     "all::Jan2020_P2H__Q11__p11-11__m05__Area-and-Perimeter": {
       "status": "checked",

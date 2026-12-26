@@ -335,12 +335,12 @@
     "all::Jan2022_P2H__Q13__p15-15__m03__Graphing-Inequalities": {
       "status": "checked",
       "checkedBy": "Dr Eslam Ahmed + Codex",
-      "updated": "2026-05-06T12:16:55",
+      "updated": "2026-12-26T14:00:00",
       "topicNote": "Correct. This is identifying inequalities from a shaded region.",
       "steps": [
         {
-          "title": "The region is to the",
-          "body": "The region is to the right of the \\(y\\)-axis:\n\\[\nx\\geq0\n\\]"
+          "title": "The vertical boundary",
+          "body": "The region is to the right of the vertical line \\(x=-1\\):\n\\[\nx\\geq-1\n\\]"
         },
         {
           "title": "It is above the line",
@@ -351,7 +351,7 @@
           "body": "It is below the line\n\\[\nx+2y=8\n\\]\nso\n\\[\nx+2y\\leq8\n\\]"
         }
       ],
-      "finalAnswer": "\\(x\\geq0\\), \\(y\\geq x\\), \\(x+2y\\leq8\\)."
+      "finalAnswer": "\\(x\\geq-1\\), \\(y\\geq x\\), \\(x+2y\\leq8\\)."
     },
     "all::Jan2022_P2H__Q24__p26-26__m05__Differentiation": {
       "status": "checked",
@@ -510,23 +510,23 @@
     "all::Jan2022_P2H__Q14__p16-16__m03__Right-Angled-Triangles-Pythagoras-and-Trigonometry": {
       "status": "checked",
       "checkedBy": "Dr Eslam Ahmed + Codex",
-      "updated": "2026-05-06T13:35:18",
+      "updated": "2026-12-26T14:00:00",
       "topicNote": "Right-Angled Triangles - Pythagoras & Trigonometry. The tag is correct.",
       "steps": [
         {
-          "title": "Use trigonometry",
-          "body": "The horizontal distance is \\(12\\text{ m}\\) and the zip wire is \\(13\\text{ m}\\)."
+          "title": "Use the smallest angle",
+          "body": "The least height of \\(AB\\) comes from the smallest angle, \\(x=5^\\circ\\). The horizontal distance is \\(12\\) m."
         },
         {
-          "title": "Vertical difference",
-          "body": "Vertical difference:\n\\[\n\\sqrt{13^2-12^2}=5\n\\]"
+          "title": "Find the vertical drop",
+          "body": "\\[\n\\tan5^\\circ=\\frac{\\text{drop}}{12}\n\\]\n\n\\[\n\\text{drop}=12\\tan5^\\circ=1.0498\\ldots\n\\]"
         },
         {
-          "title": "Use trigonometry",
-          "body": "Since the shorter post is \\(2.6\\text{ m}\\),\n\\[\nAB=2.6+5=7.6\n\\]"
+          "title": "Add the height of CD",
+          "body": "\\[\nAB=2.6+1.0498\\ldots=3.6498\\ldots\n\\]"
         }
       ],
-      "finalAnswer": "\\(7.60\\text{ m}\\)."
+      "finalAnswer": "\\(3.65\\text{ m}\\)."
     },
     "all::Jan2022_P2H__Q23__p25-25__m06__Sine-Cosine-Rule-and-Area-of-Triangles": {
       "status": "checked",

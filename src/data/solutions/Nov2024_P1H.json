@@ -222,31 +222,31 @@
     "all::Nov2024_P1H__Q19__p20-20__m05__Sequences": {
       "status": "checked",
       "checkedBy": "Dr Eslam Ahmed + Codex",
-      "updated": "2026-05-06T07:57:33",
+      "updated": "2026-12-26T14:00:00",
       "topicNote": "Sequences. The tag is correct.",
       "steps": [
         {
-          "title": "Let the first term be",
-          "body": "Let the first term be \\(a\\) and the common difference be \\(d\\).\n\n\\[\nS_{30}=4395\n\\]\n\n\\[\n\\frac{30}{2}(2a+29d)=4395\n\\]\n\n\\[\n2a+29d=293\n\\]"
+          "title": "Use the sum of 30 terms",
+          "body": "Let the first term be \\(a\\) and the common difference be \\(d\\).\n\n\\[\n\\frac{30}{2}(2a+29d)=4395\n\\]\n\n\\[\n2a+29d=293\n\\]"
         },
         {
-          "title": "The 8th term plus the",
-          "body": "The 8th term plus the 20th term is 284:\n\\[\n(a+7d)+(a+19d)=284\n\\]\n\n\\[\n2a+26d=284\n\\]"
+          "title": "Use the 10th and 20th terms",
+          "body": "\\[\n(a+9d)+(a+19d)=284\n\\]\n\n\\[\n2a+28d=284\n\\]"
         },
         {
           "title": "Subtract the equations",
-          "body": "Subtract the equations:\n\\[\n3d=9\n\\]\n\n\\[\nd=3\n\\]"
+          "body": "\\[\nd=9\n\\]"
         },
         {
-          "title": "Find the nth term",
-          "body": "Then\n\\[\n2a+26(3)=284\n\\]\n\n\\[\n2a=206\n\\]\n\n\\[\na=103\n\\]"
+          "title": "Find a",
+          "body": "\\[\n2a+28(9)=284\n\\]\n\n\\[\n2a=32\n\\]\n\n\\[\na=16\n\\]"
         },
         {
-          "title": "Find the nth term",
-          "body": "Now find \\(S_{45}\\):\n\\[\nS_{45}=\\frac{45}{2}(2a+44d)\n\\]\n\n\\[\nS_{45}=\\frac{45}{2}(206+132)=7605\n\\]"
+          "title": "Find the sum of 45 terms",
+          "body": "\\[\nS_{45}=\\frac{45}{2}(2(16)+44(9))=\\frac{45}{2}(428)=9630\n\\]"
         }
       ],
-      "finalAnswer": "\\(7605\\)."
+      "finalAnswer": "\\(9630\\)."
     },
     "all::Nov2024_P1H__Q25__p28-28__m04__Functions": {
       "status": "checked",

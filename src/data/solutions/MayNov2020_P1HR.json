@@ -283,27 +283,19 @@
     "all::MayNov2020_P1HR__Q06__p07-07__m02__Coordinate-Geometry": {
       "status": "checked",
       "checkedBy": "Dr Eslam Ahmed + Codex",
-      "updated": "2026-05-06T07:57:33",
+      "updated": "2026-12-26T14:00:00",
       "topicNote": "Coordinate geometry. The tag is correct.",
       "steps": [
         {
-          "title": "Calculate value",
-          "body": "\\[\nA=(3,11),\\qquad B=(47,b)\n\\]"
+          "title": "x-coordinate of the midpoint",
+          "body": "\\[\na=\\frac{-3+47}{2}=22\n\\]"
         },
         {
-          "title": "The midpoint is",
-          "body": "The midpoint is \\((a,19)\\)."
-        },
-        {
-          "title": "Evaluate fraction",
-          "body": "For the x-coordinate:\n\\[\na=\\frac{3+47}{2}=25\n\\]"
-        },
-        {
-          "title": "Evaluate fraction",
-          "body": "For the y-coordinate:\n\\[\n19=\\frac{11+b}{2}\n\\]\n\n\\[\n38=11+b\n\\]\n\n\\[\nb=27\n\\]"
+          "title": "y-coordinate of the midpoint",
+          "body": "\\[\n\\frac{11+b}{2}=-19\n\\]\n\n\\[\n11+b=-38\n\\]\n\n\\[\nb=-49\n\\]"
         }
       ],
-      "finalAnswer": "\\(a=25\\), \\(b=27\\)."
+      "finalAnswer": "\\(a=22\\), \\(b=-49\\)."
     },
     "all::MayNov2020_P1HR__Q20__p20-20__m02__Transformations-of-Graphs": {
       "status": "checked",

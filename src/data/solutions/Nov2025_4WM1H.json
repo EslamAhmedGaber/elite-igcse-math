@@ -17,19 +17,23 @@
     "all::Nov2025_4WM1H__Q03__p04-04__m03__Algebra-Toolkit": {
       "status": "checked",
       "checkedBy": "Dr Eslam Ahmed + Codex",
-      "updated": "2026-05-16T08:42:24",
+      "updated": "2026-12-26T14:00:00",
       "topicNote": "Algebraic proof. The tag is acceptable because the question asks to show the exact result.",
       "steps": [
         {
-          "title": "Evaluate fraction",
-          "body": "\\[\n\\frac37+\\frac13\n\\]"
+          "title": "Write as improper fractions",
+          "body": "\\[\n3\\frac57=\\frac{26}{7},\\qquad 1\\frac23=\\frac53\n\\]"
         },
         {
           "title": "Use denominator 21",
-          "body": "Use denominator 21:\n\\[\n\\frac37=\\frac9{21},\\qquad \\frac13=\\frac7{21}\n\\]\n\n\\[\n\\frac9{21}+\\frac7{21}=\\frac{16}{21}\n\\]"
+          "body": "\\[\n\\frac{26}{7}+\\frac53=\\frac{78}{21}+\\frac{35}{21}=\\frac{113}{21}\n\\]"
+        },
+        {
+          "title": "Write as a mixed number",
+          "body": "\\[\n\\frac{113}{21}=5\\frac{8}{21}\n\\]"
         }
       ],
-      "finalAnswer": "\\(\\frac{16}{21}\\)."
+      "finalAnswer": "\\(5\\frac{8}{21}\\), as required."
     },
     "all::Nov2025_4WM1H__Q06__p07-07__m02__Rounding-Estimation-Bounds": {
       "status": "checked",

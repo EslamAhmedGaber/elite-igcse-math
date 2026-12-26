@@ -192,7 +192,7 @@
     "all::Jan2020_P1HR__Q17__p17-17__m04__Functions": {
       "status": "checked",
       "checkedBy": "Dr Eslam Ahmed + Codex",
-      "updated": "2026-05-06T07:57:33",
+      "updated": "2026-12-26T14:00:00",
       "topicNote": "Functions. The tag is correct.",
       "steps": [
         {
@@ -208,11 +208,15 @@
           "body": "(b) A square is always greater than or equal to zero, so the range is\n\\[\nf(x)\\ge0\n\\]"
         },
         {
-          "title": "(c)",
-          "body": "(c)\n\\[\ng(x)=\\frac{4}{x+3}\n\\]\n\n\\[\ng(2)=\\frac{4}{2+3}=\\frac45\n\\]"
+          "title": "(c) Work out g(2)",
+          "body": "(c) Work out \\(g(2)\\) first:\n\\[\ng(2)=\\frac{4}{2+3}=0.8\n\\]"
+        },
+        {
+          "title": "Then use f",
+          "body": "\\[\nfg(2)=f(0.8)=(0.8-4)^2=10.24\n\\]"
         }
       ],
-      "finalAnswer": "\\(f(1)=9\\), range \\(f(x)\\ge0\\), and \\(g(2)=\\frac45\\)."
+      "finalAnswer": "(a) \\(f(1)=9\\), (b) \\(f(x)\\ge0\\), (c) \\(fg(2)=10.24\\)."
     },
     "all::Jan2020_P1HR__Q18__p18-18__m07__Estimating-Gradients": {
       "status": "checked",
@@ -473,7 +477,7 @@
     "all::Jan2020_P1HR__Q15__p15-15__m04__Right-Angled-Triangles-Pythagoras-and-Trigonometry": {
       "status": "checked",
       "checkedBy": "Dr Eslam Ahmed + Codex",
-      "updated": "2026-05-06T13:35:18",
+      "updated": "2026-12-26T14:00:00",
       "topicNote": "Right-Angled Triangles - Pythagoras & Trigonometry. The tag is correct.",
       "steps": [
         {
@@ -481,11 +485,11 @@
           "body": "In triangle \\(DEF\\),\n\\[\nEF=12\\cos 40^\\circ=9.192\\ldots\n\\]"
         },
         {
-          "title": "Use trigonometry",
-          "body": "In triangle \\(EFG\\),\n\\[\n\\sin 28^\\circ=\\frac{EF}{EG}\n\\]\n\n\\[\nEG=\\frac{9.192\\ldots}{\\sin 28^\\circ}=19.580\\ldots\n\\]"
+          "title": "Use tan in triangle EFG",
+          "body": "The right angle is at \\(E\\), so \\(EF\\) is opposite \\(28^\\circ\\) and \\(EG\\) is adjacent:\n\\[\n\\tan28^\\circ=\\frac{EF}{EG}\n\\]\n\n\\[\nEG=\\frac{9.192\\ldots}{\\tan28^\\circ}=17.28\\ldots\n\\]"
         }
       ],
-      "finalAnswer": "\\(19.6\\text{ cm}\\)."
+      "finalAnswer": "\\(17.3\\text{ cm}\\)."
     },
     "all::Jan2020_P1HR__Q21__p22-22__m06__Sine-Cosine-Rule-and-Area-of-Triangles": {
       "status": "checked",

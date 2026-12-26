@@ -353,16 +353,12 @@
     "all::Jan2020_P2HR__Q11__p11-11__m04__Graphing-Inequalities": {
       "status": "checked",
       "checkedBy": "Dr Eslam Ahmed + Codex",
-      "updated": "2026-05-06T12:16:55",
+      "updated": "2026-12-26T14:00:00",
       "topicNote": "Correct. This combines integer inequalities and a shaded region.",
       "steps": [
         {
-          "title": "Solve inequality",
-          "body": "For part (a),\n\\[\n2<x\\leq4\n\\]"
-        },
-        {
-          "title": "The integer values are",
-          "body": "The integer values are\n\\[\n3,4\n\\]"
+          "title": "(a) Integer values",
+          "body": "(a) \\(-2\\) is not included and \\(4\\) is included:\n\\[\n-2<x\\leq4\n\\]\n\n\\[\nx=-1,\\ 0,\\ 1,\\ 2,\\ 3,\\ 4\n\\]"
         },
         {
           "title": "Calculate value",
@@ -373,7 +369,7 @@
           "body": "The shaded region is above the two sloping lines and below the horizontal line:\n\\[\ny\\geq x-3\n\\]\n\n\\[\nx+y\\geq5\n\\]\n\n\\[\ny\\leq6\n\\]"
         }
       ],
-      "finalAnswer": "(a) \\(3,4\\). (b) \\(y\\geq x-3\\), \\(x+y\\geq5\\), \\(y\\leq6\\)."
+      "finalAnswer": "(a) \\(-1,0,1,2,3,4\\). (b) \\(y\\geq x-3\\), \\(x+y\\geq5\\), \\(y\\leq6\\)."
     },
     "all::Jan2020_P2HR__Q05__p06-06__m03__Standard-and-Compound-Units": {
       "status": "checked",

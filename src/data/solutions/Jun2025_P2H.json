@@ -198,15 +198,23 @@
     "all::Jun2025_P2H__Q03__p05-05__m03__Algebraic-Proof": {
       "status": "checked",
       "checkedBy": "Dr Eslam Ahmed + Codex",
-      "updated": "2026-05-06T07:35:26",
+      "updated": "2026-12-26T14:00:00",
       "topicNote": "Algebraic proof. The tag is acceptable because the question asks to show the exact result.",
       "steps": [
         {
-          "title": "Evaluate fraction",
-          "body": "\\[\n7\\frac13=\\frac{22}{3},\\qquad 5\\frac47=\\frac{39}{7}\n\\]\n\n\\[\n7\\frac13-5\\frac47=\\frac{22}{3}-\\frac{39}{7}\n\\]\n\n\\[\n=\\frac{154}{21}-\\frac{117}{21}=\\frac{37}{21}\n\\]\n\n\\[\n\\frac{37}{21}=1\\frac{16}{21}\n\\]"
+          "title": "Write as improper fractions",
+          "body": "\\[\n7\\frac13=\\frac{22}{3},\\qquad 3\\frac47=\\frac{25}{7}\n\\]"
+        },
+        {
+          "title": "Use denominator 21",
+          "body": "\\[\n\\frac{22}{3}-\\frac{25}{7}=\\frac{154}{21}-\\frac{75}{21}=\\frac{79}{21}\n\\]"
+        },
+        {
+          "title": "Write as a mixed number",
+          "body": "\\[\n\\frac{79}{21}=3\\frac{16}{21}\n\\]"
         }
       ],
-      "finalAnswer": "\\(1\\frac{16}{21}\\)."
+      "finalAnswer": "\\(3\\frac{16}{21}\\), as required."
     },
     "all::Jun2025_P2H__Q18__p17-17__m02__Algebraic-Proof": {
       "status": "checked",
@@ -315,12 +323,12 @@
     "all::Jun2025_P2H__Q09__p09-09__m05__Graphing-Inequalities": {
       "status": "checked",
       "checkedBy": "Dr Eslam Ahmed + Codex",
-      "updated": "2026-05-06T12:16:55",
+      "updated": "2026-12-26T14:00:00",
       "topicNote": "Correct. This combines solving and identifying inequalities.",
       "steps": [
         {
-          "title": "Evaluate fraction",
-          "body": "For part (a),\n\\[\n7-3x<2x+15\n\\]\n\n\\[\n-8<5x\n\\]\n\n\\[\nx>-\\frac85\n\\]"
+          "title": "(a) Solve the inequality",
+          "body": "(a)\n\\[\n7-3t<2t+15\n\\]\n\n\\[\n-8<5t\n\\]\n\n\\[\nt>-\\frac85\n\\]"
         },
         {
           "title": "Calculate value",
@@ -331,7 +339,7 @@
           "body": "The shaded region is\n\\[\nx\\geq2\n\\]\n\n\\[\ny\\geq3\n\\]\n\n\\[\nx+y\\leq9\n\\]"
         }
       ],
-      "finalAnswer": "(a) \\(x>-\\frac85\\). (b) \\(x\\geq2\\), \\(y\\geq3\\), \\(x+y\\leq9\\)."
+      "finalAnswer": "(a) \\(t>-\\frac85\\). (b) \\(x\\geq2\\), \\(y\\geq3\\), \\(x+y\\leq9\\)."
     },
     "all::Jun2025_P2H__Q17__p16-16__m06__Differentiation": {
       "status": "checked",

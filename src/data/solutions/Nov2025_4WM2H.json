@@ -4,454 +4,412 @@
     "all::Nov2025_4WM2H__Q06__p08-08__m06__Compound-Interest-Depreciation": {
       "status": "checked",
       "checkedBy": "Dr Eslam Ahmed + Codex",
-      "updated": "2026-05-16T09:02:20",
+      "updated": "2026-12-26T16:00:00",
       "topicNote": "",
       "steps": [
         {
-          "title": "Calculate value",
-          "body": "Increase = 87 − 75 = 12"
+          "title": "(a) Percentage increase",
+          "body": "(a)\n\n\\[\n87-75=12\n\\]\n\n\\[\n\\frac{12}{75}\\times100=16\\%\n\\]"
         },
         {
-          "title": "Convert standard form",
-          "body": "$$\\\\text{\\\\% Increase} = \\\\frac{\\\\text{Increase}}{\\\\text{Original}} \\\\times 100 = \\\\frac{12}{75} \\\\times 100 = 16\\\\%$$"
+          "title": "(b) Find the multiplier",
+          "body": "(b) A \\(20\\%\\) decrease has multiplier \\(0.8\\)."
         },
         {
-          "title": "Answer",
-          "body": "16%\n\n**Step 1: Determine the depreciation multiplier.** A 20% decrease means the multiplier is 1 − 0.20 = 0.80."
-        },
-        {
-          "title": "Solve inequality",
-          "body": "Final Value = 960 × (0.80)<sup>3</sup>\nFinal Value = 960 × 0.512 = 491.52"
+          "title": "Value after 3 years",
+          "body": "\\[\n960\\times0.8^3=491.52\n\\]"
         }
       ],
-      "finalAnswer": "491.52 Swiss francs"
+      "finalAnswer": "(a) \\(16\\%\\), (b) \\(491.52\\) Swiss francs."
     },
     "all::Nov2025_4WM2H__Q09__p11-11__m03__Powers-Roots-Standard-Form": {
       "status": "checked",
       "checkedBy": "Dr Eslam Ahmed + Codex",
-      "updated": "2026-05-16T09:02:20",
+      "updated": "2026-12-26T16:00:00",
       "topicNote": "",
       "steps": [
         {
-          "title": "Move the decimal point 4",
-          "body": "Move the decimal point 4 places to the right:\n5.76 × 10<sup>4</sup> = 57600"
+          "title": "(a) Ordinary number",
+          "body": "(a)\n\n\\[\n5.76\\times10^4=57\\,600\n\\]"
         },
         {
-          "title": "Answer",
-          "body": "57600"
+          "title": "(b) Add the numerator",
+          "body": "(b)\n\n\\[\n3\\times10^5+8\\times10^3=300\\,000+8000=308\\,000\n\\]"
         },
         {
-          "title": "Expand brackets",
-          "body": "3 × 10<sup>5</sup> = 300, 000\n8 × 10<sup>3</sup> = 8, 000\nNumerator = 300, 000 + 8, 000 = 308, 000 = 3.08 × 10<sup>5</sup>"
+          "title": "Divide",
+          "body": "\\[\n\\frac{308\\,000}{4\\times10^{-2}}=\\frac{308\\,000}{0.04}=7\\,700\\,000\n\\]"
         },
         {
-          "title": "Convert standard form",
-          "body": "$$\\\\frac{3.08 \\\\times 10^5}{4 \\\\times 10^{-2}} = \\\\left(\\\\frac{3.08}{4}\\\\right) \\\\times 10^{5 - (-2)}$$\n = 0.77 × 10<sup>7</sup>\n\n**Step 3: Convert to strict standard form (1 ≤ *A* \\< 10).**\n0.77 × 10<sup>7</sup> = 7.7 × 10<sup>6</sup>"
+          "title": "Write in standard form",
+          "body": "\\[\n7.7\\times10^6\n\\]"
         }
       ],
-      "finalAnswer": "7.7 × 10<sup>6</sup>"
+      "finalAnswer": "(a) \\(57\\,600\\), (b) \\(7.7\\times10^{6}\\)."
     },
     "all::Nov2025_4WM2H__Q17__p17-17__m03__Direct-Inverse-Proportion": {
       "status": "checked",
       "checkedBy": "Dr Eslam Ahmed + Codex",
-      "updated": "2026-05-16T09:02:20",
+      "updated": "2026-12-26T16:00:00",
       "topicNote": "",
       "steps": [
         {
-          "title": "Solve equation",
-          "body": "$$T = \\\\frac{k}{\\\\sqrt{m}}$$\n\n**Step 2: Substitute the given values to find constant *k*.**\n$$15 = \\\\frac{k}{\\\\sqrt{36}}$$\n$$15 = \\\\frac{k}{6}$$\n*k* = 15 × 6 = 90"
+          "title": "Write the formula",
+          "body": "\\[\nT=\\frac{k}{\\sqrt m}\n\\]"
         },
         {
-          "title": "Rearrange formula",
-          "body": "$$T = \\\\frac{90}{\\\\sqrt{m}}$$"
+          "title": "Find k",
+          "body": "\\(T=15\\) when \\(m=36\\):\n\n\\[\n15=\\frac{k}{6}\n\\]\n\n\\[\nk=90\n\\]"
+        },
+        {
+          "title": "Write the final formula",
+          "body": "\\[\nT=\\frac{90}{\\sqrt m}\n\\]"
         }
       ],
-      "finalAnswer": "$T = \\\\frac{90}{\\\\sqrt{m}}$"
+      "finalAnswer": "\\(T=\\frac{90}{\\sqrt m}\\)."
     },
     "all::Nov2025_4WM2H__Q23__p23-23__m03__Congruence-Similarity-Geometrical-Proof": {
       "status": "checked",
       "checkedBy": "Dr Eslam Ahmed + Codex",
-      "updated": "2026-05-16T09:02:20",
+      "updated": "2026-12-26T16:00:00",
       "topicNote": "",
       "steps": [
         {
-          "title": "Calculate area",
-          "body": "$$\\\\text{ASF} = \\\\frac{\\\\text{Area of Q}}{\\\\text{Area of P}} = \\\\frac{450}{200} = \\\\frac{9}{4} = 2.25$$"
+          "title": "Area scale factor",
+          "body": "\\[\n\\frac{450}{200}=\\frac94\n\\]"
         },
         {
-          "title": "Simplify surd",
-          "body": "$$\\\\text{LSF} = \\\\sqrt{\\\\text{ASF}} = \\\\sqrt{\\\\frac{9}{4}} = \\\\frac{3}{2} = 1.5$$"
+          "title": "Length scale factor",
+          "body": "\\[\n\\sqrt{\\frac94}=\\frac32\n\\]"
         },
         {
-          "title": "Calculate volume",
-          "body": "$$\\\\text{VSF} = (\\\\text{LSF})^3 = \\\\left(\\\\frac{3}{2}\\\\right)^3 = \\\\frac{27}{8} = 3.375$$"
+          "title": "Volume scale factor",
+          "body": "\\[\n\\left(\\frac32\\right)^3=\\frac{27}{8}\n\\]"
         },
         {
-          "title": "Calculate volume",
-          "body": "$$\\\\text{Volume of Q} = \\\\text{Volume of P} \\\\times \\\\text{VSF} = 672 \\\\times \\\\frac{27}{8}$$\n = 84 × 27 = 2268"
+          "title": "Volume of Q",
+          "body": "\\[\n672\\times\\frac{27}{8}=2268\\text{ cm}^3\n\\]"
         }
       ],
-      "finalAnswer": "2268 cm<sup>3</sup>"
+      "finalAnswer": "\\(2268\\text{ cm}^3\\)."
     },
     "expertise::Nov2025_4WM2H__Q23__p23-23__m03__Congruence-Similarity-Geometrical-Proof": {
       "status": "checked",
       "checkedBy": "Dr Eslam Ahmed + Codex",
-      "updated": "2026-05-16T09:02:20",
+      "updated": "2026-12-26T16:00:00",
       "topicNote": "",
       "steps": [
         {
-          "title": "Calculate area",
-          "body": "$$\\\\text{ASF} = \\\\frac{\\\\text{Area of Q}}{\\\\text{Area of P}} = \\\\frac{450}{200} = \\\\frac{9}{4} = 2.25$$"
+          "title": "Area scale factor",
+          "body": "\\[\n\\frac{450}{200}=\\frac94\n\\]"
         },
         {
-          "title": "Simplify surd",
-          "body": "$$\\\\text{LSF} = \\\\sqrt{\\\\text{ASF}} = \\\\sqrt{\\\\frac{9}{4}} = \\\\frac{3}{2} = 1.5$$"
+          "title": "Length scale factor",
+          "body": "\\[\n\\sqrt{\\frac94}=\\frac32\n\\]"
         },
         {
-          "title": "Calculate volume",
-          "body": "$$\\\\text{VSF} = (\\\\text{LSF})^3 = \\\\left(\\\\frac{3}{2}\\\\right)^3 = \\\\frac{27}{8} = 3.375$$"
+          "title": "Volume scale factor",
+          "body": "\\[\n\\left(\\frac32\\right)^3=\\frac{27}{8}\n\\]"
         },
         {
-          "title": "Calculate volume",
-          "body": "$$\\\\text{Volume of Q} = \\\\text{Volume of P} \\\\times \\\\text{VSF} = 672 \\\\times \\\\frac{27}{8}$$\n = 84 × 27 = 2268"
+          "title": "Volume of Q",
+          "body": "\\[\n672\\times\\frac{27}{8}=2268\\text{ cm}^3\n\\]"
         }
       ],
-      "finalAnswer": "2268 cm<sup>3</sup>"
+      "finalAnswer": "\\(2268\\text{ cm}^3\\)."
     },
     "all::Nov2025_4WM2H__Q26__p27-27__m05__Algebra-Toolkit": {
       "status": "checked",
       "checkedBy": "Dr Eslam Ahmed + Codex",
-      "updated": "2026-05-16T09:02:20",
+      "updated": "2026-12-26T16:00:00",
       "topicNote": "",
       "steps": [
         {
-          "title": "Find common difference",
-          "body": "**Step 1: Find the common difference *d*.** The *n*<sup>th</sup> term is given by *u*<sub>*n*</sub> = *a* + (*n*−1)*d*.\n*u*<sub>20</sub> = 10 + 19*d* = 86\n19*d* = 76\n$$d = \\\\frac{76}{19} = 4$$"
+          "title": "Find the common difference",
+          "body": "The first term is \\(10\\) and the 20th term is \\(86\\):\n\n\\[\n10+19d=86\n\\]\n\n\\[\nd=4\n\\]"
         },
         {
-          "title": "Use sum formula",
-          "body": "**Step 2: Use the sum formula to form an equation in terms of *N*.**\n$$S_N = \\\\frac{N}{2} \\\\left\\[2a + (N - 1)d \\\\right\\]$$\nSubstitute the known values *S*<sub>*N*</sub> = 5194, *a* = 10, and *d* = 4:\n$$5194 = \\\\frac{N}{2} \\\\left\\[2(10) + (N - 1)(4) \\\\right\\]$$"
+          "title": "Use the sum formula",
+          "body": "\\[\n\\frac{N}{2}\\left(2\\times10+4(N-1)\\right)=5194\n\\]"
         },
         {
-          "title": "Solve quadratic equation",
-          "body": "**Step 3: Simplify and solve the quadratic equation.** Multiply by 2 to clear the fraction:\n10388 = *N*\\[20+4*N*−4\\]\n10388 = *N*(4*N*+16)\n4*N*<sup>2</sup> + 16*N* − 10388 = 0"
+          "title": "Simplify",
+          "body": "\\[\nN(4N+16)=10\\,388\n\\]\n\n\\[\nN^2+4N-2597=0\n\\]"
         },
         {
-          "title": "Divide the entire equation by",
-          "body": "Divide the entire equation by 4 to make it simpler:\n*N*<sup>2</sup> + 4*N* − 2597 = 0"
+          "title": "Factorise",
+          "body": "\\[\n(N+53)(N-49)=0\n\\]"
         },
         {
-          "title": "Use quadratic formula",
-          "body": "**Step 4: Use the quadratic formula to find *N*.**\n$$N = \\\\frac{-b \\\\pm \\\\sqrt{b^2 - 4ac}}{2a}$$\n$$N = \\\\frac{-4 \\\\pm \\\\sqrt{16 - 4(1)(-2597)}}{2}$$\n$$N = \\\\frac{-4 \\\\pm \\\\sqrt{16 + 10388}}{2}$$\n$$N = \\\\frac{-4 \\\\pm \\\\sqrt{10404}}{2}$$\n$$N = \\\\frac{-4 \\\\pm 102}{2}$$"
-        },
-        {
-          "title": "Evaluate fraction",
-          "body": "Since *N* must be a positive integer, we discard the negative root:\n$$N = \\\\frac{-4 + 102}{2} = \\\\frac{98}{2} = 49$$"
+          "title": "Choose the positive value",
+          "body": "\\[\nN=49\n\\]"
         }
       ],
-      "finalAnswer": "*N* = 49\n\nAlways double-check that your *N* (number of terms) evaluates to a positive whole integer. If it ends up as a decimal or fraction, recheck your arithmetic progression formulas."
+      "finalAnswer": "\\(N=49\\)."
     },
     "expertise::Nov2025_4WM2H__Q26__p27-27__m05__Algebra-Toolkit": {
       "status": "checked",
       "checkedBy": "Dr Eslam Ahmed + Codex",
-      "updated": "2026-05-16T09:02:20",
+      "updated": "2026-12-26T16:00:00",
       "topicNote": "",
       "steps": [
         {
-          "title": "Find common difference",
-          "body": "**Step 1: Find the common difference *d*.** The *n*<sup>th</sup> term is given by *u*<sub>*n*</sub> = *a* + (*n*−1)*d*.\n*u*<sub>20</sub> = 10 + 19*d* = 86\n19*d* = 76\n$$d = \\\\frac{76}{19} = 4$$"
+          "title": "Find the common difference",
+          "body": "The first term is \\(10\\) and the 20th term is \\(86\\):\n\n\\[\n10+19d=86\n\\]\n\n\\[\nd=4\n\\]"
         },
         {
-          "title": "Use sum formula",
-          "body": "**Step 2: Use the sum formula to form an equation in terms of *N*.**\n$$S_N = \\\\frac{N}{2} \\\\left\\[2a + (N - 1)d \\\\right\\]$$\nSubstitute the known values *S*<sub>*N*</sub> = 5194, *a* = 10, and *d* = 4:\n$$5194 = \\\\frac{N}{2} \\\\left\\[2(10) + (N - 1)(4) \\\\right\\]$$"
+          "title": "Use the sum formula",
+          "body": "\\[\n\\frac{N}{2}\\left(2\\times10+4(N-1)\\right)=5194\n\\]"
         },
         {
-          "title": "Solve quadratic equation",
-          "body": "**Step 3: Simplify and solve the quadratic equation.** Multiply by 2 to clear the fraction:\n10388 = *N*\\[20+4*N*−4\\]\n10388 = *N*(4*N*+16)\n4*N*<sup>2</sup> + 16*N* − 10388 = 0"
+          "title": "Simplify",
+          "body": "\\[\nN(4N+16)=10\\,388\n\\]\n\n\\[\nN^2+4N-2597=0\n\\]"
         },
         {
-          "title": "Divide the entire equation by",
-          "body": "Divide the entire equation by 4 to make it simpler:\n*N*<sup>2</sup> + 4*N* − 2597 = 0"
+          "title": "Factorise",
+          "body": "\\[\n(N+53)(N-49)=0\n\\]"
         },
         {
-          "title": "Use quadratic formula",
-          "body": "**Step 4: Use the quadratic formula to find *N*.**\n$$N = \\\\frac{-b \\\\pm \\\\sqrt{b^2 - 4ac}}{2a}$$\n$$N = \\\\frac{-4 \\\\pm \\\\sqrt{16 - 4(1)(-2597)}}{2}$$\n$$N = \\\\frac{-4 \\\\pm \\\\sqrt{16 + 10388}}{2}$$\n$$N = \\\\frac{-4 \\\\pm \\\\sqrt{10404}}{2}$$\n$$N = \\\\frac{-4 \\\\pm 102}{2}$$"
-        },
-        {
-          "title": "Evaluate fraction",
-          "body": "Since *N* must be a positive integer, we discard the negative root:\n$$N = \\\\frac{-4 + 102}{2} = \\\\frac{98}{2} = 49$$"
+          "title": "Choose the positive value",
+          "body": "\\[\nN=49\n\\]"
         }
       ],
-      "finalAnswer": "*N* = 49\n\nAlways double-check that your *N* (number of terms) evaluates to a positive whole integer. If it ends up as a decimal or fraction, recheck your arithmetic progression formulas."
+      "finalAnswer": "\\(N=49\\)."
     },
     "all::Nov2025_4WM2H__Q01__p03-03__m02__Circles-Arcs-Sectors": {
       "status": "checked",
       "checkedBy": "Dr Eslam Ahmed + Codex",
-      "updated": "2026-05-16T09:02:20",
+      "updated": "2026-12-26T16:00:00",
       "topicNote": "",
       "steps": [
         {
-          "title": "Construct angle bisector",
-          "body": "**Step 1:** Place the point of the compass at the vertex *Q*. Draw an arc that intersects both arms *Q**P* and *Q**R*. Let’s call these intersection points *A* and *B*.\n**Step 2:** Without changing the compass width, place the compass point on *A* and draw an arc inside the angle.\n**Step 3:** Place the compass point on *B* and draw another arc to intersect the previous arc. Let this intersection be point *C*.\n**Step 4:** Draw a straight line from *Q* through *C*. This is the angle bisector.",
-          "figures": [
-            {
-              "src": "assets/solution-diagrams/igcse/Nov2025_4WM2H__Q01__p03-03__m02__Circles-Arcs-Sectors.png",
-              "alt": "Construction of an angle bisector"
-            }
-          ]
+          "title": "Arc from Q",
+          "body": "Put the compass point on \\(Q\\). Draw an arc that crosses \\(QP\\) and \\(QR\\)."
+        },
+        {
+          "title": "Two equal arcs",
+          "body": "Put the compass point on each crossing point in turn. With the same width, draw two arcs that cross inside the angle."
+        },
+        {
+          "title": "Draw the bisector",
+          "body": "Draw a straight line from \\(Q\\) through the point where the two arcs cross. Do not rub out the arcs."
         }
       ],
-      "finalAnswer": "This is the angle bisector."
+      "finalAnswer": "The line from Q through the crossing arcs is the angle bisector."
     },
     "all::Nov2025_4WM2H__Q02__p04-04__m04__Statistics-Toolkit": {
       "status": "checked",
       "checkedBy": "Dr Eslam Ahmed + Codex",
-      "updated": "2026-05-16T09:02:20",
+      "updated": "2026-12-26T16:00:00",
       "topicNote": "",
       "steps": [
         {
-          "title": "Find class midpoints",
-          "body": "**Step 1: Find the midpoints (*x*) for each class interval.**"
+          "title": "Use the midpoints",
+          "body": "The midpoints are \\(5,\\ 15,\\ 25,\\ 35,\\ 45\\). Multiply each midpoint by its frequency:\n\n\\[\n5(17)+15(9)+25(16)+35(14)+45(4)=1290\n\\]"
         },
         {
-          "title": "0 h 10 x 5",
-          "body": "0 \\< *h* ≤ 10 ⟹ *x* = 5"
-        },
-        {
-          "title": "10 h 20 x 15",
-          "body": "10 \\< *h* ≤ 20 ⟹ *x* = 15"
-        },
-        {
-          "title": "20 h 30 x 25",
-          "body": "20 \\< *h* ≤ 30 ⟹ *x* = 25"
-        },
-        {
-          "title": "30 h 40 x 35",
-          "body": "30 \\< *h* ≤ 40 ⟹ *x* = 35"
-        },
-        {
-          "title": "40 h 50 x 45",
-          "body": "40 \\< *h* ≤ 50 ⟹ *x* = 45"
-        },
-        {
-          "title": "Find the midpoint",
-          "body": "**Step 2: Multiply frequency (*f*) by midpoint (*x*) to find *f**x*.**"
-        },
-        {
-          "title": "Calculate statistic",
-          "body": "$$\\\\text{Mean} = \\\\frac{\\\\sum fx}{\\\\sum f} = \\\\frac{1290}{60} = 21.5$$"
+          "title": "Divide by the total frequency",
+          "body": "\\[\n\\text{mean}=\\frac{1290}{60}=21.5\\text{ cm}\n\\]"
         }
       ],
-      "finalAnswer": "21.5 cm"
+      "finalAnswer": "21.5 cm."
     },
     "all::Nov2025_4WM2H__Q03__p05-05__m03__Simultaneous-Equations": {
       "status": "checked",
       "checkedBy": "Dr Eslam Ahmed + Codex",
-      "updated": "2026-05-16T09:02:20",
+      "updated": "2026-12-26T16:00:00",
       "topicNote": "",
       "steps": [
         {
           "title": "Label the equations",
-          "body": "Label the equations:\n$$\\\\begin{aligned}\n            5x + y &= 11 \\\\quad \\\\text{--- (1)} \\\\\\\\\n            3x - y &= 9  \\\\quad \\\\text{--- (2)}\n        \\\\end{aligned}$$"
+          "body": "\\[\n5x+y=11\\quad(1)\n\\]\n\n\\[\n3x-y=9\\quad(2)\n\\]"
         },
         {
-          "title": "Add (1) and (2) eliminate",
-          "body": "**Step 1: Add (1) and (2) to eliminate *y*.**\n$$\\\\begin{aligned}\n            (5x + y) + (3x - y) &= 11 + 9 \\\\\\\\\n            8x &= 20 \\\\\\\\\n            x &= \\\\frac{20}{8} = 2.5\n        \\\\end{aligned}$$"
+          "title": "Add the equations",
+          "body": "\\[\n8x=20\n\\]\n\n\\[\nx=2.5\n\\]"
         },
         {
-          "title": "Solve equation",
-          "body": "**Step 2: Substitute *x* = 2.5 into equation (1) to find *y*.**\n$$\\\\begin{aligned}\n            5(2.5) + y &= 11 \\\\\\\\\n            12.5 + y &= 11 \\\\\\\\\n            y &= 11 - 12.5 = -1.5\n        \\\\end{aligned}$$"
+          "title": "Find y",
+          "body": "Substitute \\(x=2.5\\) into (1):\n\n\\[\n12.5+y=11\n\\]\n\n\\[\ny=-1.5\n\\]"
         }
       ],
-      "finalAnswer": "*x* = 2.5, *y* =  − 1.5"
+      "finalAnswer": "\\(x=2.5\\), \\(y=-1.5\\)."
     },
     "all::Nov2025_4WM2H__Q04__p06-06__m04__Percentages": {
       "status": "checked",
       "checkedBy": "Dr Eslam Ahmed + Codex",
-      "updated": "2026-05-16T09:02:20",
+      "updated": "2026-12-26T16:00:00",
       "topicNote": "",
       "steps": [
         {
-          "title": "Split the ratio",
-          "body": "Total parts = 6 + 7 + 3 = 16 parts"
+          "title": "Total number of parts",
+          "body": "\\[\n6+7+3=16\n\\]"
         },
         {
-          "title": "Evaluate fraction",
-          "body": "$$1 \\\\text{ part} = \\\\frac{960}{16} = 60 \\\\text{ trees}$$"
+          "title": "One part",
+          "body": "\\[\n960\\div16=60\n\\]"
         },
         {
-          "title": "Calculate value",
-          "body": "Cherry trees = 7 parts × 60 = 420 trees"
+          "title": "Cherry trees",
+          "body": "\\[\n7\\times60=420\n\\]"
         },
         {
-          "title": "Calculate percentage",
-          "body": "Morello trees = 0.65 × 420 = 273"
+          "title": "Morello trees",
+          "body": "\\[\n0.65\\times420=273\n\\]"
         }
       ],
-      "finalAnswer": "273\n\nAlways read carefully what the final question asks. A common mistake is stopping at the total number of cherry trees (420) instead of calculating the 65% morello portion."
+      "finalAnswer": "\\(273\\)."
     },
     "all::Nov2025_4WM2H__Q05__p07-07__m03__Congruence-Similarity-Geometrical-Proof": {
       "status": "checked",
       "checkedBy": "Dr Eslam Ahmed + Codex",
-      "updated": "2026-05-16T09:02:20",
+      "updated": "2026-12-26T16:00:00",
       "topicNote": "",
       "steps": [
         {
-          "title": "Identify matching sides",
-          "body": "**Step 1: Identify corresponding sides from the similar shapes.** Looking at the given angles/orientations:"
+          "title": "Scale factor from ABCD to EFGH",
+          "body": "\\(AB\\) matches \\(EF\\):\n\n\\[\n\\frac{7}{28}=\\frac14\n\\]"
         },
         {
-          "title": "Left side A B corresponds",
-          "body": "Left side *A**B* corresponds to *E**F* and *I**J*."
+          "title": "Find FG",
+          "body": "\\(BC\\) matches \\(FG\\):\n\n\\[\nFG=60\\times\\frac14=15\\text{ cm}\n\\]"
         },
         {
-          "title": "Top side B C corresponds",
-          "body": "Top side *B**C* corresponds to *F**G* and *J**K*."
+          "title": "Scale factor from EFGH to IJKL",
+          "body": "\\(GH\\) matches \\(KL\\):\n\n\\[\n\\frac{6}{18}=\\frac13\n\\]"
         },
         {
-          "title": "Right side C D corresponds",
-          "body": "Right side *C**D* corresponds to *G**H* and *K**L*."
-        },
-        {
-          "title": "We are given C D",
-          "body": "We are given *C**D* = 60 (wait, diagram check: *B**C* is the top side labeled 60, *A**B* = 28. On middle shape *E**F* = 7, *G**H* = 18. On right shape *K**L* = 6, *J**K* is unknown). Let’s use the explicit lengths:\n$$\\\\begin{aligned}\n            AB = 28 \\\\quad &\\\\text{corresponds to} \\\\quad EF = 7 \\\\\\\\\n            BC = 60 \\\\quad &\\\\text{corresponds to} \\\\quad FG \\\\\\\\\n            CD \\\\quad &\\\\text{corresponds to} \\\\quad GH = 18 \\\\quad \\\\text{and} \\\\quad KL = 6\n        \\\\end{aligned}$$"
-        },
-        {
-          "title": "Find scale factors",
-          "body": "**Step 2: Find scale factors.** Scale factor from *A**B**C**D* to *E**F**G**H* using the left sides:\n$$\\\\text{SF}\\_1 = \\\\frac{EF}{AB} = \\\\frac{7}{28} = \\\\frac{1}{4}$$\nSo, $FG = BC \\\\times \\\\frac{1}{4} = 60 \\\\times \\\\frac{1}{4} = 15 \\\\text{ cm}$."
-        },
-        {
-          "title": "Scale factor from E F",
-          "body": "Scale factor from *E**F**G**H* to *I**J**K**L* using the right sides (*G**H* and *K**L*):\n$$\\\\text{SF}\\_2 = \\\\frac{KL}{GH} = \\\\frac{6}{18} = \\\\frac{1}{3}$$"
-        },
-        {
-          "title": "Calculate J K",
-          "body": "**Step 3: Calculate *J**K*.** Side *J**K* corresponds to *F**G*.\n$$JK = FG \\\\times \\\\text{SF}\\_2 = 15 \\\\times \\\\frac{1}{3} = 5 \\\\text{ cm}$$"
+          "title": "Find JK",
+          "body": "\\(FG\\) matches \\(JK\\):\n\n\\[\nJK=15\\times\\frac13=5\\text{ cm}\n\\]"
         }
       ],
-      "finalAnswer": "5 cm"
+      "finalAnswer": "5 cm."
     },
     "all::Nov2025_4WM2H__Q07__p09-09__m04__Algebra-Toolkit": {
       "status": "checked",
       "checkedBy": "Dr Eslam Ahmed + Codex",
-      "updated": "2026-05-16T09:02:20",
+      "updated": "2026-12-26T16:00:00",
       "topicNote": "",
       "steps": [
         {
-          "title": "Use trigonometry",
-          "body": "$$\\\\text{Interior Angle} = \\\\frac{(5-2) \\\\times 180^\\\\circ}{5} = \\\\frac{540^\\\\circ}{5} = 108^\\\\circ$$\nSo, ∠*A**E**D* = 108<sup>∘</sup>.\n\n**Step 2: Find angles within the corner triangle △*D**E**Q*.** Since *A**P**Q**E* is a rectangle, the angle ∠*A**E**Q* = 90<sup>∘</sup>. Therefore, the angle ∠*D**E**Q* is:\n∠*D**E**Q* = ∠*A**E**D* − ∠*A**E**Q* = 108<sup>∘</sup> − 90<sup>∘</sup> = 18<sup>∘</sup>\n\n**Step 3: Analyze △*D**E**Q*.** The problem states *D**Q**C* is a straight line, meaning *Q* lies on the side *D**C*. Therefore, △*D**E**Q* is formed by *D*, *E*, *Q*. In △*D**E**Q*, the angle at vertex *D* is the pentagon’s interior angle ∠*C**D**E* = 108<sup>∘</sup>.\n\nUsing angles in a triangle summing to 180<sup>∘</sup>:\n∠*E**Q**D* = 180<sup>∘</sup> − (∠*D**E**Q*+∠*E**D**Q*) = 180<sup>∘</sup> − (18<sup>∘</sup>+108<sup>∘</sup>) = 180<sup>∘</sup> − 126<sup>∘</sup> = 54<sup>∘</sup>"
+          "title": "Interior angle of the pentagon",
+          "body": "\\[\n\\frac{(5-2)\\times180^\\circ}{5}=108^\\circ\n\\]"
+        },
+        {
+          "title": "Angle DEQ",
+          "body": "Angle \\(AEQ=90^\\circ\\), because \\(APQE\\) is a rectangle:\n\n\\[\n\\angle DEQ=108^\\circ-90^\\circ=18^\\circ\n\\]"
+        },
+        {
+          "title": "Angles in triangle DEQ",
+          "body": "Angle \\(EDQ=108^\\circ\\) is an interior angle of the pentagon:\n\n\\[\n\\angle EQD=180^\\circ-108^\\circ-18^\\circ=54^\\circ\n\\]"
         }
       ],
-      "finalAnswer": "54<sup>∘</sup>"
+      "finalAnswer": "\\(54^\\circ\\)."
     },
     "all::Nov2025_4WM2H__Q08__p10-10__m04__Percentages": {
       "status": "checked",
       "checkedBy": "Dr Eslam Ahmed + Codex",
-      "updated": "2026-05-16T09:02:20",
+      "updated": "2026-12-26T16:00:00",
       "topicNote": "",
       "steps": [
         {
-          "title": "Calculate normal price",
-          "body": "**Step 1: Calculate Normal Price for Shop A.** A 25% discount means the sale price is 75% of the normal price.\n0.75 × Normal<sub>*A*</sub> = 240\n$$\\\\text{Normal}\\_A = \\\\frac{240}{0.75} = 320 \\\\text{ euros}$$"
+          "title": "Normal price in shop A",
+          "body": "The sale price is \\(75\\%\\) of the normal price:\n\n\\[\n\\frac{240}{0.75}=320\\text{ euros}\n\\]"
         },
         {
-          "title": "Calculate normal price",
-          "body": "**Step 2: Calculate Normal Price for Shop B.** A discount of $\\\\frac{2}{9}$ means the sale price is $1 - \\\\frac{2}{9} = \\\\frac{7}{9}$ of the normal price.\n$$\\\\frac{7}{9} \\\\times \\\\text{Normal}\\_B = 245$$\n$$\\\\text{Normal}\\_B = 245 \\\\times \\\\frac{9}{7} = 35 \\\\times 9 = 315 \\\\text{ euros}$$"
+          "title": "Normal price in shop B",
+          "body": "The sale price is \\(\\frac79\\) of the normal price:\n\n\\[\n245\\div\\frac79=315\\text{ euros}\n\\]"
         },
         {
-          "title": "Calculate value",
-          "body": "Difference = 320 − 315 = 5 euros"
+          "title": "Find the difference",
+          "body": "\\[\n320-315=5\\text{ euros}\n\\]"
         }
       ],
-      "finalAnswer": "5 euros"
+      "finalAnswer": "5 euros."
     },
     "all::Nov2025_4WM2H__Q10__p11-11__m03__Statistics-Toolkit": {
       "status": "checked",
       "checkedBy": "Dr Eslam Ahmed + Codex",
-      "updated": "2026-05-16T09:02:20",
+      "updated": "2026-12-26T16:00:00",
       "topicNote": "",
       "steps": [
         {
-          "title": "Calculate statistic",
-          "body": "Total<sub>5</sub> = Mean × Number = 217 × 5 = 1085 grams"
+          "title": "Total for the first 5",
+          "body": "\\[\n5\\times217=1085\\text{ g}\n\\]"
         },
         {
-          "title": "Solve inequality",
-          "body": "Total<sub>6</sub> = 1085 + 175 = 1260 grams"
+          "title": "Total for all 6",
+          "body": "\\[\n1085+175=1260\\text{ g}\n\\]"
         },
         {
-          "title": "Calculate statistic",
-          "body": "$$\\\\text{New Mean} = \\\\frac{1260}{6} = 210 \\\\text{ grams}$$"
+          "title": "New mean",
+          "body": "\\[\n\\frac{1260}{6}=210\\text{ g}\n\\]"
         }
       ],
-      "finalAnswer": "210"
+      "finalAnswer": "\\(210\\) g."
     },
     "all::Nov2025_4WM2H__Q11__p12-12__m04__Graphing-Inequalities": {
       "status": "checked",
       "checkedBy": "Dr Eslam Ahmed + Codex",
-      "updated": "2026-05-16T09:02:20",
+      "updated": "2026-12-26T16:00:00",
       "topicNote": "",
       "steps": [
         {
-          "title": "Draw an open circle at",
-          "body": "Draw an open circle at 1 and an arrow pointing to the left."
+          "title": "(a) Number line",
+          "body": "(a) Draw an open circle at \\(1\\), because \\(1\\) is not included. Draw an arrow from it to the left."
         },
         {
-          "title": "Identify vertical boundary",
-          "body": "**Step 1: Identify the vertical boundary.** The region is to the right of the vertical line at *x* =  − 3. Inequality 1: *x* ≥  − 3"
+          "title": "(b) Vertical line",
+          "body": "(b) R is to the right of \\(x=-3\\):\n\n\\[\nx\\ge-3\n\\]"
         },
         {
-          "title": "Solve inequality",
-          "body": "**Step 2: Identify the horizontal boundary.** The region is below the horizontal line at *y* = 4. Inequality 2: *y* ≤ 4"
+          "title": "Horizontal line",
+          "body": "R is below \\(y=4\\):\n\n\\[\ny\\le4\n\\]"
         },
         {
-          "title": "Calculate statistic",
-          "body": "**Step 3: Identify the diagonal boundary.** The line passes through (0,0), (1,1), (−1,−1), etc., meaning its equation is *y* = *x*. The shaded region is above this line. Inequality 3: *y* ≥ *x*"
+          "title": "Sloping line",
+          "body": "The line passes through \\((0,0)\\) and \\((4,4)\\), so it is \\(y=x\\). R is above it:\n\n\\[\ny\\ge x\n\\]"
         }
       ],
-      "finalAnswer": "*x* ≥  − 3,  *y* ≤ 4,  *y* ≥ *x*\n\nAlways pick a test point inside the shaded region, like (0,2), to verify your inequalities. For *y* ≥ *x*, 2 ≥ 0 is true!"
+      "finalAnswer": "(a) open circle at \\(1\\), arrow to the left, (b) \\(x\\ge-3\\), \\(y\\le4\\), \\(y\\ge x\\)."
     },
     "all::Nov2025_4WM2H__Q12__p13-13__m03__Percentages": {
       "status": "checked",
       "checkedBy": "Dr Eslam Ahmed + Codex",
-      "updated": "2026-05-16T09:02:20",
+      "updated": "2026-12-26T16:00:00",
       "topicNote": "",
       "steps": [
         {
-          "title": "Calculate percentage",
-          "body": "Decrease by 5% ⟹ Multiplier = 1 − 0.05 = 0.95\n\nIncrease by 20% ⟹ Multiplier = 1 + 0.20 = 1.20\n\nIncrease by 6.5% ⟹ Multiplier = 1 + 0.065 = 1.065"
+          "title": "Find the multipliers",
+          "body": "The multipliers are \\(0.95\\), \\(1.2\\) and \\(1.065\\)."
         },
         {
-          "title": "Calculate value",
-          "body": "Overall Multiplier = 0.95 × 1.20 × 1.065 = 1.2141"
+          "title": "Multiply them",
+          "body": "\\[\n0.95\\times1.2\\times1.065=1.2141\n\\]"
         },
         {
-          "title": "Calculate percentage",
-          "body": "1.2141 − 1 = 0.2141 = 21.41%"
+          "title": "Overall percentage increase",
+          "body": "\\[\n(1.2141-1)\\times100=21.41\\%\n\\]"
         }
       ],
-      "finalAnswer": "21.41%"
+      "finalAnswer": "21.41%."
     },
     "all::Nov2025_4WM2H__Q13__p13-13__m02__Powers-Roots-Standard-Form": {
       "status": "checked",
       "checkedBy": "Dr Eslam Ahmed + Codex",
-      "updated": "2026-05-16T09:02:20",
+      "updated": "2026-12-26T16:00:00",
       "topicNote": "",
       "steps": [
         {
-          "title": "Use index laws",
-          "body": "(9×10<sup>80</sup>)<sup>3</sup> = 9<sup>3</sup> × (10<sup>80</sup>)<sup>3</sup>"
+          "title": "Cube each factor",
+          "body": "\\[\n\\left(9\\times10^{80}\\right)^3=9^3\\times10^{240}=729\\times10^{240}\n\\]"
         },
         {
-          "title": "Solve inequality",
-          "body": "9<sup>3</sup> = 729\n(10<sup>80</sup>)<sup>3</sup> = 10<sup>80 × 3</sup> = 10<sup>240</sup>"
-        },
-        {
-          "title": "Convert standard form",
-          "body": "729 × 10<sup>240</sup> = 7.29 × 10<sup>2</sup> × 10<sup>240</sup> = 7.29 × 10<sup>242</sup>"
+          "title": "Write in standard form",
+          "body": "\\[\n7.29\\times10^{2}\\times10^{240}=7.29\\times10^{242}\n\\]"
         }
       ],
-      "finalAnswer": "7.29 × 10<sup>242</sup>"
+      "finalAnswer": "\\(7.29\\times10^{242}\\)."
     },
     "all::Nov2025_4WM2H__Q14__p14-15__m05__Cumulative-Frequency-Diagrams": {
       "status": "checked",
@@ -477,182 +435,198 @@
     "all::Nov2025_4WM2H__Q15__p16-16__m04__Algebra-Toolkit": {
       "status": "checked",
       "checkedBy": "Dr Eslam Ahmed + Codex",
-      "updated": "2026-05-16T09:02:20",
+      "updated": "2026-12-26T16:00:00",
       "topicNote": "",
       "steps": [
         {
-          "title": "Part (a)(i) Angle D O",
-          "body": "**Part (a)(i) Angle *D**O**B*:**\n∠*D**O**B* = 2 × 48<sup>∘</sup> = 96<sup>∘</sup>"
+          "title": "(a)(i) Find angle DOB",
+          "body": "(a)(i)\n\n\\[\n\\angle DOB=2\\times48^\\circ=96^\\circ\n\\]"
         },
         {
-          "title": "Answer",
-          "body": "(a)(i) 96<sup>∘</sup>\n\n**Part (a)(ii) Reason:** The angle subtended by an arc at the centre is twice the angle subtended at the circumference.\n\n**Part (b)(i) Angle *B**C**D*:**\n∠*B**C**D* = 180<sup>∘</sup> − 48<sup>∘</sup> = 132<sup>∘</sup>"
+          "title": "(a)(ii) Give the reason",
+          "body": "(a)(ii) The angle at the centre is twice the angle at the circumference."
+        },
+        {
+          "title": "(b)(i) Find angle BCD",
+          "body": "(b)(i)\n\n\\[\n\\angle BCD=180^\\circ-48^\\circ=132^\\circ\n\\]"
+        },
+        {
+          "title": "(b)(ii) Give the reason",
+          "body": "(b)(ii) Opposite angles in a cyclic quadrilateral add up to \\(180^\\circ\\)."
         }
       ],
-      "finalAnswer": "(b)(i) 132<sup>∘</sup>\n\n**Part (b)(ii) Reason:** Opposite angles in a cyclic quadrilateral sum to 180<sup>∘</sup>."
+      "finalAnswer": "(a)(i) \\(96^\\circ\\), (a)(ii) the angle at the centre is twice the angle at the circumference, (b)(i) \\(132^\\circ\\), (b)(ii) opposite angles in a cyclic quadrilateral add up to \\(180^\\circ\\)."
     },
     "all::Nov2025_4WM2H__Q16__p17-17__m02__Algebra-Toolkit": {
       "status": "checked",
       "checkedBy": "Dr Eslam Ahmed + Codex",
-      "updated": "2026-05-16T09:02:20",
+      "updated": "2026-12-26T16:00:00",
       "topicNote": "",
       "steps": [
         {
-          "title": "Calculate value",
-          "body": "**Data (sorted):** 14, 15, 16, 18, 19, 20, 22, 25, 28, 40, 50.\nNumber of data points *n* = 11."
+          "title": "Find the quartiles",
+          "body": "There are \\(11\\) values in order. The lower quartile is the 3rd value, \\(16\\). The upper quartile is the 9th value, \\(28\\)."
         },
         {
-          "title": "Find median",
-          "body": "**Step 1: Find the Median (Q2).** The median is the $\\\\left(\\\\frac{11+1}{2}\\\\right) = 6^{\\\\text{th}}$ value.\nMedian = 20"
-        },
-        {
-          "title": "Find median",
-          "body": "**Step 2: Find Lower Quartile (Q1) and Upper Quartile (Q3).** Q1 is the median of the lower 5 values (14, 15, **16**, 18, 19).\n*Q*1 = 16\nQ3 is the median of the upper 5 values (22, 25, **28**, 40, 50).\n*Q*3 = 28"
-        },
-        {
-          "title": "Calculate statistic",
-          "body": "IQR = *Q*3 − *Q*1 = 28 − 16 = 12"
+          "title": "Interquartile range",
+          "body": "\\[\n28-16=12\\text{ minutes}\n\\]"
         }
       ],
-      "finalAnswer": "12 minutes"
+      "finalAnswer": "12 minutes."
     },
     "all::Nov2025_4WM2H__Q18__p18-18__m04__Algebra-Toolkit": {
       "status": "checked",
       "checkedBy": "Dr Eslam Ahmed + Codex",
-      "updated": "2026-05-16T09:02:20",
+      "updated": "2026-12-26T16:00:00",
       "topicNote": "",
       "steps": [
         {
-          "title": "Multiply both sides denominator",
-          "body": "$$p^2 = \\\\frac{7w + y}{cw + k}$$\n\n**Step 2: Multiply both sides by the denominator (*c**w*+*k*).**\n*p*<sup>2</sup>(*c**w*+*k*) = 7*w* + *y*"
+          "title": "Square both sides",
+          "body": "\\[\np^2=\\frac{7w+y}{cw+k}\n\\]"
         },
         {
-          "title": "Expand brackets",
-          "body": "*p*<sup>2</sup>*c**w* + *p*<sup>2</sup>*k* = 7*w* + *y*\n\n**Step 4: Collect all terms involving *w* on one side.**\n*p*<sup>2</sup>*c**w* − 7*w* = *y* − *p*<sup>2</sup>*k*\n\n**Step 5: Factor out *w*.**\n*w*(*p*<sup>2</sup>*c*−7) = *y* − *p*<sup>2</sup>*k*\n\n**Step 6: Divide to isolate *w*.**\n$$w = \\\\frac{y - p^2k}{p^2c - 7}$$"
+          "title": "Multiply by the denominator",
+          "body": "\\[\np^2(cw+k)=7w+y\n\\]\n\n\\[\ncp^2w+kp^2=7w+y\n\\]"
+        },
+        {
+          "title": "Collect the terms in w",
+          "body": "\\[\ncp^2w-7w=y-kp^2\n\\]\n\n\\[\nw\\left(cp^2-7\\right)=y-kp^2\n\\]"
+        },
+        {
+          "title": "Divide",
+          "body": "\\[\nw=\\frac{y-kp^2}{cp^2-7}\n\\]"
         }
       ],
-      "finalAnswer": "$w = \\\\frac{y - p^2k}{p^2c - 7}$"
+      "finalAnswer": "\\(w=\\frac{y-kp^2}{cp^2-7}\\)."
     },
     "all::Nov2025_4WM2H__Q19__p18-18__m02__Volume-Surface-Area": {
       "status": "checked",
       "checkedBy": "Dr Eslam Ahmed + Codex",
-      "updated": "2026-05-16T09:02:20",
+      "updated": "2026-12-26T16:00:00",
       "topicNote": "",
       "steps": [
         {
-          "title": "Evaluate fraction",
-          "body": "$$r = \\\\frac{24}{2} = 12 \\\\text{ cm}$$"
+          "title": "Find the radius",
+          "body": "\\[\n24\\div2=12\\text{ cm}\n\\]"
         },
         {
-          "title": "Calculate area",
-          "body": "Surface Area = 4*π**r*<sup>2</sup>\n = 4 × *π* × 12<sup>2</sup>\n = 4 × *π* × 144\n = 576*π* ≈ 1809.557... cm<sup>2</sup>\n\n**Step 3: Round to 3 significant figures.** 1809.557 → 1810 (the 1, 8, and 1 are the first three sig figs)."
+          "title": "Surface area of the sphere",
+          "body": "\\[\n4\\pi\\times12^2=576\\pi=1809.55\\ldots\\text{ cm}^2\n\\]"
         }
       ],
-      "finalAnswer": "1810 cm<sup>2</sup>"
+      "finalAnswer": "\\(1810\\text{ cm}^2\\)."
     },
     "all::Nov2025_4WM2H__Q20__p19-19__m05__Simultaneous-Equations": {
       "status": "checked",
       "checkedBy": "Dr Eslam Ahmed + Codex",
-      "updated": "2026-05-16T09:02:20",
+      "updated": "2026-12-26T16:00:00",
       "topicNote": "",
       "steps": [
         {
-          "title": "Substitute into equation",
-          "body": "**Step 1: Substitute *y* = (*x*+2) into the quadratic equation.**\n*x*<sup>2</sup> + (*x*+2)<sup>2</sup> = 3*x*(*x*+2) − 11"
+          "title": "Substitute",
+          "body": "Put \\(y=x+2\\) into the quadratic equation:\n\n\\[\nx^2+(x+2)^2=3x(x+2)-11\n\\]"
         },
         {
-          "title": "Expand brackets",
-          "body": "*x*<sup>2</sup> + (*x*<sup>2</sup>+4*x*+4) = 3*x*<sup>2</sup> + 6*x* − 11\n2*x*<sup>2</sup> + 4*x* + 4 = 3*x*<sup>2</sup> + 6*x* − 11"
+          "title": "Expand and simplify",
+          "body": "\\[\n2x^2+4x+4=3x^2+6x-11\n\\]\n\n\\[\nx^2+2x-15=0\n\\]"
         },
         {
-          "title": "Solve equation",
-          "body": "0 = 3*x*<sup>2</sup> − 2*x*<sup>2</sup> + 6*x* − 4*x* − 11 − 4\n*x*<sup>2</sup> + 2*x* − 15 = 0"
+          "title": "Factorise",
+          "body": "\\[\n(x+5)(x-3)=0\n\\]\n\n\\[\nx=-5\\quad\\text{or}\\quad x=3\n\\]"
         },
         {
-          "title": "Solve quadratic equation",
-          "body": "(*x*+5)(*x*−3) = 0\nSo, *x* =  − 5 or *x* = 3.\n\n**Step 5: Find corresponding *y* values using *y* = *x* + 2.**\n\nIf *x* =  − 5 ⟹ *y* =  − 5 + 2 =  − 3\n\nIf *x* = 3 ⟹ *y* = 3 + 2 = 5"
+          "title": "Find y",
+          "body": "Use \\(y=x+2\\):\n\n\\[\nx=-5:\\ y=-3\n\\]\n\n\\[\nx=3:\\ y=5\n\\]"
         }
       ],
-      "finalAnswer": "(−5,−3) and (3,5)"
+      "finalAnswer": "\\((-5,-3)\\) and \\((3,5)\\)."
     },
     "all::Nov2025_4WM2H__Q21__p20-21__m07__Functions": {
       "status": "checked",
       "checkedBy": "Dr Eslam Ahmed + Codex",
-      "updated": "2026-05-16T09:02:20",
+      "updated": "2026-12-26T16:00:00",
       "topicNote": "",
       "steps": [
         {
-          "title": "(a) Find g ( 1)",
-          "body": "**(a) Find *g*(−1):**\n*g*(−1) = 4(−1)<sup>2</sup> + 16(−1) − 9 = 4 − 16 − 9 =  − 21"
+          "title": "(a) Find g(-1)",
+          "body": "(a)\n\n\\[\ng(-1)=4(-1)^2+16(-1)-9=-21\n\\]"
         },
         {
-          "title": "Answer",
-          "body": "\\(a\\)  − 21\n\n**(b) Find *f**g*(*x*):**\n*f**g*(*x*) = *f*(*g*(*x*)) = 5(4*x*<sup>2</sup>+16*x*−9) − 3\n = 20*x*<sup>2</sup> + 80*x* − 45 − 3 = 20*x*<sup>2</sup> + 80*x* − 48"
+          "title": "(b) Find fg(x)",
+          "body": "(b)\n\n\\[\nfg(x)=5\\left(4x^2+16x-9\\right)-3\n\\]\n\n\\[\nfg(x)=20x^2+80x-48\n\\]"
         },
         {
-          "title": "Answer",
-          "body": "\\(b\\) 20*x*<sup>2</sup> + 80*x* − 48\n\nLet *y* = 4*x*<sup>2</sup> + 16*x* − 9. We must rearrange to make *x* the subject.\n\n**Step 1: Complete the square for the *x* terms.**\n*y* = 4(*x*<sup>2</sup>+4*x*) − 9\n*y* = 4((*x*+2)<sup>2</sup>−4) − 9\n*y* = 4(*x*+2)<sup>2</sup> − 16 − 9\n*y* = 4(*x*+2)<sup>2</sup> − 25\n\n**Step 2: Rearrange for *x*.**\n*y* + 25 = 4(*x*+2)<sup>2</sup>\n$$\\\\frac{y + 25}{4} = (x + 2)^2$$\n$$x + 2 = \\\\pm\\\\sqrt{\\\\frac{y + 25}{4}}$$\n\nSince *x* ≥  − 2, *x* + 2 is positive, so we take the positive root.\n$$x + 2 = \\\\frac{\\\\sqrt{y + 25}}{2}$$\n$$x = \\\\frac{\\\\sqrt{y + 25}}{2} - 2$$\n\n**Step 3: Swap *y* for *x* to write the inverse function.**"
+          "title": "(c) Complete the square",
+          "body": "(c)\n\n\\[\ny=4\\left(x^2+4x\\right)-9\n\\]\n\n\\[\ny=4(x+2)^2-16-9\n\\]\n\n\\[\ny=4(x+2)^2-25\n\\]"
+        },
+        {
+          "title": "Make x the subject",
+          "body": "\\(x\\ge-2\\), so take the positive root:\n\n\\[\n(x+2)^2=\\frac{y+25}{4}\n\\]\n\n\\[\nx=\\frac{\\sqrt{y+25}}{2}-2\n\\]"
+        },
+        {
+          "title": "Write the inverse function",
+          "body": "\\[\ng^{-1}(x)=\\frac{\\sqrt{x+25}}{2}-2\n\\]"
         }
       ],
-      "finalAnswer": "$g^{-1}(x) = \\\\frac{\\\\sqrt{x + 25}}{2} - 2$\n\nWhen finding the inverse of a quadratic, always complete the square. The restricted domain (*x* ≥  − 2) tells you whether to take the positive or negative square root!"
+      "finalAnswer": "(a) \\(-21\\), (b) \\(20x^2+80x-48\\), (c) \\(g^{-1}(x)=\\frac{\\sqrt{x+25}}{2}-2\\)."
     },
     "all::Nov2025_4WM2H__Q22__p22-22__m06__Coordinate-Geometry": {
       "status": "checked",
       "checkedBy": "Dr Eslam Ahmed + Codex",
-      "updated": "2026-05-16T09:02:20",
+      "updated": "2026-12-26T16:00:00",
       "topicNote": "",
       "steps": [
         {
-          "title": "Find the gradient",
-          "body": "$$\\\\frac{dy}{dx} = 3x^2 - 16$$"
+          "title": "Differentiate",
+          "body": "\\[\n\\frac{dy}{dx}=3x^2-16\n\\]"
         },
         {
-          "title": "Find the gradient",
-          "body": "3*x*<sup>2</sup> − 16 = 11\n3*x*<sup>2</sup> = 27\n*x*<sup>2</sup> = 9 ⟹ *x* = 3 or *x* =  − 3"
+          "title": "Use the gradient 11",
+          "body": "\\[\n3x^2-16=11\n\\]\n\n\\[\nx^2=9\n\\]\n\n\\[\nx=3\\quad\\text{or}\\quad x=-3\n\\]"
         },
         {
-          "title": "Solve inequality",
-          "body": "For *x* = 3: *y* = (3)<sup>3</sup> − 16(3) + 7 = 27 − 48 + 7 =  − 14"
+          "title": "Find the points on the curve",
+          "body": "\\[\nx=3:\\ y=27-48+7=-14\n\\]\n\n\\[\nx=-3:\\ y=-27+48+7=28\n\\]"
         },
         {
-          "title": "Solve inequality",
-          "body": "For *x* =  − 3: *y* = (−3)<sup>3</sup> − 16(−3) + 7 =  − 27 + 48 + 7 = 28"
-        },
-        {
-          "title": "Use trigonometry",
-          "body": "**Step 4: Find the y-intercept (*b*) for each tangent (*y* = 11*x* + *b*).**\n\nUsing (3,−14):\n − 14 = 11(3) + *b* ⟹  − 14 = 33 + *b* ⟹ *b* =  − 47\n\nUsing (−3,28):\n28 = 11(−3) + *b* ⟹ 28 =  − 33 + *b* ⟹ *b* = 61"
+          "title": "Find b for each tangent",
+          "body": "Use \\(y=11x+b\\):\n\n\\[\n-14=33+b,\\quad b=-47\n\\]\n\n\\[\n28=-33+b,\\quad b=61\n\\]"
         }
       ],
-      "finalAnswer": "*b* =  − 47 and 61"
+      "finalAnswer": "\\(b=-47\\) and \\(b=61\\)."
     },
     "all::Nov2025_4WM2H__Q24__p24-25__m06__Vectors": {
       "status": "checked",
       "checkedBy": "Dr Eslam Ahmed + Codex",
-      "updated": "2026-05-16T09:02:20",
+      "updated": "2026-12-26T16:00:00",
       "topicNote": "",
       "steps": [
         {
-          "title": "(a) Find $\\\\overrightarrow{AC}$",
-          "body": "$$\\\\overrightarrow{AC} = \\\\overrightarrow{AO} + \\\\overrightarrow{OC} = -\\\\overrightarrow{OA} + \\\\overrightarrow{OC} = -5\\\\mathbf{a} + 10\\\\mathbf{b}$$"
+          "title": "(a) Find the vector AC",
+          "body": "(a)\n\n\\[\n\\overrightarrow{AC}=\\overrightarrow{AO}+\\overrightarrow{OC}=-5\\mathbf{a}+10\\mathbf{b}\n\\]"
         },
         {
-          "title": "Answer",
-          "body": "\\(a\\)  − 5**a** + 10**b**"
+          "title": "(b) Find the vector OB",
+          "body": "(b)\n\n\\[\n\\overrightarrow{OB}=\\overrightarrow{OA}+\\overrightarrow{AB}=5\\mathbf{a}+2\\mathbf{a}+4\\mathbf{b}=7\\mathbf{a}+4\\mathbf{b}\n\\]"
         },
         {
-          "title": "(b) Find $\\\\overrightarrow{OB}$",
-          "body": "$$\\\\overrightarrow{OB} = \\\\overrightarrow{OA} + \\\\overrightarrow{AB} = 5\\\\mathbf{a} + (2\\\\mathbf{a} + 4\\\\mathbf{b}) = 7\\\\mathbf{a} + 4\\\\mathbf{b}$$"
+          "title": "(c) Write OP in two ways",
+          "body": "(c) \\(P\\) is on \\(OB\\) and on \\(AC\\):\n\n\\[\n\\overrightarrow{OP}=\\lambda(7\\mathbf{a}+4\\mathbf{b})\n\\]\n\n\\[\n\\overrightarrow{OP}=5\\mathbf{a}+\\mu(-5\\mathbf{a}+10\\mathbf{b})\n\\]"
         },
         {
-          "title": "Answer",
-          "body": "\\(b\\) 7**a** + 4**b**\n\n**Step 1: Set up vector equations for $\\\\overrightarrow{OP}$.** Since *O**P**B* is a straight line, $\\\\overrightarrow{OP}$ is a scalar multiple of $\\\\overrightarrow{OB}$. Let this be *λ*.\n$$\\\\overrightarrow{OP} = \\\\lambda(7\\\\mathbf{a} + 4\\\\mathbf{b}) = 7\\\\lambda\\\\mathbf{a} + 4\\\\lambda\\\\mathbf{b}$$\n\nSince *P* lies on the straight line *A**C*, $\\\\overrightarrow{AP} = \\\\mu\\\\overrightarrow{AC}$ for some scalar *μ*.\n$$\\\\overrightarrow{OP} = \\\\overrightarrow{OA} + \\\\overrightarrow{AP} = 5\\\\mathbf{a} + \\\\mu(-5\\\\mathbf{a} + 10\\\\mathbf{b})$$\n$$\\\\overrightarrow{OP} = (5 - 5\\\\mu)\\\\mathbf{a} + 10\\\\mu\\\\mathbf{b}$$\n\n**Step 2: Equate the coefficients of **a** and **b**.**\n7*λ* = 5 − 5*μ*  — (1)\n$$4\\\\lambda = 10\\\\mu \\\\implies \\\\mu = \\\\frac{4}{10}\\\\lambda = 0.4\\\\lambda \\\\quad \\\\text{--- (2)}$$\n\n**Step 3: Solve for *λ*.** Substitute (2) into (1):\n7*λ* = 5 − 5(0.4*λ*)\n7*λ* = 5 − 2*λ*\n$$9\\\\lambda = 5 \\\\implies \\\\lambda = \\\\frac{5}{9}$$"
+          "title": "Compare the coefficients",
+          "body": "\\[\n7\\lambda=5-5\\mu\n\\]\n\n\\[\n4\\lambda=10\\mu\n\\]"
         },
         {
-          "title": "Evaluate fraction",
-          "body": "$$\\\\overrightarrow{OP} = \\\\frac{5}{9}(7\\\\mathbf{a} + 4\\\\mathbf{b}) = \\\\frac{35}{9}\\\\mathbf{a} + \\\\frac{20}{9}\\\\mathbf{b}$$"
+          "title": "Solve",
+          "body": "From the second equation, \\(\\mu=0.4\\lambda\\):\n\n\\[\n7\\lambda=5-2\\lambda\n\\]\n\n\\[\n\\lambda=\\frac59\n\\]"
+        },
+        {
+          "title": "Find the vector OP",
+          "body": "\\[\n\\overrightarrow{OP}=\\frac59(7\\mathbf{a}+4\\mathbf{b})=\\frac{35}{9}\\mathbf{a}+\\frac{20}{9}\\mathbf{b}\n\\]"
         }
       ],
-      "finalAnswer": "$\\\\frac{35}{9}\\\\mathbf{a} + \\\\frac{20}{9}\\\\mathbf{b}$"
+      "finalAnswer": "(a) \\(-5\\mathbf{a}+10\\mathbf{b}\\), (b) \\(7\\mathbf{a}+4\\mathbf{b}\\), (c) \\(\\frac{35}{9}\\mathbf{a}+\\frac{20}{9}\\mathbf{b}\\)."
     },
     "all::Nov2025_4WM2H__Q25__p26-26__m03__Algebra-Toolkit": {
       "status": "checked",
@@ -678,106 +652,114 @@
     "expertise::Nov2025_4WM2H__Q20__p19-19__m05__Simultaneous-Equations": {
       "status": "checked",
       "checkedBy": "Dr Eslam Ahmed + Codex",
-      "updated": "2026-05-16T09:02:20",
+      "updated": "2026-12-26T16:00:00",
       "topicNote": "",
       "steps": [
         {
-          "title": "Substitute into equation",
-          "body": "**Step 1: Substitute *y* = (*x*+2) into the quadratic equation.**\n*x*<sup>2</sup> + (*x*+2)<sup>2</sup> = 3*x*(*x*+2) − 11"
+          "title": "Substitute",
+          "body": "Put \\(y=x+2\\) into the quadratic equation:\n\n\\[\nx^2+(x+2)^2=3x(x+2)-11\n\\]"
         },
         {
-          "title": "Expand brackets",
-          "body": "*x*<sup>2</sup> + (*x*<sup>2</sup>+4*x*+4) = 3*x*<sup>2</sup> + 6*x* − 11\n2*x*<sup>2</sup> + 4*x* + 4 = 3*x*<sup>2</sup> + 6*x* − 11"
+          "title": "Expand and simplify",
+          "body": "\\[\n2x^2+4x+4=3x^2+6x-11\n\\]\n\n\\[\nx^2+2x-15=0\n\\]"
         },
         {
-          "title": "Solve equation",
-          "body": "0 = 3*x*<sup>2</sup> − 2*x*<sup>2</sup> + 6*x* − 4*x* − 11 − 4\n*x*<sup>2</sup> + 2*x* − 15 = 0"
+          "title": "Factorise",
+          "body": "\\[\n(x+5)(x-3)=0\n\\]\n\n\\[\nx=-5\\quad\\text{or}\\quad x=3\n\\]"
         },
         {
-          "title": "Solve quadratic equation",
-          "body": "(*x*+5)(*x*−3) = 0\nSo, *x* =  − 5 or *x* = 3.\n\n**Step 5: Find corresponding *y* values using *y* = *x* + 2.**\n\nIf *x* =  − 5 ⟹ *y* =  − 5 + 2 =  − 3\n\nIf *x* = 3 ⟹ *y* = 3 + 2 = 5"
+          "title": "Find y",
+          "body": "Use \\(y=x+2\\):\n\n\\[\nx=-5:\\ y=-3\n\\]\n\n\\[\nx=3:\\ y=5\n\\]"
         }
       ],
-      "finalAnswer": "(−5,−3) and (3,5)"
+      "finalAnswer": "\\((-5,-3)\\) and \\((3,5)\\)."
     },
     "expertise::Nov2025_4WM2H__Q21__p20-21__m07__Functions": {
       "status": "checked",
       "checkedBy": "Dr Eslam Ahmed + Codex",
-      "updated": "2026-05-16T09:02:20",
+      "updated": "2026-12-26T16:00:00",
       "topicNote": "",
       "steps": [
         {
-          "title": "(a) Find g ( 1)",
-          "body": "**(a) Find *g*(−1):**\n*g*(−1) = 4(−1)<sup>2</sup> + 16(−1) − 9 = 4 − 16 − 9 =  − 21"
+          "title": "(a) Find g(-1)",
+          "body": "(a)\n\n\\[\ng(-1)=4(-1)^2+16(-1)-9=-21\n\\]"
         },
         {
-          "title": "Answer",
-          "body": "\\(a\\)  − 21\n\n**(b) Find *f**g*(*x*):**\n*f**g*(*x*) = *f*(*g*(*x*)) = 5(4*x*<sup>2</sup>+16*x*−9) − 3\n = 20*x*<sup>2</sup> + 80*x* − 45 − 3 = 20*x*<sup>2</sup> + 80*x* − 48"
+          "title": "(b) Find fg(x)",
+          "body": "(b)\n\n\\[\nfg(x)=5\\left(4x^2+16x-9\\right)-3\n\\]\n\n\\[\nfg(x)=20x^2+80x-48\n\\]"
         },
         {
-          "title": "Answer",
-          "body": "\\(b\\) 20*x*<sup>2</sup> + 80*x* − 48\n\nLet *y* = 4*x*<sup>2</sup> + 16*x* − 9. We must rearrange to make *x* the subject.\n\n**Step 1: Complete the square for the *x* terms.**\n*y* = 4(*x*<sup>2</sup>+4*x*) − 9\n*y* = 4((*x*+2)<sup>2</sup>−4) − 9\n*y* = 4(*x*+2)<sup>2</sup> − 16 − 9\n*y* = 4(*x*+2)<sup>2</sup> − 25\n\n**Step 2: Rearrange for *x*.**\n*y* + 25 = 4(*x*+2)<sup>2</sup>\n$$\\\\frac{y + 25}{4} = (x + 2)^2$$\n$$x + 2 = \\\\pm\\\\sqrt{\\\\frac{y + 25}{4}}$$\n\nSince *x* ≥  − 2, *x* + 2 is positive, so we take the positive root.\n$$x + 2 = \\\\frac{\\\\sqrt{y + 25}}{2}$$\n$$x = \\\\frac{\\\\sqrt{y + 25}}{2} - 2$$\n\n**Step 3: Swap *y* for *x* to write the inverse function.**"
+          "title": "(c) Complete the square",
+          "body": "(c)\n\n\\[\ny=4\\left(x^2+4x\\right)-9\n\\]\n\n\\[\ny=4(x+2)^2-16-9\n\\]\n\n\\[\ny=4(x+2)^2-25\n\\]"
+        },
+        {
+          "title": "Make x the subject",
+          "body": "\\(x\\ge-2\\), so take the positive root:\n\n\\[\n(x+2)^2=\\frac{y+25}{4}\n\\]\n\n\\[\nx=\\frac{\\sqrt{y+25}}{2}-2\n\\]"
+        },
+        {
+          "title": "Write the inverse function",
+          "body": "\\[\ng^{-1}(x)=\\frac{\\sqrt{x+25}}{2}-2\n\\]"
         }
       ],
-      "finalAnswer": "$g^{-1}(x) = \\\\frac{\\\\sqrt{x + 25}}{2} - 2$\n\nWhen finding the inverse of a quadratic, always complete the square. The restricted domain (*x* ≥  − 2) tells you whether to take the positive or negative square root!"
+      "finalAnswer": "(a) \\(-21\\), (b) \\(20x^2+80x-48\\), (c) \\(g^{-1}(x)=\\frac{\\sqrt{x+25}}{2}-2\\)."
     },
     "expertise::Nov2025_4WM2H__Q22__p22-22__m06__Coordinate-Geometry": {
       "status": "checked",
       "checkedBy": "Dr Eslam Ahmed + Codex",
-      "updated": "2026-05-16T09:02:20",
+      "updated": "2026-12-26T16:00:00",
       "topicNote": "",
       "steps": [
         {
-          "title": "Find the gradient",
-          "body": "$$\\\\frac{dy}{dx} = 3x^2 - 16$$"
+          "title": "Differentiate",
+          "body": "\\[\n\\frac{dy}{dx}=3x^2-16\n\\]"
         },
         {
-          "title": "Find the gradient",
-          "body": "3*x*<sup>2</sup> − 16 = 11\n3*x*<sup>2</sup> = 27\n*x*<sup>2</sup> = 9 ⟹ *x* = 3 or *x* =  − 3"
+          "title": "Use the gradient 11",
+          "body": "\\[\n3x^2-16=11\n\\]\n\n\\[\nx^2=9\n\\]\n\n\\[\nx=3\\quad\\text{or}\\quad x=-3\n\\]"
         },
         {
-          "title": "Solve inequality",
-          "body": "For *x* = 3: *y* = (3)<sup>3</sup> − 16(3) + 7 = 27 − 48 + 7 =  − 14"
+          "title": "Find the points on the curve",
+          "body": "\\[\nx=3:\\ y=27-48+7=-14\n\\]\n\n\\[\nx=-3:\\ y=-27+48+7=28\n\\]"
         },
         {
-          "title": "Solve inequality",
-          "body": "For *x* =  − 3: *y* = (−3)<sup>3</sup> − 16(−3) + 7 =  − 27 + 48 + 7 = 28"
-        },
-        {
-          "title": "Use trigonometry",
-          "body": "**Step 4: Find the y-intercept (*b*) for each tangent (*y* = 11*x* + *b*).**\n\nUsing (3,−14):\n − 14 = 11(3) + *b* ⟹  − 14 = 33 + *b* ⟹ *b* =  − 47\n\nUsing (−3,28):\n28 = 11(−3) + *b* ⟹ 28 =  − 33 + *b* ⟹ *b* = 61"
+          "title": "Find b for each tangent",
+          "body": "Use \\(y=11x+b\\):\n\n\\[\n-14=33+b,\\quad b=-47\n\\]\n\n\\[\n28=-33+b,\\quad b=61\n\\]"
         }
       ],
-      "finalAnswer": "*b* =  − 47 and 61"
+      "finalAnswer": "\\(b=-47\\) and \\(b=61\\)."
     },
     "expertise::Nov2025_4WM2H__Q24__p24-25__m06__Vectors": {
       "status": "checked",
       "checkedBy": "Dr Eslam Ahmed + Codex",
-      "updated": "2026-05-16T09:02:20",
+      "updated": "2026-12-26T16:00:00",
       "topicNote": "",
       "steps": [
         {
-          "title": "(a) Find $\\\\overrightarrow{AC}$",
-          "body": "$$\\\\overrightarrow{AC} = \\\\overrightarrow{AO} + \\\\overrightarrow{OC} = -\\\\overrightarrow{OA} + \\\\overrightarrow{OC} = -5\\\\mathbf{a} + 10\\\\mathbf{b}$$"
+          "title": "(a) Find the vector AC",
+          "body": "(a)\n\n\\[\n\\overrightarrow{AC}=\\overrightarrow{AO}+\\overrightarrow{OC}=-5\\mathbf{a}+10\\mathbf{b}\n\\]"
         },
         {
-          "title": "Answer",
-          "body": "\\(a\\)  − 5**a** + 10**b**"
+          "title": "(b) Find the vector OB",
+          "body": "(b)\n\n\\[\n\\overrightarrow{OB}=\\overrightarrow{OA}+\\overrightarrow{AB}=5\\mathbf{a}+2\\mathbf{a}+4\\mathbf{b}=7\\mathbf{a}+4\\mathbf{b}\n\\]"
         },
         {
-          "title": "(b) Find $\\\\overrightarrow{OB}$",
-          "body": "$$\\\\overrightarrow{OB} = \\\\overrightarrow{OA} + \\\\overrightarrow{AB} = 5\\\\mathbf{a} + (2\\\\mathbf{a} + 4\\\\mathbf{b}) = 7\\\\mathbf{a} + 4\\\\mathbf{b}$$"
+          "title": "(c) Write OP in two ways",
+          "body": "(c) \\(P\\) is on \\(OB\\) and on \\(AC\\):\n\n\\[\n\\overrightarrow{OP}=\\lambda(7\\mathbf{a}+4\\mathbf{b})\n\\]\n\n\\[\n\\overrightarrow{OP}=5\\mathbf{a}+\\mu(-5\\mathbf{a}+10\\mathbf{b})\n\\]"
         },
         {
-          "title": "Answer",
-          "body": "\\(b\\) 7**a** + 4**b**\n\n**Step 1: Set up vector equations for $\\\\overrightarrow{OP}$.** Since *O**P**B* is a straight line, $\\\\overrightarrow{OP}$ is a scalar multiple of $\\\\overrightarrow{OB}$. Let this be *λ*.\n$$\\\\overrightarrow{OP} = \\\\lambda(7\\\\mathbf{a} + 4\\\\mathbf{b}) = 7\\\\lambda\\\\mathbf{a} + 4\\\\lambda\\\\mathbf{b}$$\n\nSince *P* lies on the straight line *A**C*, $\\\\overrightarrow{AP} = \\\\mu\\\\overrightarrow{AC}$ for some scalar *μ*.\n$$\\\\overrightarrow{OP} = \\\\overrightarrow{OA} + \\\\overrightarrow{AP} = 5\\\\mathbf{a} + \\\\mu(-5\\\\mathbf{a} + 10\\\\mathbf{b})$$\n$$\\\\overrightarrow{OP} = (5 - 5\\\\mu)\\\\mathbf{a} + 10\\\\mu\\\\mathbf{b}$$\n\n**Step 2: Equate the coefficients of **a** and **b**.**\n7*λ* = 5 − 5*μ*  — (1)\n$$4\\\\lambda = 10\\\\mu \\\\implies \\\\mu = \\\\frac{4}{10}\\\\lambda = 0.4\\\\lambda \\\\quad \\\\text{--- (2)}$$\n\n**Step 3: Solve for *λ*.** Substitute (2) into (1):\n7*λ* = 5 − 5(0.4*λ*)\n7*λ* = 5 − 2*λ*\n$$9\\\\lambda = 5 \\\\implies \\\\lambda = \\\\frac{5}{9}$$"
+          "title": "Compare the coefficients",
+          "body": "\\[\n7\\lambda=5-5\\mu\n\\]\n\n\\[\n4\\lambda=10\\mu\n\\]"
         },
         {
-          "title": "Evaluate fraction",
-          "body": "$$\\\\overrightarrow{OP} = \\\\frac{5}{9}(7\\\\mathbf{a} + 4\\\\mathbf{b}) = \\\\frac{35}{9}\\\\mathbf{a} + \\\\frac{20}{9}\\\\mathbf{b}$$"
+          "title": "Solve",
+          "body": "From the second equation, \\(\\mu=0.4\\lambda\\):\n\n\\[\n7\\lambda=5-2\\lambda\n\\]\n\n\\[\n\\lambda=\\frac59\n\\]"
+        },
+        {
+          "title": "Find the vector OP",
+          "body": "\\[\n\\overrightarrow{OP}=\\frac59(7\\mathbf{a}+4\\mathbf{b})=\\frac{35}{9}\\mathbf{a}+\\frac{20}{9}\\mathbf{b}\n\\]"
         }
       ],
-      "finalAnswer": "$\\\\frac{35}{9}\\\\mathbf{a} + \\\\frac{20}{9}\\\\mathbf{b}$"
+      "finalAnswer": "(a) \\(-5\\mathbf{a}+10\\mathbf{b}\\), (b) \\(7\\mathbf{a}+4\\mathbf{b}\\), (c) \\(\\frac{35}{9}\\mathbf{a}+\\frac{20}{9}\\mathbf{b}\\)."
     },
     "expertise::Nov2025_4WM2H__Q25__p26-26__m03__Algebra-Toolkit": {
       "status": "checked",
