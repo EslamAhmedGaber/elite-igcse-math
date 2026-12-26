@@ -456,27 +456,23 @@
     "all::Nov2025_4WM2H__Q14__p14-15__m05__Cumulative-Frequency-Diagrams": {
       "status": "checked",
       "checkedBy": "Dr Eslam Ahmed + Codex",
-      "updated": "2026-05-16T09:02:20",
+      "updated": "2026-12-26T12:00:00",
       "topicNote": "",
       "steps": [
         {
-          "title": "Part (a) Median Total plants",
-          "body": "**Part (a) Median:** Total plants = 40. The median position is at cumulative frequency = 40/2 = 20. Reading across from CF = 20 to the curve and down to the x-axis gives:"
+          "title": "(a) Median",
+          "body": "(a) There are \\(40\\) plants, so read at cumulative frequency \\(20\\). The median is about \\(27\\) cm."
         },
         {
-          "title": "Answer",
-          "body": "\\(a\\) 30 cm"
+          "title": "(b) Interquartile range",
+          "body": "(b) At cumulative frequency \\(10\\), the lower quartile is about \\(19\\) cm. At cumulative frequency \\(30\\), the upper quartile is about \\(35\\) cm.\n\n\\[\n35-19=16\\text{ cm}\n\\]"
         },
         {
-          "title": "Part (b) Interquartile Range (IQR)",
-          "body": "Lower Quartile (Q1) is at CF = 10. Reading the graph ⟹ Height = 20 cm.\n\nUpper Quartile (Q3) is at CF = 30. Reading the graph ⟹ Height = 40 cm.\n\nIQR = *Q*3 − *Q*1 = 40 − 20 = 20 cm"
-        },
-        {
-          "title": "Answer",
-          "body": "\\(b\\) 20 cm\n\n**Part (c) Premium plants revenue:** Premium plants have height  \\> 40 cm. From the graph, cumulative frequency at 40 cm is 30. This means 30 plants are ≤ 40 cm.\nNumber of premium plants = 40 − 30 = 10 plants\nTotal Money = 10 plants × 30 euros = 300 euros"
+          "title": "(c) Premium plants",
+          "body": "(c) At \\(40\\) cm the cumulative frequency is \\(34\\).\n\n\\[\n40-34=6\\text{ premium plants}\n\\]\n\n\\[\n6\\times30=180\\text{ euros}\n\\]"
         }
       ],
-      "finalAnswer": "\\(c\\) 300 euros"
+      "finalAnswer": "(a) about \\(27\\) cm, (b) about \\(16\\) cm, (c) \\(180\\) euros."
     },
     "all::Nov2025_4WM2H__Q15__p16-16__m04__Algebra-Toolkit": {
       "status": "checked",
@@ -661,19 +657,23 @@
     "all::Nov2025_4WM2H__Q25__p26-26__m03__Algebra-Toolkit": {
       "status": "checked",
       "checkedBy": "Dr Eslam Ahmed + Codex",
-      "updated": "2026-05-16T09:02:20",
+      "updated": "2026-12-26T12:00:00",
       "topicNote": "",
       "steps": [
         {
-          "title": "The transformation y f (4",
-          "body": "The transformation *y* = *f*(4*x*) represents a horizontal stretch by a scale factor of $\\\\frac{1}{4}$. The x-coordinate is multiplied by $\\\\frac{1}{4}$ while the y-coordinate stays the same.\n$$\\\\text{New minimum} = \\\\left(8 \\\\times \\\\frac{1}{4}, 1\\\\right) = (2, 1)$$"
+          "title": "(a) New minimum point",
+          "body": "(a) \\(y=f(4x)\\) divides each \\(x\\)-coordinate by \\(4\\) and keeps \\(y\\).\n\n\\[\n\\left(8\\div4,\\ 1\\right)=(2,1)\n\\]"
         },
         {
-          "title": "Answer",
-          "body": "(2,1)\n\n**Step 1: Find the vertical shift *b*.** The standard *y* = cos (*x*) graph fluctuates between  − 1 and 1, centered at *y* = 0. The given graph fluctuates between a minimum of *y* = 1 and a maximum of *y* = 3. The center line is $\\\\frac{3 + 1}{2} = 2$. Therefore, *b* = 2.\n\n**Step 2: Find the frequency multiplier *a*.** The period of the given graph completes one full cycle between *x* = 0 and *x* = 90<sup>∘</sup> (it starts at 3, dips to 1, and returns to 3 at 90<sup>∘</sup>). The standard cosine period is 360<sup>∘</sup>.\n$$\\\\text{Period} = \\\\frac{360^\\\\circ}{a}$$\n$$90^\\\\circ = \\\\frac{360^\\\\circ}{a} \\\\implies a = 4$$"
+          "title": "(b)(i) Find a",
+          "body": "(b)(i) The graph has \\(3\\) full cycles from \\(0^\\circ\\) to \\(360^\\circ\\), so one cycle is \\(120^\\circ\\).\n\n\\[\na=\\frac{360}{120}=3\n\\]"
+        },
+        {
+          "title": "(b)(ii) Find b",
+          "body": "(b)(ii) The middle line is halfway between \\(1\\) and \\(3\\).\n\n\\[\nb=\\frac{3+1}{2}=2\n\\]"
         }
       ],
-      "finalAnswer": "*a* = 4,  *b* = 2"
+      "finalAnswer": "(a) \\((2,1)\\), (b) \\(a=3\\), \\(b=2\\)."
     },
     "expertise::Nov2025_4WM2H__Q20__p19-19__m05__Simultaneous-Equations": {
       "status": "checked",
@@ -782,19 +782,23 @@
     "expertise::Nov2025_4WM2H__Q25__p26-26__m03__Algebra-Toolkit": {
       "status": "checked",
       "checkedBy": "Dr Eslam Ahmed + Codex",
-      "updated": "2026-05-16T09:02:20",
+      "updated": "2026-12-26T12:00:00",
       "topicNote": "",
       "steps": [
         {
-          "title": "The transformation y f (4",
-          "body": "The transformation *y* = *f*(4*x*) represents a horizontal stretch by a scale factor of $\\\\frac{1}{4}$. The x-coordinate is multiplied by $\\\\frac{1}{4}$ while the y-coordinate stays the same.\n$$\\\\text{New minimum} = \\\\left(8 \\\\times \\\\frac{1}{4}, 1\\\\right) = (2, 1)$$"
+          "title": "(a) New minimum point",
+          "body": "(a) \\(y=f(4x)\\) divides each \\(x\\)-coordinate by \\(4\\) and keeps \\(y\\).\n\n\\[\n\\left(8\\div4,\\ 1\\right)=(2,1)\n\\]"
         },
         {
-          "title": "Answer",
-          "body": "(2,1)\n\n**Step 1: Find the vertical shift *b*.** The standard *y* = cos (*x*) graph fluctuates between  − 1 and 1, centered at *y* = 0. The given graph fluctuates between a minimum of *y* = 1 and a maximum of *y* = 3. The center line is $\\\\frac{3 + 1}{2} = 2$. Therefore, *b* = 2.\n\n**Step 2: Find the frequency multiplier *a*.** The period of the given graph completes one full cycle between *x* = 0 and *x* = 90<sup>∘</sup> (it starts at 3, dips to 1, and returns to 3 at 90<sup>∘</sup>). The standard cosine period is 360<sup>∘</sup>.\n$$\\\\text{Period} = \\\\frac{360^\\\\circ}{a}$$\n$$90^\\\\circ = \\\\frac{360^\\\\circ}{a} \\\\implies a = 4$$"
+          "title": "(b)(i) Find a",
+          "body": "(b)(i) The graph has \\(3\\) full cycles from \\(0^\\circ\\) to \\(360^\\circ\\), so one cycle is \\(120^\\circ\\).\n\n\\[\na=\\frac{360}{120}=3\n\\]"
+        },
+        {
+          "title": "(b)(ii) Find b",
+          "body": "(b)(ii) The middle line is halfway between \\(1\\) and \\(3\\).\n\n\\[\nb=\\frac{3+1}{2}=2\n\\]"
         }
       ],
-      "finalAnswer": "*a* = 4,  *b* = 2"
+      "finalAnswer": "(a) \\((2,1)\\), (b) \\(a=3\\), \\(b=2\\)."
     }
   }
 }

@@ -491,7 +491,7 @@
     "all::Jan2021_P2H__Q17__p18-19__m07__Volume-and-Surface-Area": {
       "status": "checked",
       "checkedBy": "Dr Eslam Ahmed + Codex",
-      "updated": "2026-05-06T07:57:33",
+      "updated": "2026-12-26T12:00:00",
       "topicNote": "Corrected to volume and surface area. The largest part is total surface area of a prism.",
       "steps": [
         {
@@ -515,15 +515,15 @@
           "body": "The length of the prism is \\(24\\) cm, so the total surface area is\n\\[\n2(650)+106(24)=3844\n\\]"
         },
         {
-          "title": "Use trigonometry",
-          "body": "For the angle between \\(AF\\) and the horizontal plane, the horizontal projection has length\n\\[\n\\sqrt{24^2+4.5^2}\n\\]"
+          "title": "Find the projection of AF",
+          "body": "\\(F\\) is vertically above a point on the base. Measured along \\(AD\\), this point is \\(37-4.5=32.5\\) cm from \\(A\\). It is \\(24\\) cm back, so the projection of \\(AF\\) on the plane has length\n\\[\n\\sqrt{32.5^2+24^2}=40.4\\ldots\n\\]"
         },
         {
           "title": "Use trigonometry",
-          "body": "The vertical height is \\(20\\), so\n\\[\n\\tan\\theta=\\frac{20}{\\sqrt{24^2+4.5^2}}\n\\]\n\n\\[\n\\theta=39.3^\\circ\n\\]"
+          "body": "The vertical height is \\(20\\) cm, so\n\\[\n\\tan\\theta=\\frac{20}{40.4\\ldots}\n\\]\n\n\\[\n\\theta=26.3^\\circ\n\\]"
         }
       ],
-      "finalAnswer": "\\(3844\\text{ cm}^2\\), and \\(39.3^\\circ\\)."
+      "finalAnswer": "\\(3844\\text{ cm}^2\\), and \\(26.3^\\circ\\)."
     },
     "all::Jan2021_P2H__Q02__p04-04__m03__Statistics-Toolkit": {
       "status": "checked",

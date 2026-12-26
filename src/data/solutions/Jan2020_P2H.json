@@ -304,35 +304,23 @@
     "all::Jan2020_P2H__Q15__p15-15__m03__Graphs-of-Functions": {
       "status": "checked",
       "checkedBy": "Dr Eslam Ahmed + Codex",
-      "updated": "2026-05-06T12:16:55",
+      "updated": "2026-12-26T12:00:00",
       "topicNote": "Correct. This is matching equations to graph shapes.",
       "steps": [
         {
-          "title": "Solve equation",
-          "body": "For\n\\[\ny=-\\frac{2}{x^2}\n\\]\nthe graph is negative on both sides of the \\(y\\)-axis and is symmetrical in the \\(y\\)-axis."
+          "title": "Graph of 2 over x squared",
+          "body": "For\n\\[\ny=\\frac{2}{x^2}\n\\]\n\\(x^2\\) is always positive, so \\(y\\) is positive on both sides of the \\(y\\)-axis. This is Graph C."
         },
         {
-          "title": "This is Graph D",
-          "body": "This is Graph D."
+          "title": "Graph of the negative cubic",
+          "body": "For\n\\[\ny=-\\frac12x^3\n\\]\nthe graph is a decreasing cubic through the origin. This is Graph B."
         },
         {
-          "title": "Solve equation",
-          "body": "For\n\\[\ny=-\\frac12x^3\n\\]\nthe graph is a decreasing cubic through the origin."
-        },
-        {
-          "title": "This is Graph B",
-          "body": "This is Graph B."
-        },
-        {
-          "title": "Solve equation",
-          "body": "For\n\\[\ny=\\frac5x\n\\]\nthe graph is a positive reciprocal graph in quadrants 1 and 3."
-        },
-        {
-          "title": "This is Graph A",
-          "body": "This is Graph A."
+          "title": "Graph of the negative reciprocal",
+          "body": "For\n\\[\ny=-\\frac5x\n\\]\n\\(y\\) is positive when \\(x\\) is negative, and negative when \\(x\\) is positive. This is Graph E."
         }
       ],
-      "finalAnswer": "D, B, A."
+      "finalAnswer": "C, B, E."
     },
     "all::Jan2020_P2H__Q21__p21-21__m04__Transformations-of-Graphs": {
       "status": "checked",

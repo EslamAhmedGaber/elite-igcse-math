@@ -598,27 +598,27 @@
     "all::May2025_4WM1H__Q25__p27-27__m05__Surds": {
       "status": "checked",
       "checkedBy": "Dr Eslam Ahmed + Codex",
-      "updated": "2026-05-16T08:42:24",
+      "updated": "2026-12-26T12:00:00",
       "topicNote": "Was tagged Surds; actually Completing the Square.",
       "steps": [
         {
-          "title": "Simplify surd",
-          "body": "\\[\n8x^2-12x-4=8\\left(x^2-\\frac32x\\right)-4\n\\]"
+          "title": "(a) Take out the factor",
+          "body": "(a)\n\n\\[\n8-12x-4x^2=8-4\\left(x^2+3x\\right)\n\\]"
         },
         {
           "title": "Complete the square",
-          "body": "Complete the square.\n\n\\[\nx^2-\\frac32x=\\left(x-\\frac34\\right)^2-\\frac{9}{16}\n\\]"
+          "body": "\\[\nx^2+3x=\\left(x+\\frac32\\right)^2-\\frac94\n\\]"
         },
         {
-          "title": "Simplify surd",
-          "body": "So\n\n\\[\n8x^2-12x-4=8\\left(x-\\frac34\\right)^2-\\frac{17}{2}\n\\]"
+          "title": "Write the required form",
+          "body": "\\[\n8-4\\left(x+\\frac32\\right)^2+9=17-4\\left(x+\\frac32\\right)^2\n\\]"
         },
         {
-          "title": "Simplify surd",
-          "body": "Now solve\n\n\\[\n8x^2-12x-4=0\n\\]\n\n\\[\n8\\left(x-\\frac34\\right)^2-\\frac{17}{2}=0\n\\]\n\n\\[\n\\left(x-\\frac34\\right)^2=\\frac{17}{16}\n\\]\n\n\\[\nx-\\frac34=\\pm\\frac{\\sqrt{17}}4\n\\]\n\n\\[\nx=\\frac{3\\pm\\sqrt{17}}4\n\\]"
+          "title": "(b) Use part (a)",
+          "body": "(b)\n\n\\[\n17-4\\left(x+\\frac32\\right)^2=0\n\\]\n\n\\[\n\\left(x+\\frac32\\right)^2=\\frac{17}{4}\n\\]\n\n\\[\nx=-\\frac32\\pm\\frac{\\sqrt{17}}{2}\n\\]"
         }
       ],
-      "finalAnswer": "\\(8\\left(x-\\frac34\\right)^2-\\frac{17}{2}\\), and \\(x=\\frac{3\\pm\\sqrt{17}}4\\)."
+      "finalAnswer": "(a) \\(17-4\\left(x+\\frac32\\right)^2\\), (b) \\(x=\\frac{-3\\pm\\sqrt{17}}{2}\\)."
     },
     "expertise::May2025_4WM1H__Q20__p21-21__m03__Algebra-Toolkit": {
       "status": "checked",
@@ -768,27 +768,27 @@
     "expertise::May2025_4WM1H__Q25__p27-27__m05__Surds": {
       "status": "checked",
       "checkedBy": "Dr Eslam Ahmed + Codex",
-      "updated": "2026-05-16T08:42:24",
+      "updated": "2026-12-26T12:00:00",
       "topicNote": "Was tagged Surds; actually Completing the Square.",
       "steps": [
         {
-          "title": "Simplify surd",
-          "body": "\\[\n8x^2-12x-4=8\\left(x^2-\\frac32x\\right)-4\n\\]"
+          "title": "(a) Take out the factor",
+          "body": "(a)\n\n\\[\n8-12x-4x^2=8-4\\left(x^2+3x\\right)\n\\]"
         },
         {
           "title": "Complete the square",
-          "body": "Complete the square.\n\n\\[\nx^2-\\frac32x=\\left(x-\\frac34\\right)^2-\\frac{9}{16}\n\\]"
+          "body": "\\[\nx^2+3x=\\left(x+\\frac32\\right)^2-\\frac94\n\\]"
         },
         {
-          "title": "Simplify surd",
-          "body": "So\n\n\\[\n8x^2-12x-4=8\\left(x-\\frac34\\right)^2-\\frac{17}{2}\n\\]"
+          "title": "Write the required form",
+          "body": "\\[\n8-4\\left(x+\\frac32\\right)^2+9=17-4\\left(x+\\frac32\\right)^2\n\\]"
         },
         {
-          "title": "Simplify surd",
-          "body": "Now solve\n\n\\[\n8x^2-12x-4=0\n\\]\n\n\\[\n8\\left(x-\\frac34\\right)^2-\\frac{17}{2}=0\n\\]\n\n\\[\n\\left(x-\\frac34\\right)^2=\\frac{17}{16}\n\\]\n\n\\[\nx-\\frac34=\\pm\\frac{\\sqrt{17}}4\n\\]\n\n\\[\nx=\\frac{3\\pm\\sqrt{17}}4\n\\]"
+          "title": "(b) Use part (a)",
+          "body": "(b)\n\n\\[\n17-4\\left(x+\\frac32\\right)^2=0\n\\]\n\n\\[\n\\left(x+\\frac32\\right)^2=\\frac{17}{4}\n\\]\n\n\\[\nx=-\\frac32\\pm\\frac{\\sqrt{17}}{2}\n\\]"
         }
       ],
-      "finalAnswer": "\\(8\\left(x-\\frac34\\right)^2-\\frac{17}{2}\\), and \\(x=\\frac{3\\pm\\sqrt{17}}4\\)."
+      "finalAnswer": "(a) \\(17-4\\left(x+\\frac32\\right)^2\\), (b) \\(x=\\frac{-3\\pm\\sqrt{17}}{2}\\)."
     }
   }
 }

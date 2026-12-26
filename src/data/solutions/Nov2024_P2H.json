@@ -419,7 +419,7 @@
     "all::Nov2024_P2H__Q25__p26-27__m05__Circles-Arcs-and-Sectors": {
       "status": "checked",
       "checkedBy": "Dr Eslam Ahmed + Codex",
-      "updated": "2026-05-06T07:04:07",
+      "updated": "2026-12-26T12:00:00",
       "topicNote": "Moved to Circles, Arcs & Sectors.",
       "steps": [
         {
@@ -449,9 +449,13 @@
         {
           "title": "Simplify surd",
           "body": "Therefore\n\n\\[\nn=3\\sqrt{3}-\\pi\n\\]"
+        },
+        {
+          "title": "Round the value",
+          "body": "\\[\nn=2.05\\text{ (3 s.f.)}\n\\]"
         }
       ],
-      "finalAnswer": "\\(\\boxed{3\\sqrt{3}-\\pi}\\)"
+      "finalAnswer": "\\(n=3\\sqrt3-\\pi=2.05\\) to 3 significant figures."
     },
     "all::Nov2024_P2H__Q06__p07-07__m03__Volume-and-Surface-Area": {
       "status": "checked",
@@ -740,7 +744,7 @@
     "expertise::Nov2024_P2H__Q25__p26-27__m05__Circles-Arcs-and-Sectors": {
       "status": "checked",
       "checkedBy": "Dr Eslam Ahmed + Codex",
-      "updated": "2026-05-05",
+      "updated": "2026-12-26T12:00:00",
       "topicNote": "Moved to Circles, Arcs & Sectors.",
       "steps": [
         {
@@ -770,9 +774,13 @@
         {
           "title": "Simplify surd",
           "body": "Therefore\n\n\\[\nn=3\\sqrt{3}-\\pi\n\\]"
+        },
+        {
+          "title": "Round the value",
+          "body": "\\[\nn=2.05\\text{ (3 s.f.)}\n\\]"
         }
       ],
-      "finalAnswer": "\\(\\boxed{3\\sqrt{3}-\\pi}\\)"
+      "finalAnswer": "\\(n=3\\sqrt3-\\pi=2.05\\) to 3 significant figures."
     }
   }
 }

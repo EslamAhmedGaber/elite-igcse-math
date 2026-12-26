@@ -312,7 +312,7 @@
     "all::Jan2021_P2HR__Q07__p08-08__m03__Graphing-Inequalities": {
       "status": "checked",
       "checkedBy": "Dr Eslam Ahmed + Codex",
-      "updated": "2026-05-06T12:16:55",
+      "updated": "2026-12-26T12:00:00",
       "topicNote": "Correct. This is identifying inequalities from a shaded region.",
       "steps": [
         {
@@ -328,11 +328,11 @@
           "body": "The vertical boundary is\n\\[\nx=3\n\\]\nso the region has\n\\[\nx\\leq3\n\\]"
         },
         {
-          "title": "The lower boundary is the",
-          "body": "The lower boundary is the \\(x\\)-axis, so\n\\[\ny\\geq0\n\\]"
+          "title": "The lower boundary",
+          "body": "The lower boundary is the horizontal line\n\\[\ny=1\n\\]\nso the region has\n\\[\ny\\geq1\n\\]"
         }
       ],
-      "finalAnswer": "\\(y\\leq3x-2\\), \\(x\\leq3\\), \\(y\\geq0\\)."
+      "finalAnswer": "\\(y\\leq3x-2\\), \\(x\\leq3\\), \\(y\\geq1\\)."
     },
     "all::Jan2021_P2HR__Q02__p04-04__m03__Area-and-Perimeter": {
       "status": "checked",

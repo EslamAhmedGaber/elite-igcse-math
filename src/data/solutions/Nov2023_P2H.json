@@ -557,27 +557,27 @@
     "all::Nov2023_P2H__Q08__p09-09__m03__Statistics-Toolkit": {
       "status": "checked",
       "checkedBy": "Dr Eslam Ahmed + Codex",
-      "updated": "2026-05-06T18:13:48",
+      "updated": "2026-12-26T12:00:00",
       "topicNote": "Statistics Toolkit. The tag is correct.",
       "steps": [
         {
-          "title": "The total for the first",
-          "body": "The total for the first 8 matches is\n\n\\[\n8 \\times 6=48\n\\]"
+          "title": "Total for the first 8 matches",
+          "body": "\\[\n8\\times6=48\n\\]"
         },
         {
-          "title": "The total for all 10",
-          "body": "The total for all 10 matches is\n\n\\[\n10 \\times 7=70\n\\]"
+          "title": "Total for all 10 matches",
+          "body": "\\[\n10\\times7=70\n\\]"
         },
         {
-          "title": "Compare density",
-          "body": "So the last two matches have total\n\n\\[\n70-48=22\n\\]"
+          "title": "Goals in the last two matches",
+          "body": "\\[\n70-48=22\n\\]"
         },
         {
-          "title": "The last two scores are",
-          "body": "The last two scores are \\(k\\) and \\(k+10\\):\n\n\\[\nk+(k+10)=22\n\\]\n\n\\[\n2k+10=22\n\\]\n\n\\[\nk=6\n\\]"
+          "title": "Find k",
+          "body": "The team scores \\(k\\) goals in each of the 2 matches:\n\n\\[\n2k=22\n\\]\n\n\\[\nk=11\n\\]"
         }
       ],
-      "finalAnswer": "\\(k=6\\)."
+      "finalAnswer": "\\(k=11\\)."
     },
     "all::Nov2023_P2H__Q13__p12-12__m02__Statistics-Toolkit": {
       "status": "checked",

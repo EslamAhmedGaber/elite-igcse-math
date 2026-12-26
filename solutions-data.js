@@ -1142,7 +1142,7 @@ window.SOLUTION_DATA = {
   "all::Jan2020_P1H__Q04__p06-06__m07__Statistics-Toolkit": {
     "status": "checked",
     "checkedBy": "Dr Eslam Ahmed + Codex",
-    "updated": "2026-05-06T17:15:57",
+    "updated": "2026-12-26T12:00:00",
     "topicNote": "Statistics Toolkit. The tag is correct.",
     "steps": [
       {
@@ -1154,11 +1154,11 @@ window.SOLUTION_DATA = {
         "body": "(b) Use class midpoints:\n\n\\[\n\\frac{2.5(12)+3.5(16)+4.5(9)+5.5(2)+6.5(1)}{40}\n=3.6\n\\]"
       },
       {
-        "title": "(c) Weights greater than kg",
-        "body": "(c) Weights greater than \\(4\\) kg:\n\n\\[\n9+2+1=12\n\\]\n\n\\[\nP(w>4)=\\frac{12}{40}=\\frac{3}{10}\n\\]"
+        "title": "(c) Weights of more than 5 kg",
+        "body": "(c) Weights of more than \\(5\\) kg:\n\n\\[\n2+1=3\n\\]\n\n\\[\nP(w>5)=\\frac{3}{40}\n\\]"
       }
     ],
-    "finalAnswer": "(a) \\(3<w\\le4\\), (b) \\(3.6\\text{ kg}\\), (c) \\(\\frac{3}{10}\\)."
+    "finalAnswer": "(a) \\(3<w\\le4\\), (b) \\(3.6\\text{ kg}\\), (c) \\(\\frac{3}{40}\\)."
   },
   "all::Jan2020_P1H__Q12__p14-15__m05__Cumulative-Frequency-Diagrams": {
     "status": "checked",
@@ -2401,35 +2401,23 @@ window.SOLUTION_DATA = {
   "all::Jan2020_P2H__Q15__p15-15__m03__Graphs-of-Functions": {
     "status": "checked",
     "checkedBy": "Dr Eslam Ahmed + Codex",
-    "updated": "2026-05-06T12:16:55",
+    "updated": "2026-12-26T12:00:00",
     "topicNote": "Correct. This is matching equations to graph shapes.",
     "steps": [
       {
-        "title": "Solve equation",
-        "body": "For\n\\[\ny=-\\frac{2}{x^2}\n\\]\nthe graph is negative on both sides of the \\(y\\)-axis and is symmetrical in the \\(y\\)-axis."
+        "title": "Graph of 2 over x squared",
+        "body": "For\n\\[\ny=\\frac{2}{x^2}\n\\]\n\\(x^2\\) is always positive, so \\(y\\) is positive on both sides of the \\(y\\)-axis. This is Graph C."
       },
       {
-        "title": "This is Graph D",
-        "body": "This is Graph D."
+        "title": "Graph of the negative cubic",
+        "body": "For\n\\[\ny=-\\frac12x^3\n\\]\nthe graph is a decreasing cubic through the origin. This is Graph B."
       },
       {
-        "title": "Solve equation",
-        "body": "For\n\\[\ny=-\\frac12x^3\n\\]\nthe graph is a decreasing cubic through the origin."
-      },
-      {
-        "title": "This is Graph B",
-        "body": "This is Graph B."
-      },
-      {
-        "title": "Solve equation",
-        "body": "For\n\\[\ny=\\frac5x\n\\]\nthe graph is a positive reciprocal graph in quadrants 1 and 3."
-      },
-      {
-        "title": "This is Graph A",
-        "body": "This is Graph A."
+        "title": "Graph of the negative reciprocal",
+        "body": "For\n\\[\ny=-\\frac5x\n\\]\n\\(y\\) is positive when \\(x\\) is negative, and negative when \\(x\\) is positive. This is Graph E."
       }
     ],
-    "finalAnswer": "D, B, A."
+    "finalAnswer": "C, B, E."
   },
   "all::Jan2020_P2H__Q21__p21-21__m04__Transformations-of-Graphs": {
     "status": "checked",
@@ -5100,23 +5088,23 @@ window.SOLUTION_DATA = {
   "all::Jan2021_P1HR__Q18__p20-21__m05__Histograms": {
     "status": "checked",
     "checkedBy": "Dr Eslam Ahmed + Codex",
-    "updated": "2026-05-06T18:13:48",
+    "updated": "2026-12-26T12:00:00",
     "topicNote": "Histograms. The tag is correct.",
     "steps": [
       {
-        "title": "Use histogram",
-        "body": "The \\(0<t\\le 2\\) class has frequency \\(28\\). From the histogram, the relative heights are\n\n\\[\n1,\\ 4,\\ 9,\\ 6,\\ 1\n\\]"
+        "title": "Find the scale",
+        "body": "The \\(0<t\\le 2\\) bar has frequency \\(28\\) and width \\(2\\), so its frequency density is \\(14\\). Its height is \\(3.5\\) large squares, so 1 large square is a frequency density of \\(4\\)."
       },
       {
-        "title": "Use histogram",
-        "body": "So the frequencies are\n\n\\[\n28,\\ 112,\\ 126,\\ 84,\\ 42\n\\]"
+        "title": "Find the frequencies",
+        "body": "Frequency = width \\(\\times\\) frequency density. The heights are \\(3.5,\\ 5,\\ 7.5,\\ 6,\\ 3\\) large squares, so the densities are \\(14,\\ 20,\\ 30,\\ 24,\\ 12\\).\n\n\\[\n28,\\quad 2\\times20=40,\\quad 1\\times30=30,\\quad 1\\times24=24,\\quad 3\\times12=36\n\\]"
       },
       {
         "title": "Use midpoints",
-        "body": "Use midpoints \\(1,3,4.5,5.5,7.5\\).\n\n\\[\n\\text{total frequency}=28+112+126+84+42=392\n\\]\n\n\\[\n\\text{estimated total}=1(28)+3(112)+4.5(126)+5.5(84)+7.5(42)=1708\n\\]\n\n\\[\n\\text{mean}=\\frac{1708}{392}=4.357\\ldots\n\\]"
+        "body": "Use midpoints \\(1,3,4.5,5.5,7.5\\).\n\n\\[\n\\text{total frequency}=28+40+30+24+36=158\n\\]\n\n\\[\n1(28)+3(40)+4.5(30)+5.5(24)+7.5(36)=685\n\\]\n\n\\[\n\\text{mean}=\\frac{685}{158}=4.335\\ldots\n\\]"
       }
     ],
-    "finalAnswer": "\\(4.36\\) hours."
+    "finalAnswer": "\\(4.34\\) hours."
   },
   "all::Jan2021_P1HR__Q11__p12-13__m06__Cumulative-Frequency-Diagrams": {
     "status": "checked",
@@ -5750,7 +5738,7 @@ window.SOLUTION_DATA = {
   "all::Jan2021_P2H__Q17__p18-19__m07__Volume-and-Surface-Area": {
     "status": "checked",
     "checkedBy": "Dr Eslam Ahmed + Codex",
-    "updated": "2026-05-06T07:57:33",
+    "updated": "2026-12-26T12:00:00",
     "topicNote": "Corrected to volume and surface area. The largest part is total surface area of a prism.",
     "steps": [
       {
@@ -5774,15 +5762,15 @@ window.SOLUTION_DATA = {
         "body": "The length of the prism is \\(24\\) cm, so the total surface area is\n\\[\n2(650)+106(24)=3844\n\\]"
       },
       {
-        "title": "Use trigonometry",
-        "body": "For the angle between \\(AF\\) and the horizontal plane, the horizontal projection has length\n\\[\n\\sqrt{24^2+4.5^2}\n\\]"
+        "title": "Find the projection of AF",
+        "body": "\\(F\\) is vertically above a point on the base. Measured along \\(AD\\), this point is \\(37-4.5=32.5\\) cm from \\(A\\). It is \\(24\\) cm back, so the projection of \\(AF\\) on the plane has length\n\\[\n\\sqrt{32.5^2+24^2}=40.4\\ldots\n\\]"
       },
       {
         "title": "Use trigonometry",
-        "body": "The vertical height is \\(20\\), so\n\\[\n\\tan\\theta=\\frac{20}{\\sqrt{24^2+4.5^2}}\n\\]\n\n\\[\n\\theta=39.3^\\circ\n\\]"
+        "body": "The vertical height is \\(20\\) cm, so\n\\[\n\\tan\\theta=\\frac{20}{40.4\\ldots}\n\\]\n\n\\[\n\\theta=26.3^\\circ\n\\]"
       }
     ],
-    "finalAnswer": "\\(3844\\text{ cm}^2\\), and \\(39.3^\\circ\\)."
+    "finalAnswer": "\\(3844\\text{ cm}^2\\), and \\(26.3^\\circ\\)."
   },
   "all::Jan2021_P2H__Q02__p04-04__m03__Statistics-Toolkit": {
     "status": "checked",
@@ -6310,7 +6298,7 @@ window.SOLUTION_DATA = {
   "all::Jan2021_P2HR__Q07__p08-08__m03__Graphing-Inequalities": {
     "status": "checked",
     "checkedBy": "Dr Eslam Ahmed + Codex",
-    "updated": "2026-05-06T12:16:55",
+    "updated": "2026-12-26T12:00:00",
     "topicNote": "Correct. This is identifying inequalities from a shaded region.",
     "steps": [
       {
@@ -6326,11 +6314,11 @@ window.SOLUTION_DATA = {
         "body": "The vertical boundary is\n\\[\nx=3\n\\]\nso the region has\n\\[\nx\\leq3\n\\]"
       },
       {
-        "title": "The lower boundary is the",
-        "body": "The lower boundary is the \\(x\\)-axis, so\n\\[\ny\\geq0\n\\]"
+        "title": "The lower boundary",
+        "body": "The lower boundary is the horizontal line\n\\[\ny=1\n\\]\nso the region has\n\\[\ny\\geq1\n\\]"
       }
     ],
-    "finalAnswer": "\\(y\\leq3x-2\\), \\(x\\leq3\\), \\(y\\geq0\\)."
+    "finalAnswer": "\\(y\\leq3x-2\\), \\(x\\leq3\\), \\(y\\geq1\\)."
   },
   "all::Jan2021_P2HR__Q02__p04-04__m03__Area-and-Perimeter": {
     "status": "checked",
@@ -30250,27 +30238,27 @@ window.SOLUTION_DATA = {
   "all::May2025_4WM1H__Q25__p27-27__m05__Surds": {
     "status": "checked",
     "checkedBy": "Dr Eslam Ahmed + Codex",
-    "updated": "2026-05-16T08:42:24",
+    "updated": "2026-12-26T12:00:00",
     "topicNote": "Was tagged Surds; actually Completing the Square.",
     "steps": [
       {
-        "title": "Simplify surd",
-        "body": "\\[\n8x^2-12x-4=8\\left(x^2-\\frac32x\\right)-4\n\\]"
+        "title": "(a) Take out the factor",
+        "body": "(a)\n\n\\[\n8-12x-4x^2=8-4\\left(x^2+3x\\right)\n\\]"
       },
       {
         "title": "Complete the square",
-        "body": "Complete the square.\n\n\\[\nx^2-\\frac32x=\\left(x-\\frac34\\right)^2-\\frac{9}{16}\n\\]"
+        "body": "\\[\nx^2+3x=\\left(x+\\frac32\\right)^2-\\frac94\n\\]"
       },
       {
-        "title": "Simplify surd",
-        "body": "So\n\n\\[\n8x^2-12x-4=8\\left(x-\\frac34\\right)^2-\\frac{17}{2}\n\\]"
+        "title": "Write the required form",
+        "body": "\\[\n8-4\\left(x+\\frac32\\right)^2+9=17-4\\left(x+\\frac32\\right)^2\n\\]"
       },
       {
-        "title": "Simplify surd",
-        "body": "Now solve\n\n\\[\n8x^2-12x-4=0\n\\]\n\n\\[\n8\\left(x-\\frac34\\right)^2-\\frac{17}{2}=0\n\\]\n\n\\[\n\\left(x-\\frac34\\right)^2=\\frac{17}{16}\n\\]\n\n\\[\nx-\\frac34=\\pm\\frac{\\sqrt{17}}4\n\\]\n\n\\[\nx=\\frac{3\\pm\\sqrt{17}}4\n\\]"
+        "title": "(b) Use part (a)",
+        "body": "(b)\n\n\\[\n17-4\\left(x+\\frac32\\right)^2=0\n\\]\n\n\\[\n\\left(x+\\frac32\\right)^2=\\frac{17}{4}\n\\]\n\n\\[\nx=-\\frac32\\pm\\frac{\\sqrt{17}}{2}\n\\]"
       }
     ],
-    "finalAnswer": "\\(8\\left(x-\\frac34\\right)^2-\\frac{17}{2}\\), and \\(x=\\frac{3\\pm\\sqrt{17}}4\\)."
+    "finalAnswer": "(a) \\(17-4\\left(x+\\frac32\\right)^2\\), (b) \\(x=\\frac{-3\\pm\\sqrt{17}}{2}\\)."
   },
   "expertise::May2025_4WM1H__Q20__p21-21__m03__Algebra-Toolkit": {
     "status": "checked",
@@ -30420,27 +30408,27 @@ window.SOLUTION_DATA = {
   "expertise::May2025_4WM1H__Q25__p27-27__m05__Surds": {
     "status": "checked",
     "checkedBy": "Dr Eslam Ahmed + Codex",
-    "updated": "2026-05-16T08:42:24",
+    "updated": "2026-12-26T12:00:00",
     "topicNote": "Was tagged Surds; actually Completing the Square.",
     "steps": [
       {
-        "title": "Simplify surd",
-        "body": "\\[\n8x^2-12x-4=8\\left(x^2-\\frac32x\\right)-4\n\\]"
+        "title": "(a) Take out the factor",
+        "body": "(a)\n\n\\[\n8-12x-4x^2=8-4\\left(x^2+3x\\right)\n\\]"
       },
       {
         "title": "Complete the square",
-        "body": "Complete the square.\n\n\\[\nx^2-\\frac32x=\\left(x-\\frac34\\right)^2-\\frac{9}{16}\n\\]"
+        "body": "\\[\nx^2+3x=\\left(x+\\frac32\\right)^2-\\frac94\n\\]"
       },
       {
-        "title": "Simplify surd",
-        "body": "So\n\n\\[\n8x^2-12x-4=8\\left(x-\\frac34\\right)^2-\\frac{17}{2}\n\\]"
+        "title": "Write the required form",
+        "body": "\\[\n8-4\\left(x+\\frac32\\right)^2+9=17-4\\left(x+\\frac32\\right)^2\n\\]"
       },
       {
-        "title": "Simplify surd",
-        "body": "Now solve\n\n\\[\n8x^2-12x-4=0\n\\]\n\n\\[\n8\\left(x-\\frac34\\right)^2-\\frac{17}{2}=0\n\\]\n\n\\[\n\\left(x-\\frac34\\right)^2=\\frac{17}{16}\n\\]\n\n\\[\nx-\\frac34=\\pm\\frac{\\sqrt{17}}4\n\\]\n\n\\[\nx=\\frac{3\\pm\\sqrt{17}}4\n\\]"
+        "title": "(b) Use part (a)",
+        "body": "(b)\n\n\\[\n17-4\\left(x+\\frac32\\right)^2=0\n\\]\n\n\\[\n\\left(x+\\frac32\\right)^2=\\frac{17}{4}\n\\]\n\n\\[\nx=-\\frac32\\pm\\frac{\\sqrt{17}}{2}\n\\]"
       }
     ],
-    "finalAnswer": "\\(8\\left(x-\\frac34\\right)^2-\\frac{17}{2}\\), and \\(x=\\frac{3\\pm\\sqrt{17}}4\\)."
+    "finalAnswer": "(a) \\(17-4\\left(x+\\frac32\\right)^2\\), (b) \\(x=\\frac{-3\\pm\\sqrt{17}}{2}\\)."
   },
   "all::May2025_4WM1HR__Q02__p03-03__m03__Algebra-Toolkit": {
     "status": "checked",
@@ -37565,27 +37553,27 @@ window.SOLUTION_DATA = {
   "all::Nov2023_P2H__Q08__p09-09__m03__Statistics-Toolkit": {
     "status": "checked",
     "checkedBy": "Dr Eslam Ahmed + Codex",
-    "updated": "2026-05-06T18:13:48",
+    "updated": "2026-12-26T12:00:00",
     "topicNote": "Statistics Toolkit. The tag is correct.",
     "steps": [
       {
-        "title": "The total for the first",
-        "body": "The total for the first 8 matches is\n\n\\[\n8 \\times 6=48\n\\]"
+        "title": "Total for the first 8 matches",
+        "body": "\\[\n8\\times6=48\n\\]"
       },
       {
-        "title": "The total for all 10",
-        "body": "The total for all 10 matches is\n\n\\[\n10 \\times 7=70\n\\]"
+        "title": "Total for all 10 matches",
+        "body": "\\[\n10\\times7=70\n\\]"
       },
       {
-        "title": "Compare density",
-        "body": "So the last two matches have total\n\n\\[\n70-48=22\n\\]"
+        "title": "Goals in the last two matches",
+        "body": "\\[\n70-48=22\n\\]"
       },
       {
-        "title": "The last two scores are",
-        "body": "The last two scores are \\(k\\) and \\(k+10\\):\n\n\\[\nk+(k+10)=22\n\\]\n\n\\[\n2k+10=22\n\\]\n\n\\[\nk=6\n\\]"
+        "title": "Find k",
+        "body": "The team scores \\(k\\) goals in each of the 2 matches:\n\n\\[\n2k=22\n\\]\n\n\\[\nk=11\n\\]"
       }
     ],
-    "finalAnswer": "\\(k=6\\)."
+    "finalAnswer": "\\(k=11\\)."
   },
   "all::Nov2023_P2H__Q13__p12-12__m02__Statistics-Toolkit": {
     "status": "checked",
@@ -39007,7 +38995,7 @@ window.SOLUTION_DATA = {
   "all::Nov2024_P2H__Q25__p26-27__m05__Circles-Arcs-and-Sectors": {
     "status": "checked",
     "checkedBy": "Dr Eslam Ahmed + Codex",
-    "updated": "2026-05-06T07:04:07",
+    "updated": "2026-12-26T12:00:00",
     "topicNote": "Moved to Circles, Arcs & Sectors.",
     "steps": [
       {
@@ -39037,9 +39025,13 @@ window.SOLUTION_DATA = {
       {
         "title": "Simplify surd",
         "body": "Therefore\n\n\\[\nn=3\\sqrt{3}-\\pi\n\\]"
+      },
+      {
+        "title": "Round the value",
+        "body": "\\[\nn=2.05\\text{ (3 s.f.)}\n\\]"
       }
     ],
-    "finalAnswer": "\\(\\boxed{3\\sqrt{3}-\\pi}\\)"
+    "finalAnswer": "\\(n=3\\sqrt3-\\pi=2.05\\) to 3 significant figures."
   },
   "all::Nov2024_P2H__Q06__p07-07__m03__Volume-and-Surface-Area": {
     "status": "checked",
@@ -39328,7 +39320,7 @@ window.SOLUTION_DATA = {
   "expertise::Nov2024_P2H__Q25__p26-27__m05__Circles-Arcs-and-Sectors": {
     "status": "checked",
     "checkedBy": "Dr Eslam Ahmed + Codex",
-    "updated": "2026-05-05",
+    "updated": "2026-12-26T12:00:00",
     "topicNote": "Moved to Circles, Arcs & Sectors.",
     "steps": [
       {
@@ -39358,9 +39350,13 @@ window.SOLUTION_DATA = {
       {
         "title": "Simplify surd",
         "body": "Therefore\n\n\\[\nn=3\\sqrt{3}-\\pi\n\\]"
+      },
+      {
+        "title": "Round the value",
+        "body": "\\[\nn=2.05\\text{ (3 s.f.)}\n\\]"
       }
     ],
-    "finalAnswer": "\\(\\boxed{3\\sqrt{3}-\\pi}\\)"
+    "finalAnswer": "\\(n=3\\sqrt3-\\pi=2.05\\) to 3 significant figures."
   },
   "all::Nov2025_4WM1H__Q02__p03-03__m02__Algebra-Toolkit": {
     "status": "checked",
@@ -40530,27 +40526,23 @@ window.SOLUTION_DATA = {
   "all::Nov2025_4WM2H__Q14__p14-15__m05__Cumulative-Frequency-Diagrams": {
     "status": "checked",
     "checkedBy": "Dr Eslam Ahmed + Codex",
-    "updated": "2026-05-16T09:02:20",
+    "updated": "2026-12-26T12:00:00",
     "topicNote": "",
     "steps": [
       {
-        "title": "Part (a) Median Total plants",
-        "body": "**Part (a) Median:** Total plants = 40. The median position is at cumulative frequency = 40/2 = 20. Reading across from CF = 20 to the curve and down to the x-axis gives:"
+        "title": "(a) Median",
+        "body": "(a) There are \\(40\\) plants, so read at cumulative frequency \\(20\\). The median is about \\(27\\) cm."
       },
       {
-        "title": "Answer",
-        "body": "\\(a\\) 30 cm"
+        "title": "(b) Interquartile range",
+        "body": "(b) At cumulative frequency \\(10\\), the lower quartile is about \\(19\\) cm. At cumulative frequency \\(30\\), the upper quartile is about \\(35\\) cm.\n\n\\[\n35-19=16\\text{ cm}\n\\]"
       },
       {
-        "title": "Part (b) Interquartile Range (IQR)",
-        "body": "Lower Quartile (Q1) is at CF = 10. Reading the graph ⟹ Height = 20 cm.\n\nUpper Quartile (Q3) is at CF = 30. Reading the graph ⟹ Height = 40 cm.\n\nIQR = *Q*3 − *Q*1 = 40 − 20 = 20 cm"
-      },
-      {
-        "title": "Answer",
-        "body": "\\(b\\) 20 cm\n\n**Part (c) Premium plants revenue:** Premium plants have height  \\> 40 cm. From the graph, cumulative frequency at 40 cm is 30. This means 30 plants are ≤ 40 cm.\nNumber of premium plants = 40 − 30 = 10 plants\nTotal Money = 10 plants × 30 euros = 300 euros"
+        "title": "(c) Premium plants",
+        "body": "(c) At \\(40\\) cm the cumulative frequency is \\(34\\).\n\n\\[\n40-34=6\\text{ premium plants}\n\\]\n\n\\[\n6\\times30=180\\text{ euros}\n\\]"
       }
     ],
-    "finalAnswer": "\\(c\\) 300 euros"
+    "finalAnswer": "(a) about \\(27\\) cm, (b) about \\(16\\) cm, (c) \\(180\\) euros."
   },
   "all::Nov2025_4WM2H__Q15__p16-16__m04__Algebra-Toolkit": {
     "status": "checked",
@@ -40735,19 +40727,23 @@ window.SOLUTION_DATA = {
   "all::Nov2025_4WM2H__Q25__p26-26__m03__Algebra-Toolkit": {
     "status": "checked",
     "checkedBy": "Dr Eslam Ahmed + Codex",
-    "updated": "2026-05-16T09:02:20",
+    "updated": "2026-12-26T12:00:00",
     "topicNote": "",
     "steps": [
       {
-        "title": "The transformation y f (4",
-        "body": "The transformation *y* = *f*(4*x*) represents a horizontal stretch by a scale factor of $\\\\frac{1}{4}$. The x-coordinate is multiplied by $\\\\frac{1}{4}$ while the y-coordinate stays the same.\n$$\\\\text{New minimum} = \\\\left(8 \\\\times \\\\frac{1}{4}, 1\\\\right) = (2, 1)$$"
+        "title": "(a) New minimum point",
+        "body": "(a) \\(y=f(4x)\\) divides each \\(x\\)-coordinate by \\(4\\) and keeps \\(y\\).\n\n\\[\n\\left(8\\div4,\\ 1\\right)=(2,1)\n\\]"
       },
       {
-        "title": "Answer",
-        "body": "(2,1)\n\n**Step 1: Find the vertical shift *b*.** The standard *y* = cos (*x*) graph fluctuates between  − 1 and 1, centered at *y* = 0. The given graph fluctuates between a minimum of *y* = 1 and a maximum of *y* = 3. The center line is $\\\\frac{3 + 1}{2} = 2$. Therefore, *b* = 2.\n\n**Step 2: Find the frequency multiplier *a*.** The period of the given graph completes one full cycle between *x* = 0 and *x* = 90<sup>∘</sup> (it starts at 3, dips to 1, and returns to 3 at 90<sup>∘</sup>). The standard cosine period is 360<sup>∘</sup>.\n$$\\\\text{Period} = \\\\frac{360^\\\\circ}{a}$$\n$$90^\\\\circ = \\\\frac{360^\\\\circ}{a} \\\\implies a = 4$$"
+        "title": "(b)(i) Find a",
+        "body": "(b)(i) The graph has \\(3\\) full cycles from \\(0^\\circ\\) to \\(360^\\circ\\), so one cycle is \\(120^\\circ\\).\n\n\\[\na=\\frac{360}{120}=3\n\\]"
+      },
+      {
+        "title": "(b)(ii) Find b",
+        "body": "(b)(ii) The middle line is halfway between \\(1\\) and \\(3\\).\n\n\\[\nb=\\frac{3+1}{2}=2\n\\]"
       }
     ],
-    "finalAnswer": "*a* = 4,  *b* = 2"
+    "finalAnswer": "(a) \\((2,1)\\), (b) \\(a=3\\), \\(b=2\\)."
   },
   "expertise::Nov2025_4WM2H__Q20__p19-19__m05__Simultaneous-Equations": {
     "status": "checked",
@@ -40856,19 +40852,23 @@ window.SOLUTION_DATA = {
   "expertise::Nov2025_4WM2H__Q25__p26-26__m03__Algebra-Toolkit": {
     "status": "checked",
     "checkedBy": "Dr Eslam Ahmed + Codex",
-    "updated": "2026-05-16T09:02:20",
+    "updated": "2026-12-26T12:00:00",
     "topicNote": "",
     "steps": [
       {
-        "title": "The transformation y f (4",
-        "body": "The transformation *y* = *f*(4*x*) represents a horizontal stretch by a scale factor of $\\\\frac{1}{4}$. The x-coordinate is multiplied by $\\\\frac{1}{4}$ while the y-coordinate stays the same.\n$$\\\\text{New minimum} = \\\\left(8 \\\\times \\\\frac{1}{4}, 1\\\\right) = (2, 1)$$"
+        "title": "(a) New minimum point",
+        "body": "(a) \\(y=f(4x)\\) divides each \\(x\\)-coordinate by \\(4\\) and keeps \\(y\\).\n\n\\[\n\\left(8\\div4,\\ 1\\right)=(2,1)\n\\]"
       },
       {
-        "title": "Answer",
-        "body": "(2,1)\n\n**Step 1: Find the vertical shift *b*.** The standard *y* = cos (*x*) graph fluctuates between  − 1 and 1, centered at *y* = 0. The given graph fluctuates between a minimum of *y* = 1 and a maximum of *y* = 3. The center line is $\\\\frac{3 + 1}{2} = 2$. Therefore, *b* = 2.\n\n**Step 2: Find the frequency multiplier *a*.** The period of the given graph completes one full cycle between *x* = 0 and *x* = 90<sup>∘</sup> (it starts at 3, dips to 1, and returns to 3 at 90<sup>∘</sup>). The standard cosine period is 360<sup>∘</sup>.\n$$\\\\text{Period} = \\\\frac{360^\\\\circ}{a}$$\n$$90^\\\\circ = \\\\frac{360^\\\\circ}{a} \\\\implies a = 4$$"
+        "title": "(b)(i) Find a",
+        "body": "(b)(i) The graph has \\(3\\) full cycles from \\(0^\\circ\\) to \\(360^\\circ\\), so one cycle is \\(120^\\circ\\).\n\n\\[\na=\\frac{360}{120}=3\n\\]"
+      },
+      {
+        "title": "(b)(ii) Find b",
+        "body": "(b)(ii) The middle line is halfway between \\(1\\) and \\(3\\).\n\n\\[\nb=\\frac{3+1}{2}=2\n\\]"
       }
     ],
-    "finalAnswer": "*a* = 4,  *b* = 2"
+    "finalAnswer": "(a) \\((2,1)\\), (b) \\(a=3\\), \\(b=2\\)."
   },
   "all::Nov2025_P1H__Q09__p07-07__m03__Percentages": {
     "status": "checked",
