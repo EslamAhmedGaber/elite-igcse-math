@@ -9592,7 +9592,7 @@ window.SOLUTION_DATA = {
   "all::Jan2022_P2HR__Q17__p22-22__m03__Estimating-Gradients": {
     "status": "checked",
     "checkedBy": "Dr Eslam Ahmed + Codex",
-    "updated": "2026-05-06T12:16:55",
+    "updated": "2026-12-26T19:30:00",
     "topicNote": "Corrected to estimating gradients. The question asks for an estimated gradient from a curve.",
     "steps": [
       {
@@ -9601,10 +9601,10 @@ window.SOLUTION_DATA = {
       },
       {
         "title": "Find the gradient",
-        "body": "Using two clear points on the tangent, for example approximately \\((1.5,0.6)\\) and \\((2.3,2.2)\\),\n\\[\n\\text{gradient}\\approx\\frac{2.2-0.6}{2.3-1.5}\n\\]\n\n\\[\n\\text{gradient}\\approx2.0\n\\]"
+        "body": "Using two clear points on the tangent, for example approximately \\((1.5,-0.1)\\) and \\((2.5,2.3)\\),\n\\[\n\\text{gradient}\\approx\\frac{2.3-(-0.1)}{2.5-1.5}\n\\]\n\n\\[\n\\text{gradient}\\approx2.4\n\\]"
       }
     ],
-    "finalAnswer": "The gradient is approximately \\(2\\)."
+    "finalAnswer": "The gradient is approximately \\(2.4\\)."
   },
   "all::Jan2022_P2HR__Q07__p10-10__m05__Graphing-Inequalities": {
     "status": "checked",
@@ -25363,7 +25363,7 @@ window.SOLUTION_DATA = {
   "all::May2021_P1H__Q03__p04-04__m04__Area-and-Perimeter": {
     "status": "checked",
     "checkedBy": "Dr Eslam Ahmed + Codex",
-    "updated": "2026-05-06T13:35:18",
+    "updated": "2026-12-26T19:30:00",
     "topicNote": "Area & Perimeter. The tag is correct.",
     "steps": [
       {
@@ -25380,10 +25380,10 @@ window.SOLUTION_DATA = {
       },
       {
         "title": "Total area",
-        "body": "Total area:\n\\[\n14x+39-3x=91.5\n\\]\n\n\\[\n11x=52.5\n\\]\n\n\\[\nx=4.772\\ldots\n\\]"
+        "body": "Total area:\n\\[\n14x+39-3x=91.8\n\\]\n\n\\[\n11x=52.8\n\\]\n\n\\[\nx=4.8\n\\]"
       }
     ],
-    "finalAnswer": "\\(4.77\\text{ cm}\\)."
+    "finalAnswer": "\\(x=4.8\\)."
   },
   "all::May2021_P1H__Q12__p12-12__m02__Circles-Arcs-and-Sectors": {
     "status": "checked",

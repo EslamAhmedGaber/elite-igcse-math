@@ -397,7 +397,7 @@
     "all::May2021_P1H__Q03__p04-04__m04__Area-and-Perimeter": {
       "status": "checked",
       "checkedBy": "Dr Eslam Ahmed + Codex",
-      "updated": "2026-05-06T13:35:18",
+      "updated": "2026-12-26T19:30:00",
       "topicNote": "Area & Perimeter. The tag is correct.",
       "steps": [
         {
@@ -414,10 +414,10 @@
         },
         {
           "title": "Total area",
-          "body": "Total area:\n\\[\n14x+39-3x=91.5\n\\]\n\n\\[\n11x=52.5\n\\]\n\n\\[\nx=4.772\\ldots\n\\]"
+          "body": "Total area:\n\\[\n14x+39-3x=91.8\n\\]\n\n\\[\n11x=52.8\n\\]\n\n\\[\nx=4.8\n\\]"
         }
       ],
-      "finalAnswer": "\\(4.77\\text{ cm}\\)."
+      "finalAnswer": "\\(x=4.8\\)."
     },
     "all::May2021_P1H__Q12__p12-12__m02__Circles-Arcs-and-Sectors": {
       "status": "checked",
