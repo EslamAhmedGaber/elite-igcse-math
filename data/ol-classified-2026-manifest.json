@@ -30,8 +30,8 @@
       "href": "https://github.com/EslamAhmedGaber/elite-igcse-math/releases/download/ol-classified-practice-20261010/OL-T04_Powers_Roots_and_Standard_Form_OL_Classified_Student.pdf",
       "pages": 48,
       "mb": 3.89,
-      "bytes": 4082738,
-      "sha256": "d9184144c0ef3921b956f122a02f190e78b5d0a8bf006f2fdd8dad0c21829edf"
+      "bytes": 4082736,
+      "sha256": "efa763666287346f5ad5705dc5e37b15f84a6f5197c386a011aacb3c5bf5678f"
     },
     {
       "asset": "OL-T05_Fractions_OL_Classified_Student.pdf",
@@ -39,7 +39,7 @@
       "pages": 36,
       "mb": 3.02,
       "bytes": 3165438,
-      "sha256": "5da8828389c30a88b7ec3895281d3cdc252de0777a5cb00eead515b00bae1ea3"
+      "sha256": "fdd7dba7c8ea5da35b3bbb10894f5c34548f68d7ec18d376a9a6f6918ea6aa55"
     },
     {
       "asset": "OL-T06_Percentages_OL_Classified_Student.pdf",
@@ -55,7 +55,7 @@
       "pages": 40,
       "mb": 4.02,
       "bytes": 4213317,
-      "sha256": "e3ae6487456f67abb21467eb508060682a9f7283becb3ed8821670df9df94030"
+      "sha256": "3102a61dbe1001fac0291e205f7ba301e59f98af3914b1dddc970cc7082d51f7"
     },
     {
       "asset": "OL-T08_Fractions_Decimals_and_Percentages_OL_Classified_Student.pdf",
@@ -70,8 +70,8 @@
       "href": "https://github.com/EslamAhmedGaber/elite-igcse-math/releases/download/ol-classified-practice-20261010/OL-T09_Rounding_Estimation_and_Bounds_OL_Classified_Student.pdf",
       "pages": 58,
       "mb": 4.42,
-      "bytes": 4637675,
-      "sha256": "26cb69aa724271bf40234b51e6e42db5422ae4ca219a1d7a9eaabf6a1e7a883c"
+      "bytes": 4637676,
+      "sha256": "9e61a7b3c755a68d5a087ece4b37977fa27d5433f5ee3d203d408d6a17f1f84f"
     },
     {
       "asset": "OL-T10_Surds_OL_Classified_Student.pdf",
@@ -118,8 +118,8 @@
       "href": "https://github.com/EslamAhmedGaber/elite-igcse-math/releases/download/ol-classified-practice-20261010/OL-T15_Direct_and_Inverse_Proportion_OL_Classified_Student.pdf",
       "pages": 46,
       "mb": 3.89,
-      "bytes": 4076266,
-      "sha256": "c42eedfa3c5bfe23f94ad3d1f85a096dca48217d3119447efa5a89da7226a172"
+      "bytes": 4076277,
+      "sha256": "7a68baa061fb4ea94102b19af15b22c2db2d66bafb291f3de5d922fd0e624d0a"
     },
     {
       "asset": "OL-T16_Algebra_Toolkit_OL_Classified_Student.pdf",
@@ -135,7 +135,7 @@
       "pages": 47,
       "mb": 3.29,
       "bytes": 3445992,
-      "sha256": "38c2ada6f58361cba13e5f618acbc87a9cc8753ef54753ff13f7b371a2929492"
+      "sha256": "341f722007285c61962c4f9f51237c33e544087e9baf85f6cb0f46a120c6e773"
     },
     {
       "asset": "OL-T18_Expanding_Brackets_OL_Classified_Student.pdf",
@@ -159,7 +159,7 @@
       "pages": 25,
       "mb": 2.76,
       "bytes": 2890012,
-      "sha256": "a54bb0a645d69b8fbb58935caa02202e35ca41a0594f9177d5a5b1faec5e686b"
+      "sha256": "1e92c457a752475aa3e02dde0062afb87e67c32777c037f5f32de53d5705a4e9"
     },
     {
       "asset": "OL-T21_Algebraic_Fractions_OL_Classified_Student.pdf",
@@ -223,15 +223,15 @@
       "pages": 55,
       "mb": 4.53,
       "bytes": 4753307,
-      "sha256": "314ab8f1ebbce5b573683824e36417c5e2f10c7a453936d9942a517925f23285"
+      "sha256": "d9172add6260a277729122dc5ee49d261061be0e44714f2951968257b3a9ae9d"
     },
     {
       "asset": "OL-T29_Sequences_OL_Classified_Student.pdf",
       "href": "https://github.com/EslamAhmedGaber/elite-igcse-math/releases/download/ol-classified-practice-20261010/OL-T29_Sequences_OL_Classified_Student.pdf",
       "pages": 43,
       "mb": 3.43,
-      "bytes": 3592122,
-      "sha256": "f83b9d91ed1bb43778a726d7aee8b18b7eadd0f5b02926b54f53d013ea22f2e8"
+      "bytes": 3592123,
+      "sha256": "443a007c8750e6048f882f29c62bcfb6b2a0ead31760e6485917b1ed10603258"
     },
     {
       "asset": "OL-T30_Functions_OL_Classified_Student.pdf",
@@ -239,7 +239,7 @@
       "pages": 56,
       "mb": 4.58,
       "bytes": 4802468,
-      "sha256": "c273f7b384f6e65de2455a9e67a2876a5b6915fd9b2ee5e08f3db80f0c4ec3ee"
+      "sha256": "8c029d5dcbdd58ed073ea437a226847da860762f6532fa316a43c19d9296ffc3"
     },
     {
       "asset": "OL-T31_Coordinate_Geometry_OL_Classified_Student.pdf",
@@ -247,7 +247,7 @@
       "pages": 49,
       "mb": 4.01,
       "bytes": 4206110,
-      "sha256": "3746c41f592d17ee40e76afb15b11711bd29f1d05353a01c6e8440ec820d2f3f"
+      "sha256": "43c55dd40a39e1bbc6b8cca6ff0003c7e91419e5bd89bd74a5f93496c424837a"
     },
     {
       "asset": "OL-T32_Linear_Graphs_OL_Classified_Student.pdf",
@@ -262,16 +262,16 @@
       "href": "https://github.com/EslamAhmedGaber/elite-igcse-math/releases/download/ol-classified-practice-20261010/OL-T33_Graphs_of_Functions_OL_Classified_Student.pdf",
       "pages": 64,
       "mb": 9.47,
-      "bytes": 9927948,
-      "sha256": "afd9e4db11d3ce3a03b89210b217cd66337f65b684deac8f374143cd53b7e91e"
+      "bytes": 9927952,
+      "sha256": "ca3e33aa64a2ba0fdafc480e62f9b21479306b6027e611b6021af7d15b95525b"
     },
     {
       "asset": "OL-T34_Estimating_Gradients_OL_Classified_Student.pdf",
       "href": "https://github.com/EslamAhmedGaber/elite-igcse-math/releases/download/ol-classified-practice-20261010/OL-T34_Estimating_Gradients_OL_Classified_Student.pdf",
       "pages": 28,
       "mb": 8.4,
-      "bytes": 8806652,
-      "sha256": "a132e80cfa2427d9dd94f64f5eb252e7e4930ee442d576cf083be3c463f1de42"
+      "bytes": 8806650,
+      "sha256": "d8ac231e094b3d61ba406b6849919937045f1811de0a8e1e75d337978c267f35"
     },
     {
       "asset": "OL-T35_Real_Life_Graphs_OL_Classified_Student.pdf",
@@ -286,24 +286,24 @@
       "href": "https://github.com/EslamAhmedGaber/elite-igcse-math/releases/download/ol-classified-practice-20261010/OL-T36_Graphing_Inequalities_OL_Classified_Student.pdf",
       "pages": 40,
       "mb": 4.97,
-      "bytes": 5211237,
-      "sha256": "9ad18b3e3b80cb8fa84d91f4ba954728faa875e2df692701a377f17faa2239c1"
+      "bytes": 5211235,
+      "sha256": "92c00d71faa17ea5a580602d1578f0d01ae67060b5423e5ecc81871266c399c9"
     },
     {
       "asset": "OL-T37_Transformations_of_Graphs_OL_Classified_Student.pdf",
       "href": "https://github.com/EslamAhmedGaber/elite-igcse-math/releases/download/ol-classified-practice-20261010/OL-T37_Transformations_of_Graphs_OL_Classified_Student.pdf",
       "pages": 52,
       "mb": 5.92,
-      "bytes": 6204150,
-      "sha256": "1bc6a64b0d32d2c0cd4c77d08ce66c9d4cb2b153a5ca350a9c8d7c81653daaec"
+      "bytes": 6204160,
+      "sha256": "23fff7fd67dcb909778b9ef833a72715d36210b3e78deebf9579a6ba502d00d4"
     },
     {
       "asset": "OL-T38_OL_Differentiation_OL_Classified_Student.pdf",
       "href": "https://github.com/EslamAhmedGaber/elite-igcse-math/releases/download/ol-classified-practice-20261010/OL-T38_OL_Differentiation_OL_Classified_Student.pdf",
       "pages": 44,
       "mb": 3.65,
-      "bytes": 3828116,
-      "sha256": "b9b1e159dd4ff5673d4f36697fc0ea81591d02a92ace8f14907749d2065c9072"
+      "bytes": 3828122,
+      "sha256": "9e55206daf3341ff340d12f55e9170a5636d8e1995b67334dac38378ba3284d5"
     },
     {
       "asset": "OL-T39_Standard_and_Compound_Units_OL_Classified_Student.pdf",
@@ -318,8 +318,8 @@
       "href": "https://github.com/EslamAhmedGaber/elite-igcse-math/releases/download/ol-classified-practice-20261010/OL-T40_Angles_in_Polygons_and_Parallel_Lines_OL_Classified_Student.pdf",
       "pages": 65,
       "mb": 5.28,
-      "bytes": 5534809,
-      "sha256": "5b6577a8f473c391de42e2ee8809c5e5a8b9650e34d5bf76fc53974b5a327151"
+      "bytes": 5534814,
+      "sha256": "acfb79e3f5f6c9c96cb06bd27806a6faf2f48a166f388dae6859a1ef11d0cfd4"
     },
     {
       "asset": "OL-T41_Bearings_Scale_Drawing_and_Constructions_OL_Classified_Student.pdf",
@@ -334,16 +334,16 @@
       "href": "https://github.com/EslamAhmedGaber/elite-igcse-math/releases/download/ol-classified-practice-20261010/OL-T42_Circle_Theorems_OL_Classified_Student.pdf",
       "pages": 79,
       "mb": 7.05,
-      "bytes": 7395690,
-      "sha256": "4152512be4f4e9c2d8d84b8247fa74e436202322c8eaab37f3d7d6293abb60b7"
+      "bytes": 7395689,
+      "sha256": "832ef51d72bac37f4bbd661892fe150eee8e02972e594c539e56b2869d138c8d"
     },
     {
       "asset": "OL-T43_Area_and_Perimeter_OL_Classified_Student.pdf",
       "href": "https://github.com/EslamAhmedGaber/elite-igcse-math/releases/download/ol-classified-practice-20261010/OL-T43_Area_and_Perimeter_OL_Classified_Student.pdf",
       "pages": 70,
       "mb": 5.34,
-      "bytes": 5594635,
-      "sha256": "8abbc36ba7e4445f2d317a99c82397fa5b9e58161617c77b76ad1fab4d7895ee"
+      "bytes": 5594660,
+      "sha256": "045c77aaf05d4df151e6671af799f500642c35d5fc4adb847bdd5bbf1ca7ff91"
     },
     {
       "asset": "OL-T44_Circles_Arcs_and_Sectors_OL_Classified_Student.pdf",
@@ -351,7 +351,7 @@
       "pages": 78,
       "mb": 6.12,
       "bytes": 6419103,
-      "sha256": "3159c40d184b90e4b9ef76961bdd2557bbadee5120394ea4442c154126627531"
+      "sha256": "1851da8f567048029c0ef0a67d59fdc1b5ca5d23f15a70b209726db3ad14ceeb"
     },
     {
       "asset": "OL-T45_Volume_and_Surface_Area_OL_Classified_Student.pdf",
@@ -359,7 +359,7 @@
       "pages": 85,
       "mb": 7.17,
       "bytes": 7516915,
-      "sha256": "6c8371786fc97ae07ef55cc530ce18b1bebeba1cb454313fa9762708098563e3"
+      "sha256": "649db62ef01b3b1de6e71f6d98c7bdd3974a63747cb87d1d8260b230ebc05dfd"
     },
     {
       "asset": "OL-T46_Congruence_Similarity_and_Geometrical_Proof_OL_Classified_Student.pdf",
@@ -367,7 +367,7 @@
       "pages": 40,
       "mb": 4.28,
       "bytes": 4484238,
-      "sha256": "46b8de11fc53dfe799ac035ef480671ed51a9fec7a8dc0e13471658e3a3340dc"
+      "sha256": "4a5ce952c7a48cd7f4793260c2f1f04097294afd0897c1322bd55c45717855ee"
     },
     {
       "asset": "OL-T47_Area_and_Volume_of_Similar_Shapes_OL_Classified_Student.pdf",
@@ -383,31 +383,31 @@
       "pages": 73,
       "mb": 5.49,
       "bytes": 5761153,
-      "sha256": "8622ce198b2218ea45d101a607e43b017022f21a2129a04caef15b8befe22bd2"
+      "sha256": "5f04d7bb6c602d19b8e87ac61614b62ab695ee68739a6d793533ded9fd1a2b7f"
     },
     {
       "asset": "OL-T49_Sine_Cosine_Rule_OL_Classified_Student.pdf",
       "href": "https://github.com/EslamAhmedGaber/elite-igcse-math/releases/download/ol-classified-practice-20261010/OL-T49_Sine_Cosine_Rule_OL_Classified_Student.pdf",
       "pages": 61,
       "mb": 5.04,
-      "bytes": 5285164,
-      "sha256": "5ce697870d506260c68e51768b0692db80961aecd9b4f37a66484736128ab1ed"
+      "bytes": 5285152,
+      "sha256": "17f47a335e8f4c5d12d4bb0d1e3a1aadf8f7ae0fee691987b8eefc548f52d1e8"
     },
     {
       "asset": "OL-T50_3D_Pythagoras_and_Trigonometry_OL_Classified_Student.pdf",
       "href": "https://github.com/EslamAhmedGaber/elite-igcse-math/releases/download/ol-classified-practice-20261010/OL-T50_3D_Pythagoras_and_Trigonometry_OL_Classified_Student.pdf",
       "pages": 42,
       "mb": 4.52,
-      "bytes": 4734459,
-      "sha256": "350e9639b6351a8821ce39de764d71dda52932193eb6c6a710c4c5ac82dac8cb"
+      "bytes": 4734464,
+      "sha256": "00c91898f62eb191a2aab9bf75758c065abc9dd887f5fccdbeb5bfd1e07548f2"
     },
     {
       "asset": "OL-T51_Vectors_OL_Classified_Student.pdf",
       "href": "https://github.com/EslamAhmedGaber/elite-igcse-math/releases/download/ol-classified-practice-20261010/OL-T51_Vectors_OL_Classified_Student.pdf",
       "pages": 66,
       "mb": 5.58,
-      "bytes": 5850258,
-      "sha256": "b641ff0f2dc0ad25a032f5ceb6d3e6d2cc9c20df2f001953ab03a6c6b66692cc"
+      "bytes": 5850222,
+      "sha256": "4902c35289d0f96fd2bfd062689016d217606640dd74eacf3fc2a395803983d3"
     },
     {
       "asset": "OL-T52_Transformations_OL_Classified_Student.pdf",
@@ -422,56 +422,56 @@
       "href": "https://github.com/EslamAhmedGaber/elite-igcse-math/releases/download/ol-classified-practice-20261010/OL-T53_Statistics_OL_Classified_Student.pdf",
       "pages": 83,
       "mb": 6.04,
-      "bytes": 6337417,
-      "sha256": "42a10593d2ea8ec5877d7386f3d0a8f696f5c4eb7e80ab81a3b118b8b82d2a7f"
+      "bytes": 6337419,
+      "sha256": "6ee9a54ad7e5109d0b8c77ff2586b1065c169675b7f85f32f6c9af36ca3fc660"
     },
     {
       "asset": "OL-T54_Histograms_OL_Classified_Student.pdf",
       "href": "https://github.com/EslamAhmedGaber/elite-igcse-math/releases/download/ol-classified-practice-20261010/OL-T54_Histograms_OL_Classified_Student.pdf",
       "pages": 69,
       "mb": 11.25,
-      "bytes": 11796365,
-      "sha256": "c0c13f649d6bece26214d9dce7ac417ff4c007b3329ba7e79195930422ffcdab"
+      "bytes": 11796279,
+      "sha256": "31fd1855779115921e33e14b0cf66eeea2cd9b44111fe2dec9acdb6873a3480a"
     },
     {
       "asset": "OL-T55_Cumulative_Frequency_OL_Classified_Student.pdf",
       "href": "https://github.com/EslamAhmedGaber/elite-igcse-math/releases/download/ol-classified-practice-20261010/OL-T55_Cumulative_Frequency_OL_Classified_Student.pdf",
       "pages": 53,
       "mb": 11.14,
-      "bytes": 11685884,
-      "sha256": "2fda32ba87a829d8843d56f2bd181d53da59863da50f543632bd832c92d1b6cc"
+      "bytes": 11685905,
+      "sha256": "34be29ebd6ca4254da864703b82af0dc3ce6ae4e7c7e453db64251543ef05849"
     },
     {
       "asset": "OL-T56_Probability_Toolkit_OL_Classified_Student.pdf",
       "href": "https://github.com/EslamAhmedGaber/elite-igcse-math/releases/download/ol-classified-practice-20261010/OL-T56_Probability_Toolkit_OL_Classified_Student.pdf",
       "pages": 68,
       "mb": 5.35,
-      "bytes": 5612101,
-      "sha256": "823cf36fb3e2474ea590f81379d59476d81aa1a1f19743da8f0a15ddacfb80ff"
+      "bytes": 5612112,
+      "sha256": "96f1209ff7e808df86d6a5269ce7aa39e459e64ddb7e0179b12bafd948ca0a9d"
     },
     {
       "asset": "OL-T57_Venn_and_Tree_Diagrams_OL_Classified_Student.pdf",
       "href": "https://github.com/EslamAhmedGaber/elite-igcse-math/releases/download/ol-classified-practice-20261010/OL-T57_Venn_and_Tree_Diagrams_OL_Classified_Student.pdf",
       "pages": 88,
       "mb": 8.05,
-      "bytes": 8445688,
-      "sha256": "04a5843ed635cff8020dd5e716de4cb886b78515f00f6a80730dd211f7b6a3c5"
+      "bytes": 8445686,
+      "sha256": "3fea7ec9035ee8174ec71e9dd6bc6dcc945c6e69656c21e7a8fe739189cbfa01"
     },
     {
       "asset": "OL-T58_Combined_and_Conditional_Probability_OL_Classified_Student.pdf",
       "href": "https://github.com/EslamAhmedGaber/elite-igcse-math/releases/download/ol-classified-practice-20261010/OL-T58_Combined_and_Conditional_Probability_OL_Classified_Student.pdf",
       "pages": 48,
       "mb": 4.21,
-      "bytes": 4409779,
-      "sha256": "025c61d71232217f0196ae82b95e0bcfa4952b7fc194354b9ddf713edce5c5e4"
+      "bytes": 4409775,
+      "sha256": "cc7567c5f9691cfee0ac93d088b12e54900b6261c4571d3cc562d81cae0a0f4e"
     },
     {
       "asset": "OL_Chapter1_Number_Classified_Student.pdf",
       "href": "https://github.com/EslamAhmedGaber/elite-igcse-math/releases/download/ol-classified-practice-20261010/OL_Chapter1_Number_Classified_Student.pdf",
       "pages": 588,
       "mb": 25.52,
-      "bytes": 26762461,
-      "sha256": "7395694e5c716f34da1532334cbfadad602b0f9c6b728bf87e087beb439b390f"
+      "bytes": 26762442,
+      "sha256": "a6b7088c0926e8d4a13c19d193fc7fd8e99dd1672ada75eb06f17bb8c73e371f"
     },
     {
       "asset": "OL_Chapter2_Algebra_Classified_Student.pdf",
@@ -479,47 +479,47 @@
       "pages": 447,
       "mb": 15.69,
       "bytes": 16449537,
-      "sha256": "8d74409f0737670010cb25f763c26e8f359a84c35b6ada95c8bdfcb794d56ad7"
+      "sha256": "3b469b232126ce07c4b6e367b626a7e2eb899d47de074b5629348b3bc38a5154"
     },
     {
       "asset": "OL_Chapter3_Sequences__Functions_and_Graphs_Classified_Student.pdf",
       "href": "https://github.com/EslamAhmedGaber/elite-igcse-math/releases/download/ol-classified-practice-20261010/OL_Chapter3_Sequences__Functions_and_Graphs_Classified_Student.pdf",
       "pages": 472,
       "mb": 39.04,
-      "bytes": 40940877,
-      "sha256": "2e0cc6e320d39aa59c87ab225efafa0dc5c78d90babef6f135d72310e59421b5"
+      "bytes": 40940893,
+      "sha256": "3c24c77a9d348d2f805b52e509618f1233ff6c2660bb182711c8c3e3aa44f711"
     },
     {
       "asset": "OL_Chapter4_Geometry_and_Measures_Classified_Student.pdf",
       "href": "https://github.com/EslamAhmedGaber/elite-igcse-math/releases/download/ol-classified-practice-20261010/OL_Chapter4_Geometry_and_Measures_Classified_Student.pdf",
       "pages": 736,
       "mb": 40.92,
-      "bytes": 42907687,
-      "sha256": "0297f0b4d7038b299476e057ff83f50eccb5f2cc36248080cb65299a21b989d6"
+      "bytes": 42907705,
+      "sha256": "54210fac89c84ca4a32e1a511a8cd1e639cc45667e4a6f420929185196aaf679"
     },
     {
       "asset": "OL_Chapter5_Vectors_and_Transformations_Classified_Student.pdf",
       "href": "https://github.com/EslamAhmedGaber/elite-igcse-math/releases/download/ol-classified-practice-20261010/OL_Chapter5_Vectors_and_Transformations_Classified_Student.pdf",
       "pages": 118,
       "mb": 9.32,
-      "bytes": 9769595,
-      "sha256": "c939661cfa277b5047e1376f99c9699079904c5336b5ad8582c906063400509a"
+      "bytes": 9769541,
+      "sha256": "80dbfe93c97f82e55e7f27c6d1f176b5f6b8120c53b5f306dcbcedae596b8663"
     },
     {
       "asset": "OL_Chapter6_Statistics_and_Probability_Classified_Student.pdf",
       "href": "https://github.com/EslamAhmedGaber/elite-igcse-math/releases/download/ol-classified-practice-20261010/OL_Chapter6_Statistics_and_Probability_Classified_Student.pdf",
       "pages": 411,
       "mb": 35.99,
-      "bytes": 37737532,
-      "sha256": "375ff939ddc8a4c53bd50bdae8dd05ad8676485e7bb2283f6111b22a2814bf86"
+      "bytes": 37737558,
+      "sha256": "9ac463d95815907fe082904f1fe7c3accc12fea831912bde3b4ef9ee066f9253"
     },
     {
       "asset": "OL_Complete_Classified_Student.pdf",
       "href": "https://github.com/EslamAhmedGaber/elite-igcse-math/releases/download/ol-classified-practice-20261010/OL_Complete_Classified_Student.pdf",
       "pages": 2765,
       "mb": 156.38,
-      "bytes": 163976046,
-      "sha256": "3d6f3be0ec4cc2f93f20c348c6be9531b49495e6cf1dfcd591656fb60416baf5"
+      "bytes": 163976094,
+      "sha256": "c36c4c7859c4448850d02d6501b7fadb12f9f9c52ce0bb7397b79560243ff8fa"
     },
     {
       "asset": "Modular_Unit1_Chapter1_2026_Student.pdf",
@@ -527,7 +527,7 @@
       "pages": 281,
       "mb": 12.95,
       "bytes": 13580754,
-      "sha256": "20f64679b08d59211f08728777f037aedf39059952d1024774613fe8d5575e8f"
+      "sha256": "352f31d59fa67d66fc6111369a93c6f6acdbe6a3d30c700a2ce04194539accd5"
     },
     {
       "asset": "Modular_Unit1_Chapter2_2026_Student.pdf",
@@ -535,39 +535,39 @@
       "pages": 286,
       "mb": 10.63,
       "bytes": 11144327,
-      "sha256": "a8101258f0faa70abd240a58f3ebc4003934a8e85a4ec7af17ac387a529491b3"
+      "sha256": "6e350199f76b6293217d3cb7ad16c6b7a96c56ed5171c281686907e9a3a4080e"
     },
     {
       "asset": "Modular_Unit1_Chapter3_2026_Student.pdf",
       "href": "https://github.com/EslamAhmedGaber/elite-igcse-math/releases/download/ol-classified-practice-20261010/Modular_Unit1_Chapter3_2026_Student.pdf",
       "pages": 170,
       "mb": 14.17,
-      "bytes": 14859731,
-      "sha256": "674ab8dbee9309bf2f78ef1e728b6e18420e60886e85b698f3d1cc9162c2fd53"
+      "bytes": 14859727,
+      "sha256": "4726fdd50b0b2cc320c72e58201c6b88046958c0c5c27c1492d1c8e46f01882b"
     },
     {
       "asset": "Modular_Unit1_Chapter4_2026_Student.pdf",
       "href": "https://github.com/EslamAhmedGaber/elite-igcse-math/releases/download/ol-classified-practice-20261010/Modular_Unit1_Chapter4_2026_Student.pdf",
       "pages": 448,
       "mb": 24.32,
-      "bytes": 25503936,
-      "sha256": "6c51ccc9794821c45cc92d921c2416b592b202b3768b770df1b3b77566597d84"
+      "bytes": 25503959,
+      "sha256": "5c35b18cbef16179fa55916595daa9caca1b4da72d8111c7858b14d29874bf88"
     },
     {
       "asset": "Modular_Unit1_Chapter6_2026_Student.pdf",
       "href": "https://github.com/EslamAhmedGaber/elite-igcse-math/releases/download/ol-classified-practice-20261010/Modular_Unit1_Chapter6_2026_Student.pdf",
       "pages": 275,
       "mb": 22.84,
-      "bytes": 23953091,
-      "sha256": "6e349029176cabac53f868d8ae7ca543c3b2bcf217dcf09b607f7850655b225e"
+      "bytes": 23953062,
+      "sha256": "7d84f9e14ae531ab28c2715f01441d6cef77e0caad407c47bd434235aacfcc81"
     },
     {
       "asset": "Modular_Unit1_Complete_2026_Student.pdf",
       "href": "https://github.com/EslamAhmedGaber/elite-igcse-math/releases/download/ol-classified-practice-20261010/Modular_Unit1_Complete_2026_Student.pdf",
       "pages": 1453,
       "mb": 76.93,
-      "bytes": 80664820,
-      "sha256": "9688573f53a8d2b92e64ea1fd70afbcb592001e76a69a5845ac46ff89efd347e"
+      "bytes": 80664783,
+      "sha256": "9e29987deb9213e320e1888c728cb87ed831420521f41672cd9e1a7a087b49dd"
     },
     {
       "asset": "Modular_Unit2_Chapter1_2026_Student.pdf",
@@ -575,7 +575,7 @@
       "pages": 319,
       "mb": 15.46,
       "bytes": 16209841,
-      "sha256": "585fdefb9b47f820deb4623e845fa70e9b79120904339add5902d7d8d1a86955"
+      "sha256": "cfc8d7f7839169d7c262fae0f9e302ccbd83d2fdb78fd4bb83d81499726aaea4"
     },
     {
       "asset": "Modular_Unit2_Chapter2_2026_Student.pdf",
@@ -583,15 +583,15 @@
       "pages": 243,
       "mb": 10.51,
       "bytes": 11019228,
-      "sha256": "e65dc4c55e7ab1be03811e61c9906dfe44193fce37c2568801fe715a7c823992"
+      "sha256": "7e9928fe3681d691a35a89ba4e95e2b43c27a8741792cc99fe9c44db1bbcd1c7"
     },
     {
       "asset": "Modular_Unit2_Chapter3_2026_Student.pdf",
       "href": "https://github.com/EslamAhmedGaber/elite-igcse-math/releases/download/ol-classified-practice-20261010/Modular_Unit2_Chapter3_2026_Student.pdf",
       "pages": 301,
       "mb": 22.01,
-      "bytes": 23077928,
-      "sha256": "e18d17212b84177988ec3dad382852fde99eabf75d94e993b7b2bc5a7d44edc0"
+      "bytes": 23077931,
+      "sha256": "51592a1b20e12bf9f543e6b38c6c8fd82e711cab2165388497899fa333c888d5"
     },
     {
       "asset": "Modular_Unit2_Chapter4_2026_Student.pdf",
@@ -599,31 +599,31 @@
       "pages": 490,
       "mb": 28.58,
       "bytes": 29969284,
-      "sha256": "ef139329108ba1d6119690adfa77c36b7dbcea814a9046b7d5c56e81888f6597"
+      "sha256": "ca840518acc2c59c309960f06063afa9afa06ef7aed49f687e53092775725010"
     },
     {
       "asset": "Modular_Unit2_Chapter5_2026_Student.pdf",
       "href": "https://github.com/EslamAhmedGaber/elite-igcse-math/releases/download/ol-classified-practice-20261010/Modular_Unit2_Chapter5_2026_Student.pdf",
       "pages": 118,
       "mb": 9.32,
-      "bytes": 9773151,
-      "sha256": "b7b202101faaa71fe58e2effa5cf874229be2a1f3777f227a289ab70b7862ae9"
+      "bytes": 9773109,
+      "sha256": "c18cbfaf0a43b0d10ea9aa8be87213e552f71279178fdfa51d2baeffe710fa33"
     },
     {
       "asset": "Modular_Unit2_Chapter6_2026_Student.pdf",
       "href": "https://github.com/EslamAhmedGaber/elite-igcse-math/releases/download/ol-classified-practice-20261010/Modular_Unit2_Chapter6_2026_Student.pdf",
       "pages": 138,
       "mb": 15.18,
-      "bytes": 15917920,
-      "sha256": "2b8eef0f0543db4fdefa7c3c5067c3822bc8270f87de2331b650f0ceeed20531"
+      "bytes": 15917929,
+      "sha256": "6e01b6891509f1daf7c1711e894b6aaa952279bc46e89a27c88066171187b363"
     },
     {
       "asset": "Modular_Unit2_Complete_2026_Student.pdf",
       "href": "https://github.com/EslamAhmedGaber/elite-igcse-math/releases/download/ol-classified-practice-20261010/Modular_Unit2_Complete_2026_Student.pdf",
       "pages": 1600,
       "mb": 91.05,
-      "bytes": 95477775,
-      "sha256": "36631b357c9a240f046767aeb3c813024db6283cc4b6e464bbe51aaaf298db73"
+      "bytes": 95477752,
+      "sha256": "3cef00d492602b4e4ac238b0f3c921c635e6eb3b50912f985713a69de93a67ad"
     }
   ]
 }
