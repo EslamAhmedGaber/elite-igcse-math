@@ -9,10 +9,10 @@
     ? requested
     : pathway === "pure" ? "wma11" : "";
   const dataFiles = {
-    wma11: "ial/wma11/wma11-data.js?v=20261020fig",
-    wma12: "ial/wma12/wma12-data.js?v=20261020fig",
+    wma11: "ial/wma11/wma11-data.js?v=20261227fix",
+    wma12: "ial/wma12/wma12-data.js?v=20261227fix",
     wma13: "ial/wma13/wma13-data.js?v=wma13-20261205bank",
-    wme01: "ial/wme01/wme01-data.js?v=20261222bank"
+    wme01: "ial/wme01/wme01-data.js?v=20261227fix"
   };
   const selectedData = baccalaureate ? dataFiles.baccalaureate : ialCourse ? dataFiles[ialCourse] : "questions-data.js?v=20261024a";
 

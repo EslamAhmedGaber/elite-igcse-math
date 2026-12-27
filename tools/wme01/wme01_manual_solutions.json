@@ -77,10 +77,10 @@
       },
       {
         "title": "Part (c): Sketch speed-time graph - Sketch the graph",
-        "body": "Key Features:\n \n ; V-shaped graph (straight lines due to constant acceleration)\n ; First line: negative gradient (speed decreasing)\n ; Second line: positive gradient (speed increasing)\n ; Vertex on horizontal axis (speed = 0 at max height)\n ; Second line is longer and steeper (falls from greater height)"
+        "body": "Key Features:\n \n ; V-shaped graph (straight lines due to constant acceleration)\n ; First line: negative gradient (speed decreasing)\n ; Second line: positive gradient (speed increasing)\n ; Vertex on horizontal axis (speed = 0 at max height)\n ; Both lines have the same steepness (9.8), and the second line is longer (falls from greater height)"
       }
     ],
-    "finalAnswer": "$(a)\\ U=16.6\\ \\mathrm{m\\,s^{-1}}$ (about $17\\ \\mathrm{m\\,s^{-1}}$ to 2 s.f.). $(b)\\ \\text{speed}=22.6\\ \\mathrm{m\\,s^{-1}}$. (c) Correct V-shaped velocity-time graph with the labelled values from the working."
+    "finalAnswer": "$(a)\\ U=16.6\\ \\mathrm{m\\,s^{-1}}$ (about $17\\ \\mathrm{m\\,s^{-1}}$ to 2 s.f.). $(b)\\ \\text{speed}=22.6\\ \\mathrm{m\\,s^{-1}}$. (c) V-shaped speed-time graph: straight line from $(0,16.6)$ down to $(1.69,0)$, then straight line up to $(4,22.6)$."
   },
   "WME01-01_2025_MayJune_Q04": {
     "topic": "06_Forces",
@@ -3357,7 +3357,7 @@
     "secondaryTopics": [
       "07_NewtonsSecondLaw"
     ],
-    "finalAnswer": "$(a)\\ T=ma.\\quad (b)\\ T=\\dfrac{8}{25}mg.\\quad (c)\\ \\text{resultant}=\\dfrac{8\\sqrt{10}}{125}mg.\\quad (d)$ Same tension was used on both sides of the pulley.",
+    "finalAnswer": "$(a)\\ T=ma.\\quad (b)\\ T=\\dfrac{8}{25}mg.\\quad (c)\\ \\text{resultant}=\\dfrac{8\\sqrt{10}}{125}mg.\\quad (d)$ Because the string is light, the tension is the same all along each section of the string.",
     "steps": [
       {
         "title": "Write the equation for Q",
@@ -3397,7 +3397,7 @@
       },
       {
         "title": "Use the light-string model",
-        "body": "The string is light, so the tension can be treated as the same on the P side and the Q side of the pulley."
+        "body": "The string is light, so it has no weight and the tension is the same all along each section of the string: the pull on Q equals the pull on the pulley in that section, and the same is true between P and the pulley. (The tension being equal on the two sides of the pulley comes from the pulley being smooth, not from the string being light.)"
       }
     ]
   },

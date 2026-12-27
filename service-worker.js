@@ -33,7 +33,7 @@
  *     unregisters the worker and clears caches from the page side.
  */
 
-const SW_VERSION = "v223-corrected-books";
+const SW_VERSION = "v224-ial-answers-checked";
 const SHELL_CACHE = "elite-igcse-shell-" + SW_VERSION;
 const RUNTIME_CACHE = "elite-igcse-runtime-" + SW_VERSION;
 const CURRENT_CACHES = [SHELL_CACHE, RUNTIME_CACHE];

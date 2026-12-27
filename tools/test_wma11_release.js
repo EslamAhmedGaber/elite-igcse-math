@@ -30,7 +30,7 @@ for (const item of mayJune) {
 }
 
 const page = read("ial/wma11/index.html");
-assert(page.includes("wma11-data.js?v=20261020fig"), "WMA11 data cache version is stale");
+assert(page.includes("wma11-data.js?v=20261227fix"), "WMA11 data cache version is stale");
 assert(page.includes("wma11.css?v=20260818a"), "WMA11 stylesheet cache version is stale");
 assert(page.includes("wma11.js?v=books2027"), "WMA11 runtime cache version is stale");
 assert(page.includes("May/June 2026"), "WMA11 page does not name the latest session");

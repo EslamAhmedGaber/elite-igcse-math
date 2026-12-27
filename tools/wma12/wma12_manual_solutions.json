@@ -2988,7 +2988,7 @@
   "WMA12-01_2022_Oct_Q08": {
     "topic": "06_GeometricSequences",
     "secondaryTopics": [],
-    "finalAnswer": "$(a)$ $a=43.2$. $\\quad (b)$ $S_{10}=127.353\\ldots$, so $127$ to 3 s.f.",
+    "finalAnswer": "$(a)$ $r=\\dfrac23$, as required. $\\quad (b)$ $a=43.2$, so $S_{10}=127.4$ to 1 decimal place.",
     "steps": [
       {
         "title": "Use the sum to infinity formula",
@@ -3016,7 +3016,7 @@
       },
       {
         "title": "Evaluate",
-        "body": "$S_{10}=3\\left(\\dfrac{216}{5}\\right)\\left(1-\\left(\\dfrac23\\right)^{10}\\right)=\\dfrac{92840}{729}=127.352\\ldots$, so $S_{10}=127$ to 3 significant figures."
+        "body": "$S_{10}=3\\left(\\dfrac{216}{5}\\right)\\left(1-\\left(\\dfrac23\\right)^{10}\\right)=\\dfrac{92840}{729}=127.352\\ldots$, so $S_{10}=127.4$ to 1 decimal place."
       }
     ]
   },
