@@ -31437,27 +31437,27 @@ window.SOLUTION_DATA = {
   "all::May2025_4WM2H__Q22__p22-22__m04__Coordinate-Geometry": {
     "status": "checked",
     "checkedBy": "Dr Eslam Ahmed + Codex",
-    "updated": "2026-05-16T09:00:28",
+    "updated": "2026-12-31T12:00:00",
     "topicNote": "",
     "steps": [
       {
-        "title": "Evaluate fraction",
-        "body": "\\[\n\\frac{dy}{dx}=3x^2+2x-10\n\\]"
+        "title": "Differentiate",
+        "body": "\\[\n\\frac{dy}{dx}=3x^2+13x-10\n\\]"
       },
       {
-        "title": "Find the gradient",
-        "body": "For a positive gradient,\n\n\\[\n3x^2+2x-10>0\n\\]"
+        "title": "Use a positive gradient",
+        "body": "A positive gradient means \\(\\frac{dy}{dx}>0\\), so\n\n\\[\n3x^2+13x-10>0\n\\]"
       },
       {
-        "title": "The roots are",
-        "body": "The roots are\n\n\\[\nx=\\frac{-1\\pm\\sqrt{31}}{3}\n\\]"
+        "title": "Factorise to find the critical values",
+        "body": "\\[\n(3x-2)(x+5)=0\n\\]\n\n\\[\nx=\\frac{2}{3}\n\\quad \\text{or} \\quad\nx=-5\n\\]"
       },
       {
-        "title": "Solve quadratic equation",
-        "body": "Since the quadratic opens upwards,\n\n\\[\nx<\\frac{-1-\\sqrt{31}}{3}\n\\quad \\text{or} \\quad\nx>\\frac{-1+\\sqrt{31}}{3}\n\\]"
+        "title": "Choose the two outside regions",
+        "body": "The quadratic opens upwards, so it is positive outside the critical values.\n\n\\[\nx<-5\n\\quad \\text{or} \\quad\nx>\\frac{2}{3}\n\\]"
       }
     ],
-    "finalAnswer": "\\(x<\\dfrac{-1-\\sqrt{31}}{3}\\) or \\(x>\\dfrac{-1+\\sqrt{31}}{3}\\)."
+    "finalAnswer": "\\(x<-5\\) or \\(x>\\dfrac{2}{3}\\)."
   },
   "all::May2025_4WM2H__Q23__p23-23__m03__Volume-Surface-Area": {
     "status": "checked",
@@ -31639,27 +31639,27 @@ window.SOLUTION_DATA = {
   "expertise::May2025_4WM2H__Q22__p22-22__m04__Coordinate-Geometry": {
     "status": "checked",
     "checkedBy": "Dr Eslam Ahmed + Codex",
-    "updated": "2026-05-16T09:00:28",
+    "updated": "2026-12-31T12:00:00",
     "topicNote": "",
     "steps": [
       {
-        "title": "Evaluate fraction",
-        "body": "\\[\n\\frac{dy}{dx}=3x^2+2x-10\n\\]"
+        "title": "Differentiate",
+        "body": "\\[\n\\frac{dy}{dx}=3x^2+13x-10\n\\]"
       },
       {
-        "title": "Find the gradient",
-        "body": "For a positive gradient,\n\n\\[\n3x^2+2x-10>0\n\\]"
+        "title": "Use a positive gradient",
+        "body": "A positive gradient means \\(\\frac{dy}{dx}>0\\), so\n\n\\[\n3x^2+13x-10>0\n\\]"
       },
       {
-        "title": "The roots are",
-        "body": "The roots are\n\n\\[\nx=\\frac{-1\\pm\\sqrt{31}}{3}\n\\]"
+        "title": "Factorise to find the critical values",
+        "body": "\\[\n(3x-2)(x+5)=0\n\\]\n\n\\[\nx=\\frac{2}{3}\n\\quad \\text{or} \\quad\nx=-5\n\\]"
       },
       {
-        "title": "Solve quadratic equation",
-        "body": "Since the quadratic opens upwards,\n\n\\[\nx<\\frac{-1-\\sqrt{31}}{3}\n\\quad \\text{or} \\quad\nx>\\frac{-1+\\sqrt{31}}{3}\n\\]"
+        "title": "Choose the two outside regions",
+        "body": "The quadratic opens upwards, so it is positive outside the critical values.\n\n\\[\nx<-5\n\\quad \\text{or} \\quad\nx>\\frac{2}{3}\n\\]"
       }
     ],
-    "finalAnswer": "\\(x<\\dfrac{-1-\\sqrt{31}}{3}\\) or \\(x>\\dfrac{-1+\\sqrt{31}}{3}\\)."
+    "finalAnswer": "\\(x<-5\\) or \\(x>\\dfrac{2}{3}\\)."
   },
   "expertise::May2025_4WM2H__Q23__p23-23__m03__Volume-Surface-Area": {
     "status": "checked",
