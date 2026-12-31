@@ -180,7 +180,7 @@
   /* ============================================================ browser */
 
   const CATALOG_SCRIPTS = [
-    ["v7", "modular-v7-data.js?v=20261227", () => root.ELITE_MODULAR_V7],
+    ["v7", "modular-v7-data.js?v=20261231", () => root.ELITE_MODULAR_V7],
     ["classified", "classified-books-data.js?v=20261227", () => root.ELITE_CLASSIFIED_2026],
     ["library", "library-data.js?v=20261129L", () => root.ELITE_LIBRARY]
   ];
